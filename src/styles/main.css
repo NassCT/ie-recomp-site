@@ -630,6 +630,12 @@ html:lang(ja) .sec-head h2, html:lang(ja) .split h2, html:lang(ja) .band h2 { fo
   .ftr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 16px; }
   .hero-shot { padding-bottom: 50px; }
 }
+/* Touch screens: footer and table-of-contents links tall enough for a finger. */
+@media (pointer: coarse) {
+  .ftr ul { gap: 0; }
+  .ftr ul a { display: inline-block; padding: 10px 0; }
+  .toc a { padding: 10px 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
