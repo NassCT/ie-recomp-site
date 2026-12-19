@@ -114,7 +114,7 @@ export function Games() {
         <div className="wrap">
           <SectionHead id="h-matrix" title={g.matrixH} sub={g.matrixSub} />
           <div className="table-wrap" role="region" aria-labelledby="h-matrix" tabIndex={0}>
-            <table className="table">
+            <table className="table matrix">
               <thead>
                 <tr>{g.matrixCols.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
               </thead>
