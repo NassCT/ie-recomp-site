@@ -26,7 +26,7 @@ export function Faq() {
   return (
     <>
       <PageHero title={f.h1} lead={f.lead}>
-        <label className="search">
+        <label className="search js-only">
           <Icon name="search" />
           <span className="sr-only">{f.searchAria}</span>
           <input type="search" value={query} placeholder={f.searchPlaceholder} onChange={(e) => setQuery(e.target.value)} />

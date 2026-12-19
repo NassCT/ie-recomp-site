@@ -36,6 +36,8 @@
 /* ---------------------------------------------------------------- base */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* Controls that need JavaScript stay hidden until the page is hydrated (the content itself never does). */
+html:not(.js) .js-only { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
 body {
   margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);

@@ -25,6 +25,8 @@ function fromAddress(): { lang: Lang; page: Page } {
 }
 
 async function start() {
+  // Controls that only work with JavaScript (filters, search, copy, scene tabs) are hidden until now.
+  document.documentElement.classList.add('js');
   const root = document.getElementById('root');
   if (!root) return;
   const prerendered = root.hasChildNodes();

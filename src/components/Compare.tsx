@@ -15,7 +15,7 @@ export function Compare() {
 
   return (
     <div className="cmp">
-      <div className="cmp-tabs" role="tablist" aria-label={t.ui.sceneTabs}>
+      <div className="cmp-tabs js-only" role="tablist" aria-label={t.ui.sceneTabs}>
         {SCENES.map((sc, i) => (
           <button
             key={sc.id}
@@ -64,7 +64,7 @@ export function Compare() {
           <span>{text.caption}</span>
         </figcaption>
       </figure>
-      <p className="cmp-note"><span className="hint">{c.hint}</span> · {c.captionRight}</p>
+      <p className="cmp-note"><span className="hint js-only">{c.hint} · </span>{c.captionRight}</p>
     </div>
   );
 }

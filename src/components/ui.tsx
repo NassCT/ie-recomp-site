@@ -102,7 +102,7 @@ export function CopyButton({ text }: { text: string }) {
     });
   };
   return (
-    <button type="button" className={`copy${done ? ' done' : ''}`} onClick={copy} aria-label={`${t.ui.copy}: ${text}`}>
+    <button type="button" className={`copy js-only${done ? ' done' : ''}`} onClick={copy} aria-label={`${t.ui.copy}: ${text}`}>
       <Icon name={done ? 'check' : 'copy'} />
       <span aria-live="polite">{done ? t.ui.copied : t.ui.copy}</span>
     </button>

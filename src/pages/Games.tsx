@@ -55,7 +55,7 @@ export function Games() {
       <PageHero title={g.h1} lead={g.lead} />
       <section className="sec sec-tight">
         <div className="wrap">
-          <div className="chips" role="group" aria-label={g.h1}>
+          <div className="chips js-only" role="group" aria-label={g.h1}>
             {FILTERS.map((f) => (
               <button key={f} type="button" className={filter === f ? 'on' : undefined} aria-pressed={filter === f} onClick={() => setFilter(f)}>
                 {g.filters[f]}
