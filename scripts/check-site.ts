@@ -1,0 +1,147 @@
+// Checks the built site in dist/: every page of every language exists with its content in the HTML,
+// its own title, description, canonical, hreflang alternates, Open Graph and JSON-LD; internal links
+// and images resolve; external links only go to allowed hosts; never a link to an .exe file.
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const LANGS = ['en', 'fr', 'it', 'ja', 'es', 'de'];
+const SLUGS = ['', 'games/', 'download/', 'guide/', 'mods/', 'faq/', 'discord/', 'legal/'];
+
+// Hosts a page may link to. Downloads only through the release page, the repositories and the catalogs.
+const ALLOWED_HOSTS = new Set([
+  'github.com', 'discord.gg', 'decompbuddy.com', 'recomplauncher.com', 'opensource.org', 'www.ovhcloud.com',
+]);
+const FORBIDDEN_WORDS = /\b(claude|anthropic|chatgpt|openai|copilot|gemini)\b/i;
+
+const errors: string[] = [];
+const err = (m: string) => errors.push(m);
+
+const html = await readFile(join(dist, 'index.html'), 'utf8');
+const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+if (!canonical) throw new Error('dist/index.html has no canonical link; run npm run build first');
+const SITE_URL = canonical;
+const BASE = new URL(SITE_URL).pathname;
+
+async function exists(path: string) {
+  try {
+    await stat(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Maps a root-relative link to the file GitHub Pages would serve. */
+function fileFor(pathname: string): string {
+  let rel = decodeURIComponent(pathname.slice(BASE.length));
+  if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+  return join(dist, rel);
+}
+
+const attrs = (doc: string, tag: string, attr: string) =>
+  [...doc.matchAll(new RegExp(`<${tag}\\b[^>]*\\s${attr}="([^"]*)"`, 'g'))].map((m) => m[1].replace(/&amp;/g, '&'));
+
+let pages = 0;
+const titles = new Map<string, string>();
+for (const lang of LANGS) {
+  for (const slug of SLUGS) {
+    const rel = (lang === 'en' ? '' : `${lang}/`) + slug;
+    const file = join(dist, rel, 'index.html');
+    const where = `/${rel}`;
+    if (!(await exists(file))) {
+      err(`${where}: missing`);
+      continue;
+    }
+    pages++;
+    const doc = await readFile(file, 'utf8');
+    const url = SITE_URL + rel;
+    if (!doc.includes(`<html lang="${lang}"`)) err(`${where}: <html lang> is not ${lang}`);
+    const title = doc.match(/<title>([^<]+)<\/title>/)?.[1];
+    if (!title) err(`${where}: no <title>`);
+    else if (titles.has(title)) err(`${where}: same <title> as ${titles.get(title)}`);
+    else titles.set(title, where);
+    if (!/<meta name="description" content="[^"]{50,}"/.test(doc)) err(`${where}: no meta description`);
+    if (!doc.includes(`<link rel="canonical" href="${url}"`)) err(`${where}: canonical is not ${url}`);
+    for (const l of LANGS) {
+      const alt = SITE_URL + (l === 'en' ? '' : `${l}/`) + slug;
+      if (!doc.includes(`hreflang="${l}" href="${alt}"`)) err(`${where}: hreflang ${l} missing`);
+    }
+    if (!doc.includes(`hreflang="x-default" href="${SITE_URL + slug}"`)) err(`${where}: hreflang x-default missing`);
+    for (const p of ['og:title', 'og:description', 'og:url', 'og:image', 'og:locale']) {
+      if (!doc.includes(`property="${p}"`)) err(`${where}: no ${p}`);
+    }
+    const ld = doc.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
+    try {
+      const data = JSON.parse(ld ?? '');
+      if (!Array.isArray(data['@graph'])) err(`${where}: JSON-LD has no @graph`);
+    } catch {
+      err(`${where}: JSON-LD missing or invalid`);
+    }
+    const body = doc.slice(doc.indexOf('<div id="root"'));
+    if (!/<h1[^>]*>[^<]{4,}/.test(body)) err(`${where}: no prerendered <h1>`);
+    if ((body.match(/<h1\b/g) ?? []).length !== 1) err(`${where}: should have exactly one <h1>`);
+    if (!body.includes('id="main"')) err(`${where}: no <main id="main">`);
+    if (!body.includes('class="skip"')) err(`${where}: no skip link`);
+    if (FORBIDDEN_WORDS.test(doc)) err(`${where}: names an assistant or tool`);
+  }
+}
+
+// Links and images of every HTML file, 404 included.
+async function htmlFiles(dir: string): Promise<string[]> {
+  const out: string[] = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await htmlFiles(p)));
+    else if (entry.name.endsWith('.html')) out.push(p);
+  }
+  return out;
+}
+const checked = new Map<string, boolean>();
+for (const file of await htmlFiles(dist)) {
+  const where = file.slice(dist.length);
+  const doc = await readFile(file, 'utf8');
+  for (const href of attrs(doc, 'a', 'href')) {
+    if (/\.exe(\?|#|$)/i.test(href)) err(`${where}: link to an .exe file: ${href}`);
+    if (href.startsWith('mailto:') || href.startsWith('#')) continue;
+    if (/^https?:\/\//.test(href)) {
+      const host = new URL(href).host;
+      if (!ALLOWED_HOSTS.has(host)) err(`${where}: link to a host that is not allowed: ${href}`);
+      continue;
+    }
+    if (!href.startsWith(BASE)) {
+      err(`${where}: relative link ${href}`);
+      continue;
+    }
+    const target = fileFor(new URL(href, SITE_URL).pathname);
+    if (!checked.has(target)) checked.set(target, await exists(target));
+    if (!checked.get(target)) err(`${where}: broken link ${href}`);
+  }
+  for (const img of doc.matchAll(/<img\b[^>]*>/g)) {
+    const tag = img[0];
+    if (!/\salt="/.test(tag)) err(`${where}: <img> without alt: ${tag.slice(0, 80)}`);
+    if (!/\swidth="\d+"/.test(tag) || !/\sheight="\d+"/.test(tag)) err(`${where}: <img> without width/height: ${tag.slice(0, 80)}`);
+    const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
+    if (src && !(await exists(fileFor(src)))) err(`${where}: missing image ${src}`);
+  }
+}
+
+// Site files
+const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
+const locs = (sitemap.match(/<loc>/g) ?? []).length;
+if (locs !== LANGS.length * SLUGS.length) err(`sitemap.xml lists ${locs} pages, expected ${LANGS.length * SLUGS.length}`);
+const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
+if (!robots.includes(`Sitemap: ${SITE_URL}sitemap.xml`)) err('robots.txt does not point to the sitemap');
+for (const f of ['404.html', 'llms.txt', 'og.jpg', 'favicon.svg', '.nojekyll']) {
+  if (!(await exists(join(dist, f)))) err(`missing ${f}`);
+}
+const notFound = await readFile(join(dist, '404.html'), 'utf8');
+if (!notFound.includes('name="robots" content="noindex"')) err('404.html should not be indexed');
+
+if (errors.length) {
+  console.error(`check-site: ${errors.length} problem(s)\n  ${errors.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`check-site: ${pages} pages + 404 OK (${SITE_URL}), ${checked.size} internal targets, sitemap ${locs} URLs`);
