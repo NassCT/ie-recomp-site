@@ -53,6 +53,8 @@ a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3
 /* Hover effects apply only to devices that can hover: on a touch screen a tap would leave them stuck. */
 @media (hover: hover) { a:hover { color: #8fe4ff; } }
 p { margin: 0 0 1em; }
+/* Fewer lines ending with a single word, in every language. */
+p, li, dd, figcaption, summary { text-wrap: pretty; }
 h1, h2, h3 { margin: 0; color: #fff; font-weight: 400; overflow-wrap: break-word; text-wrap: balance; }
 :lang(de) :is(h1, h2, h3, .h3) { hyphens: auto; }
 h1, h2 { font-family: var(--f-head); letter-spacing: -0.01em; line-height: 1.08; padding-right: 0.1em; /* italic: room for the last letter */ }
@@ -270,6 +272,7 @@ html:lang(ja) .page-hero h1 { max-width: none; font-size: clamp(1.8rem, 3.6vw, 2
 /* ---------------------------------------------------------------- sections */
 .sec { padding: clamp(44px, 7vw, 88px) 0 0; }
 .sec-tight { padding-top: clamp(16px, 3vw, 28px); }
+.hero + .sec { padding-top: clamp(16px, 3vw, 40px); } /* the hero already ends with its own space */
 main > .sec:last-child, main > section:last-child { padding-bottom: clamp(56px, 8vw, 104px); }
 .sec-head { margin-bottom: 30px; max-width: 760px; }
 .sec-head.center { margin-inline: auto; text-align: center; }
