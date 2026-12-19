@@ -347,10 +347,17 @@ html:lang(ja) .sec-head h2, html:lang(ja) .split h2, html:lang(ja) .band h2 { fo
 .features h3 { font-size: 1.12rem; }
 .features p { font-size: 0.98rem; }
 .pipeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; }
-.step { position: relative; padding: 24px 22px 22px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(16, 36, 88, 0.62), rgba(6, 15, 42, 0.8)); }
-.step::before { content: ''; position: absolute; left: 24px; top: -2px; width: 64px; height: 4px; border-radius: 1px; transform: skewX(var(--skew)); background: var(--cyan); }
-.step-2::before { background: var(--orange2); }
-.step-3::before { background: var(--green); }
+/* The top accent bar is a background layer clipped to the padding box, so it follows the card's rounded corner. */
+.step {
+  --accent: var(--cyan);
+  position: relative; padding: 24px 22px 22px; border-radius: 10px; border: 1px solid var(--line);
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / 46% 4px no-repeat,
+    linear-gradient(180deg, rgba(16, 36, 88, 0.62), rgba(6, 15, 42, 0.8));
+  background-clip: padding-box;
+}
+.step-2 { --accent: var(--orange2); }
+.step-3 { --accent: var(--green); }
 /* Arrow between steps: a solid slanted chevron centred in the 44 px gap (34 px when stacked). */
 .step:not(:last-child)::after {
   content: ''; position: absolute; top: 50%; right: -31px; width: 18px; height: 26px; margin-top: -13px;
