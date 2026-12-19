@@ -27,6 +27,19 @@ function fromAddress(): { lang: Lang; page: Page } {
 async function start() {
   // Controls that only work with JavaScript (filters, search, copy, scene tabs) are hidden until now.
   document.documentElement.classList.add('js');
+  // Printed pages show every answer, not only the ones left open; they close again afterwards.
+  // (browsers may fire beforeprint more than once for one print: only the first call finds closed ones)
+  let opened: HTMLDetailsElement[] = [];
+  addEventListener('beforeprint', () => {
+    document.querySelectorAll<HTMLDetailsElement>('.qa details:not([open])').forEach((d) => {
+      d.open = true;
+      opened.push(d);
+    });
+  });
+  addEventListener('afterprint', () => {
+    opened.forEach((d) => { d.open = false; });
+    opened = [];
+  });
   const root = document.getElementById('root');
   if (!root) return;
   const prerendered = root.hasChildNodes();

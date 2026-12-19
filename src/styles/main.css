@@ -639,3 +639,17 @@ html:lang(ja) .sec-head h2, html:lang(ja) .split h2, html:lang(ja) .band h2 { fo
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------------------------------------------------------------- print (legal notice, guide, FAQ) */
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .hdr, .skip, .hero-art, .speed, .hero-shot, .cta-row, .js-only, .cmp, .band, .toc, .ftr nav, .mnav, .lang-menu { display: none !important; }
+  h1, h2, h3, .h3, .meta, .lead, p, li, td, th, summary, .card p, .small, .note { color: #000 !important; text-shadow: none; }
+  .card, .step, .qa details, .table-wrap, .tip, .legal-sec { background: none !important; border-color: #999 !important; box-shadow: none !important; break-inside: avoid; }
+  .page-hero::before, .hero::after { display: none; }
+  a { color: #000; text-decoration: underline; }
+  main a[href^='http']:not(.bare)::after { content: ' (' attr(href) ')'; font-size: 0.85em; overflow-wrap: anywhere; } /* .bare links already show their address */
+  .ftr { background: none; border-top: 1px solid #999; }
+  .ftr-legal p, .ftr-brand p { color: #000; }
+}

@@ -85,7 +85,7 @@ export function Linkify({ text }: { text: string }) {
       {parts.map((p, i) => {
         if (i % 2 === 0) return p;
         const url = p.includes('@') && !p.startsWith('http') ? `mailto:${p}` : p;
-        return <a key={i} href={url}>{p.replace(/^https?:\/\//, '')}</a>;
+        return <a key={i} className="bare" href={url}>{p.replace(/^https?:\/\//, '')}</a>;
       })}
     </>
   );
