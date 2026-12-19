@@ -1,0 +1,818 @@
+import type { Dict } from './en.ts';
+
+const fr: Dict = {
+  "ui": {
+    "skipToContent": "Aller au contenu principal",
+    "menuOpen": "Ouvrir le menu de navigation",
+    "homeAria": "Accueil IE Recomp",
+    "copy": "Copier",
+    "copied": "Copié",
+    "langLabel": "Langue",
+    "menuClose": "Fermer le menu de navigation",
+    "regionLanguage": "Région · Langue",
+    "gameCode": "Code du jeu",
+    "sceneTabs": "Choisir une scène",
+    "mainNav": "Navigation principale",
+    "languagesH": "Langues"
+  },
+  "nav": {
+    "home": "Accueil",
+    "games": "Jeux",
+    "download": "Télécharger",
+    "guide": "Guide",
+    "mods": "Mods",
+    "faq": "FAQ",
+    "discord": "Discord",
+    "legal": "Mentions"
+  },
+  "footer": {
+    "tagline": "Projet open source non officiel de recompilation native sur PC pour Inazuma Eleven, construit localement depuis ta propre cartouche.",
+    "colProject": "Projet",
+    "colResources": "Ressources",
+    "colCommunity": "Communauté",
+    "disclaimer": "IE Recomp est un projet de fans non officiel de NassCT et ses contributeurs (licence MIT). Inazuma Eleven est une marque de LEVEL-5 Inc. Nintendo DS et Nintendo 3DS sont des marques de Nintendo. Sans lien avec LEVEL-5 ni Nintendo. Aucune donnée de jeu incluse.",
+    "mitBadge": "Open source MIT · Zéro ROM",
+    "githubLauncher": "Launcher sur GitHub",
+    "githubEngine": "Moteur DS (MIT)",
+    "githubEngine3ds": "Moteur 3DS (MIT)"
+  },
+  "seo": {
+    "home": {
+      "title": "IE Recomp — Inazuma Eleven en natif sur PC",
+      "description": "Joue à tes propres cartouches Inazuma Eleven et Inazuma Eleven 2 en natif sur PC (Windows, Linux, macOS) : 3D HD jusqu'à ×10, écran large, 60 fps, mods. Gratuit et open source MIT."
+    },
+    "games": {
+      "title": "Jeux et cartouches pris en charge — IE Recomp",
+      "description": "Liste complète des cartouches Inazuma Eleven, Inazuma Eleven 2 (Tempête de Feu / Tempête de Glace) et Inazuma Eleven 3 (3DS Europe en développement), avec étiquettes Région · Langue."
+    },
+    "download": {
+      "title": "Télécharger le launcher IE Recomp — Windows, Linux et macOS",
+      "description": "Télécharge le launcher officiel open source MIT d'IE Recomp pour Windows 10/11, Linux (Steam Deck) et macOS via GitHub Releases, Decomp Buddy ou RecompLauncher."
+    },
+    "guide": {
+      "title": "Guide de démarrage — IE Recomp",
+      "description": "Guide pas à pas pour copier ta propre cartouche, compiler le jeu natif sur PC, régler les commandes, l'écran large, le petit écran et dépanner."
+    },
+    "faq": {
+      "title": "Questions fréquentes (FAQ) — IE Recomp",
+      "description": "Réponses sur la recompilation statique, la légalité des cartouches, les sauvegardes, Linux, macOS, Android, iOS en sideloading et RecompLauncher."
+    },
+    "mods": {
+      "title": "Mods, éditeur de jeu et éditeur de sauvegarde — IE Recomp",
+      "description": "Installe des mods et patchs BPS avec détection des conflits, modifie joueurs, techniques, équipes et sauvegardes en sécurité, et partage sans donnée de jeu."
+    },
+    "discord": {
+      "title": "Communauté Discord et rapports de bug — IE Recomp",
+      "description": "Rejoins le serveur Discord officiel IE Recomp pour l'entraide, les annonces multilingues, les mods, les rapports de bug respectueux de la vie privée et les traductions."
+    },
+    "legal": {
+      "title": "Mentions légales et confidentialité — IE Recomp",
+      "description": "Mentions légales LCEN, hébergement, non-affiliation LEVEL-5 et Nintendo, licence MIT, confidentialité RGPD, rapports de bug et soutien volontaire."
+    },
+    "notFound": {
+      "title": "Page introuvable — IE Recomp",
+      "description": "Cette page n'existe pas ou a été déplacée."
+    }
+  },
+  "home": {
+    "kicker": "Recompilation statique · Windows · Linux · macOS",
+    "h1": "Joue à tes propres cartouches Inazuma Eleven en natif sur PC.",
+    "lead": "IE Recomp traduit une seule fois le code de ta cartouche Nintendo DS en C++ natif pour ton ordinateur : 3D nette jusqu'à ×10 (presque 4K), écran large 16:9 et 21:9, 60 fps, manette, mods et éditeur intégré. Gratuit, open source MIT, aucune donnée de jeu incluse.",
+    "ctaDownload": "Télécharger le launcher",
+    "ctaGuide": "Guide de démarrage",
+    "ctaAllPlatforms": "Toutes les plateformes et catalogues",
+    "facts": [
+      "Open source MIT",
+      "Windows · Linux · macOS",
+      "6 langues",
+      "Aucune donnée de jeu incluse"
+    ],
+    "compare": {
+      "heading": "Du 4:3 portable au rendu HD écran large natif",
+      "sub": "Fais glisser le curseur sur trois vraies captures en jeu pour comparer le rendu Nintendo DS et 3DS d'origine au moteur HD écran large natif d'IE Recomp.",
+      "hint": "Fais glisser pour comparer",
+      "rangeAria": "Curseur de comparaison avant / après entre la console d'origine et IE Recomp en écran large HD",
+      "captionRight": "100 % vraies captures du moteur · compilé localement depuis ta cartouche",
+      "scenes": [
+        {
+          "tab": "Exploration",
+          "beforeAlt": "Scène d'exploration d'Inazuma Eleven 2 sur Nintendo DS d'origine en 256 × 192 (4:3)",
+          "afterAlt": "Scène d'exploration d'Inazuma Eleven 2 dans IE Recomp en 3D ×4 et écran large 16:9 avec petit écran carte",
+          "beforeLabel": "DS d'origine · 256 × 192 (4:3)",
+          "afterLabel": "IE Recomp · 3D ×4 · 16:9 + Petit écran",
+          "caption": "Exploration d'Inazuma Eleven 2 (Ehime) : 3D nette en ×4, vrai champ de vision en écran large 16:9 et petit écran carte déplaçable."
+        },
+        {
+          "tab": "Match",
+          "beforeAlt": "Technique spéciale en match dans Inazuma Eleven 2 sur Nintendo DS d'origine en 256 × 192 (4:3)",
+          "afterAlt": "Technique spéciale en match dans Inazuma Eleven 2 sous IE Recomp en 3D ×4 et écran large 16:9 avec petit écran HUD",
+          "beforeLabel": "DS d'origine · 256 × 192 (4:3)",
+          "afterLabel": "IE Recomp · 3D ×4 · 16:9 + HUD match",
+          "caption": "Technique spéciale en match dans Inazuma Eleven 2 : modèles 3D et stade haute définition, cadrage 16:9 complet et HUD compact en haut à droite."
+        },
+        {
+          "tab": "IE3 (Aperçu)",
+          "beforeAlt": "Scène d'exploration d'Inazuma Eleven 3 : Team Ogre Attacks! sur Nintendo 3DS d'origine en 320 × 240 (4:3)",
+          "afterAlt": "Scène d'exploration d'Inazuma Eleven 3 : Team Ogre Attacks! dans l'aperçu 3DS d'IE Recomp en 3D HD et écran large 16:9",
+          "beforeLabel": "3DS d'origine · 320 × 240 (4:3)",
+          "afterLabel": "Aperçu IE3 3DS · 3D HD · 16:9",
+          "caption": "Premier aperçu de ie-recomp-engine-3ds (MIT, en développement) : Inazuma Eleven 3 : Team Ogre Attacks! en natif 3D HD et écran large 16:9."
+        }
+      ]
+    },
+    "featuresH": "Pensé pour les PC modernes, fidèle aux jeux d'origine",
+    "featuresSub": "Chaque amélioration tourne directement dans le moteur C++ natif avec des réglages dédiés par jeu.",
+    "features": [
+      {
+        "title": "Écran large (Auto · 16:9 · 21:9)",
+        "text": "Le mode Auto détecte le format de ton écran (dont le 16:10 sur Steam Deck) et élargit la caméra 3D avec un petit écran déplaçable."
+      },
+      {
+        "title": "Résolution 3D jusqu'à ×10 (presque 4K)",
+        "text": "De la DS d'origine (256 × 192) jusqu'à 2560 × 1920 ou Auto, avec SMAA, FXAA, AMD FSR 1, lissage des textures et texte HD en option."
+      },
+      {
+        "title": "Modes 60 FPS et 30 FPS",
+        "text": "Fluidité 3D à 60 fps, accélération ×4, retour en arrière de 30 s, sauvegardes rapides et futur mode 30 fps pour la génération d'images."
+      },
+      {
+        "title": "Manette et seconde fenêtre",
+        "text": "Prise en charge complète de la manette avec vibrations, curseur tactile au stick droit, icônes dynamiques et future seconde fenêtre."
+      },
+      {
+        "title": "Éditeurs de sauvegarde et de mods",
+        "text": "Modifie tes sauvegardes avec copies de sécurité automatiques (points, objets, niveaux et les 6 emplacements de techniques par joueur), ou personnalise joueurs, équipes et boutiques en mods partageables."
+      },
+      {
+        "title": "Succès",
+        "text": "Suis les succès par sauvegarde avec notifications en jeu et synchronisation RecompLauncher (Classé / Libre) à venir."
+      },
+      {
+        "title": "6 langues intégrées",
+        "text": "Parité complète en français, anglais, espagnol, italien, allemand et japonais dans le launcher, le menu pause, les guides et le site."
+      },
+      {
+        "title": "100 % local et open source",
+        "text": "Zéro ROM, zéro clé, zéro télémétrie, sans publicité et sans compte requis en solo. Code ouvert sous licence MIT."
+      }
+    ],
+    "howH": "Comment fonctionne la recompilation statique",
+    "howSub": "Sans couche d'émulation : ta cartouche est traduite une seule fois sur ton ordinateur en programme natif.",
+    "pipeline": [
+      {
+        "title": "Ta cartouche",
+        "sub": "Copie .nds (en local)"
+      },
+      {
+        "title": "Recompilateur statique",
+        "sub": "Code ARM → C++ natif"
+      },
+      {
+        "title": "Jeu PC natif",
+        "sub": "HD · Écran large · 60 fps"
+      }
+    ],
+    "pipelineAria": "Schéma en trois étapes de la recompilation statique depuis ta cartouche vers un jeu PC natif",
+    "howCta": "Lire le guide complet pas à pas",
+    "gamesH": "Les jeux pris en charge en un coup d'œil",
+    "gamesSub": "19 cartouches vérifiées (13 DS + 6 3DS EU en Aperçu) regroupées sous une entrée claire par jeu avec détection automatique Région · Langue.",
+    "gamesCta": "Voir toutes les cartouches compatibles",
+    "gamesPreview": [
+      {
+        "status": "Jouable",
+        "regions": "5 cartouches DS · EU FR / EN / IT (ES et JP Aperçu ensuite)",
+        "desc": "Histoire et après-jeu terminés en français ; versions européennes anglaise et italienne testées et jouables."
+      },
+      {
+        "status": "Jouable",
+        "regions": "8 cartouches DS · Tempête de Feu et de Glace · FR / EN (IT et ES ensuite)",
+        "desc": "Les deux versions jouables jusqu'au générique et l'après-jeu, avec mod texte HD et éditeurs de jeu et de sauvegarde (6 techniques) intégrés."
+      },
+      {
+        "status": "Aperçu (en développement)",
+        "regions": "6 cartouches 3DS européennes · Team Ogre Attacks! d'abord",
+        "desc": "Notre propre moteur 3DS open source, en plein développement. Team Ogre Attacks! arrive d'abord en aperçu : 3D HD nette, écran large, son sans clic, succès et présence Discord. Pas encore publié."
+      }
+    ],
+    "communityH": "Besoin d'aide, envie de partager un mod ou de suivre l'avancement ?",
+    "communityP": "Rejoins la communauté IE Recomp sur Discord ou suis le développement sur nos dépôts publics MIT sur GitHub.",
+    "communityDiscord": "Rejoindre Discord",
+    "communityGithub": "Voir sur GitHub"
+  },
+  "games": {
+    "h1": "Jeux et cartouches pris en charge",
+    "lead": "19 cartouches vérifiées (13 Nintendo DS + 6 Nintendo 3DS EU en Aperçu) : IE Recomp reconnaît automatiquement la région et la langue exactes de ta cartouche en gardant son titre d'origine accompagné du nom traduit de l'édition. Tu fournis toujours ta propre copie légale.",
+    "filters": {
+      "all": "Tous les jeux",
+      "ds": "Nintendo DS",
+      "3ds": "Nintendo 3DS",
+      "playable": "Jouables",
+      "dev": "En développement"
+    },
+    "cards": [
+      {
+        "subtitle": "5 cartouches Nintendo DS vérifiées (2008 / 2011)",
+        "status": "Jouable",
+        "summary": "Le premier chapitre de Raimon en natif sur PC. L'histoire et l'après-jeu français sont joués jusqu'au générique ; les versions européennes anglaise et italienne utilisent le même programme et sont testées. L'espagnol (YEES) et le japonais 2008 (YEEJ, Aperçu) arrivent à la prochaine version.",
+        "features": [
+          "Écran large 16:9 / 21:9",
+          "3D HD ×1–×10",
+          "3D à 60 fps",
+          "Succès",
+          "Éditeur save 6 techniques & mods (EU prochaine)"
+        ]
+      },
+      {
+        "subtitle": "8 cartouches Nintendo DS vérifiées (4 langues européennes × 2 éditions)",
+        "status": "Jouable",
+        "summary": "Les deux versions sont jouables du début jusqu'au générique et à l'après-jeu avec 3D HD, écran large, texte HD en option, éditeurs de sauvegarde (6 techniques) et de mods intégrés et suivi des succès. Les cartouches italiennes et espagnoles arrivent à la prochaine version.",
+        "features": [
+          "Écran large 16:9 / 21:9",
+          "3D HD ×1–×10",
+          "Mod texte HD",
+          "Éditeur save 6 techniques & mods",
+          "Succès"
+        ]
+      },
+      {
+        "subtitle": "6 cartouches Nintendo 3DS européennes · Team Ogre Attacks! d'abord",
+        "status": "Aperçu (en développement)",
+        "summary": "Tourne sur ie-recomp-engine-3ds, notre moteur MIT pour Nintendo 3DS. Pas encore publié : Team Ogre Attacks! arrive d'abord en aperçu, puis Bomb Blast et Lightning Bolt. Il te faut un dump .3ds / .cci déchiffré de ta propre cartouche européenne. L'aperçu apporte une 3D HD nette (×2 / ×4), l'écran large (supertechniques comprises), un son sans clic, 20 succès, la présence Discord et le résumé de tes sauvegardes dans le launcher.",
+        "features": [
+          "3D HD ×2 / ×4",
+          "Écran large 16:9 / 21:9",
+          "Son sans clic",
+          "20 succès",
+          "Présence Discord",
+          "Vulkan · Direct3D 11 · OpenGL · Metal"
+        ]
+      }
+    ],
+    "galleryH": "Vraies captures du moteur",
+    "gallerySub": "Rendus natifs en écran large HD issus de nos moteurs DS et 3DS — aucun visuel promotionnel ni montage factice.",
+    "galleryCta": "Ouvrir le comparateur avant / après",
+    "gallery": [
+      {
+        "alt": "Exploration d'Inazuma Eleven 2 à Ehime en natif 3D ×4 et écran large 16:9",
+        "badge": "Nintendo DS · 3D ×4 · 16:9",
+        "title": "Exploration DS (Inazuma Eleven 2)",
+        "caption": "Élargissement natif de la caméra en 16:9 avec bâtiments et personnages en 3D ×4 et petit écran carte déplaçable."
+      },
+      {
+        "alt": "Technique spéciale en match dans Inazuma Eleven 2 en natif 3D ×4 et écran large 16:9",
+        "badge": "Nintendo DS · Match · 16:9",
+        "title": "Match DS et techniques spéciales",
+        "caption": "Techniques spéciales en 3D haute définition sur tout le terrain en 16:9 avec le HUD compact en coin."
+      },
+      {
+        "alt": "Exploration d'Inazuma Eleven 3 : Team Ogre Attacks! dans l'aperçu 3DS d'IE Recomp en 3D HD et 16:9",
+        "badge": "Nintendo 3DS · Aperçu",
+        "title": "Aperçu IE3 3DS (en développement)",
+        "caption": "Première capture de ie-recomp-engine-3ds (MIT) : Team Ogre Attacks! en 3D HD nette et en écran large 16:9."
+      }
+    ],
+    "matrixH": "Tableau des fonctionnalités",
+    "matrixSub": "État honnête entre ce qui est déjà publié et les prochaines étapes.",
+    "matrixCols": [
+      "Jeu",
+      "Console",
+      "Écran large",
+      "3D HD",
+      "Éditeur de save",
+      "Éditeur de mods",
+      "Succès",
+      "État"
+    ],
+    "matrixRows": [
+      [
+        "Inazuma Eleven (5 cartouches)",
+        "Nintendo DS",
+        "✓ Auto / 16:9 / 21:9",
+        "✓ Jusqu'à ×10",
+        "◐ EU 6 tech. (prochaine ; YEEJ lecture seule)",
+        "◐ EU prochaine",
+        "✓ Intégrés",
+        "Jouable (FR/EN/IT ; ES et YEEJ Aperçu ensuite)"
+      ],
+      [
+        "Inazuma Eleven 2 (8 cartouches)",
+        "Nintendo DS",
+        "✓ Auto / 16:9 / 21:9",
+        "✓ Jusqu'à ×10",
+        "✓ FR 6 tech. (EN/IT/ES ensuite)",
+        "✓ FR (EN/IT/ES ensuite)",
+        "✓ Intégrés",
+        "Jouable (FR/EN ; IT/ES ensuite)"
+      ],
+      [
+        "Inazuma Eleven 3 (6 cartouches EU)",
+        "Nintendo 3DS",
+        "◐ 16:9 / 21:9 + Hissatsu",
+        "◐ Net ×2 / ×4",
+        "○ Prévu (lecture ina3*.dat)",
+        "○ Prévu (textures HD)",
+        "◐ 20 (335 pts)",
+        "Aperçu (en développement)"
+      ]
+    ],
+    "roadmapH": "À l'horizon (en développement, non publié)",
+    "roadmapP": "Au-delà des versions PC DS et 3DS, nous préparons des sauvegardes cloud chiffrées en option (3 sauvegardes par jeu), un mode Multijoueur en ligne pour Inazuma Eleven 1, et une appli Android unique chargeant des modules de jeu. Rien de tout cela n'est encore ouvert : suis l'avancement sur Discord et GitHub.",
+    "states": {
+      "playable": "Jouable",
+      "next": "Prochaine version",
+      "previewNext": "Aperçu (prochaine)",
+      "previewDev": "Aperçu (en dev)"
+    }
+  },
+  "download": {
+    "h1": "Télécharger IE Recomp",
+    "lead": "Télécharge toujours IE Recomp uniquement depuis notre page officielle GitHub Releases, nos dépôts GitHub ou les catalogues communautaires reconnus. Nous ne publions jamais de lien direct vers un fichier exécutable ni aucune ROM.",
+    "currentNote": "Version publiée actuelle : Launcher v{version} (la page GitHub Releases propose toujours la dernière version stable).",
+    "platforms": [
+      {
+        "name": "Windows 10 / 11 (64 bits)",
+        "status": "Disponible",
+        "desc": "Installateur ou archive portable sur la page officielle GitHub Releases. Contient tout le nécessaire pour compiler ta cartouche en jeu natif.",
+        "note": "Windows SmartScreen peut afficher un avertissement tant que la signature SignPath Foundation est en cours : clique sur « Informations complémentaires » puis « Exécuter quand même », ou consulte le scan VirusTotal.",
+        "cta": "Ouvrir GitHub Releases"
+      },
+      {
+        "name": "Linux et Steam Deck (x86-64)",
+        "status": "Testé",
+        "desc": "Archive portable AppImage ou tar.xz sur GitHub Releases. Testé sur Fedora (KDE) et compatible avec Ubuntu, Arch, Mint et SteamOS.",
+        "note": "Utilise le compilateur C++ du système (g++ / c++). Sans FUSE 3, prends l'archive tar.xz.",
+        "cta": "Ouvrir GitHub Releases"
+      },
+      {
+        "name": "macOS 11+ (Apple Silicon et Intel)",
+        "status": "Testé",
+        "desc": "Image disque universelle .dmg sur GitHub Releases, testée sur Apple Silicon (M1 et ultérieur). Utilise les outils en ligne de commande gratuits d'Apple.",
+        "note": "Non notarié par Apple pour l'instant : autorise une fois dans Réglages Système › Confidentialité et sécurité › Ouvrir quand même.",
+        "cta": "Ouvrir GitHub Releases"
+      },
+      {
+        "name": "Android",
+        "status": "En développement",
+        "desc": "Une seule appli Android qui charge des modules de jeu (pas d'APK autonome par jeu), avec disposition tactile adaptée et manette.",
+        "note": "Pas encore publié : prévu après le cycle PC et l'aperçu d'IE3 (3DS).",
+        "cta": "Suivre sur GitHub"
+      },
+      {
+        "name": "iOS / iPadOS",
+        "status": "Reporté",
+        "desc": "Pas sur l'App Store : les règles d'Apple empêchent la recompilation statique sans distribuer le code du jeu. Aucun interpréteur prévu.",
+        "note": "Un futur fichier .ipa compilé localement sur Mac en sideloading ne sera envisagé qu'après Android v1 et Inazuma Eleven 3 (3DS).",
+        "cta": "Lire la FAQ iOS"
+      }
+    ],
+    "catalogsH": "Dépôts officiels et catalogues communautaires",
+    "catalogsSub": "Tu préfères passer par un annuaire de recompilation ou compiler depuis les sources ?",
+    "catalogs": [
+      {
+        "title": "Decomp Buddy",
+        "text": "Fiche officielle du projet sur Decomp Buddy avec suivi des versions."
+      },
+      {
+        "title": "RecompLauncher",
+        "text": "Retrouve IE Recomp sur RecompLauncher (synchronisation des succès à venir)."
+      },
+      {
+        "title": "Dépôt du launcher",
+        "text": "Code source complet Tauri 2 + React, suivi des tickets et notes de version."
+      },
+      {
+        "title": "Moteurs DS et 3DS (MIT)",
+        "text": "Recompilateurs et moteurs C++20 publics pour Nintendo DS et Nintendo 3DS."
+      }
+    ],
+    "trustH": "Transparence et vérifications",
+    "trust": [
+      {
+        "title": "100 % open source MIT",
+        "text": "Chaque ligne du launcher et des moteurs DS et 3DS est consultable sur GitHub."
+      },
+      {
+        "title": "Scan VirusTotal automatique",
+        "text": "Les fichiers publiés sont analysés automatiquement sur VirusTotal dans la CI."
+      },
+      {
+        "title": "SignPath Foundation",
+        "text": "Chaîne de signature open source Windows directement sur les serveurs GitHub."
+      },
+      {
+        "title": "Ta propre cartouche",
+        "text": "Zéro fichier de jeu, zéro clé de déchiffrement et aucun téléchargement de ROM."
+      }
+    ],
+    "cartridgeTitle": "Utilise ta propre copie de cartouche",
+    "cartridgeText": "IE Recomp ne contient, n'héberge et ne télécharge jamais de fichier de jeu Nintendo DS ou 3DS. Tu dois fournir un fichier .nds copié depuis une cartouche physique qui t'appartient."
+  },
+  "guide": {
+    "h1": "Guide de démarrage",
+    "lead": "Passe de ta propre cartouche Nintendo DS au jeu natif en HD écran large sur PC en quatre étapes simples.",
+    "fullGuideCta": "Lire le guide complet du joueur sur GitHub",
+    "fullGuideUrl": "https://github.com/NassCT/ie-recomp/blob/main/docs/player-guide.fr.md",
+    "steps": [
+      {
+        "title": "Copie ta propre cartouche",
+        "summary": "IE Recomp ne contient aucun fichier du jeu. Fais une copie .nds propre et non modifiée depuis ta propre cartouche Nintendo DS (par exemple avec GodMode9 sur une 3DS/2DS qui t'appartient).",
+        "bullets": [
+          "Garde une copie intacte : un fichier modifié, tronqué ou abîmé est refusé à la vérification.",
+          "Pour Inazuma Eleven 3 (3DS, à venir) : il faut un dump .3ds ou .cci déjà déchiffré depuis ta propre cartouche européenne — IE Recomp ne fournit aucune clé."
+        ]
+      },
+      {
+        "title": "Lance IE Recomp et ajoute ta cartouche",
+        "summary": "Installe ou extrais le launcher depuis GitHub Releases puis ouvre-le. Au premier démarrage il s'ouvre en anglais : passe en français dans Paramètres › Langue.",
+        "bullets": [
+          "Clique sur « Ajouter une cartouche » (ou glisse ton fichier .nds dans la fenêtre).",
+          "Le launcher lit l'en-tête localement et détecte le jeu, l'édition, la région et la langue (FR, EU · EN, IT…).",
+          "Plusieurs régions d'un même jeu peuvent cohabiter, chacune avec ses sauvegardes, ses mods et ses réglages."
+        ]
+      },
+      {
+        "title": "Compilation native automatique",
+        "summary": "Sur la page d'accueil, lance la préparation. Le launcher traduit le code ARM de la cartouche en C++ et compile un jeu natif pour ton PC. Cela prend quelques minutes une seule fois et peut être annulé proprement.",
+        "bullets": [
+          "Windows : le compilateur est géré automatiquement par le launcher.",
+          "Linux : installe une fois le compilateur C++ de ta distribution avant de préparer le jeu.",
+          "macOS : installe une fois les outils en ligne de commande gratuits d'Apple dans le Terminal."
+        ]
+      },
+      {
+        "title": "Commandes, écran large et seconde fenêtre",
+        "summary": "Règle l'affichage, le son et les commandes dans le launcher (Paramètres) ou en direct dans le jeu avec Échap (ou le bouton Home de la manette).",
+        "bullets": [
+          "La résolution 3D démarre à ×2 (512 × 384) et monte jusqu'à ×10 (2560 × 1920) ou en mode Auto.",
+          "L'écran large est sur Auto par défaut (détecte 16:9, 21:9 ou 16:10 sur console PC portable).",
+          "À venir à la prochaine version : la seconde fenêtre permet de déplacer l'écran tactile sur un second moniteur.",
+          "Inazuma Eleven 3 (aperçu 3DS) : la 3D est dessinée par ta carte graphique (Vulkan, Direct3D 11, OpenGL ou Metal) en ×2 ou ×4, avec l'écran large et un son sans clic."
+        ]
+      }
+    ],
+    "controlsH": "Commandes et raccourcis par défaut",
+    "controlsSub": "Chaque touche et chaque bouton de manette se reconfigure dans Paramètres › Commandes ou dans le menu pause.",
+    "controlsCols": [
+      "Action",
+      "Clavier (AZERTY)",
+      "Manette"
+    ],
+    "controlsRows": [
+      [
+        "Croix / Déplacement",
+        "Z Q S D ou flèches",
+        "Croix directionnelle / Stick gauche"
+      ],
+      [
+        "Boutons DS A / B / X / Y",
+        "V / C / X / W",
+        "Boutons droite / bas / haut / gauche"
+      ],
+      [
+        "Gâchettes L / R",
+        "A / E",
+        "LB / RB (L1 / R1)"
+      ],
+      [
+        "Écran tactile (Stylet)",
+        "Clic gauche souris",
+        "Curseur stick droit + clic stick"
+      ],
+      [
+        "Menu pause",
+        "Échap",
+        "Bouton Home / Guide"
+      ],
+      [
+        "Accélération (×4)",
+        "Tab (maintenu) / F2 (bascule)",
+        "Gâchette droite (R2, maintenue)"
+      ],
+      [
+        "Retour en arrière (30 s)",
+        "R (maintenu)",
+        "Gâchette gauche (L2, maintenue)"
+      ],
+      [
+        "Sauvegarde rapide / Charger",
+        "F5 / F9 (emplacements F6 / F7)",
+        "Menu pause › Sauvegardes rapides"
+      ],
+      [
+        "Plein écran / Inverser / Capture",
+        "F11 / F4 / F12",
+        "Configurable"
+      ]
+    ],
+    "pipTipTitle": "Astuce pour le petit écran (Picture-in-Picture)",
+    "pipTipBody": "En mode écran large, maintiens le clic droit pour placer le petit écran où tu veux, utilise la molette dessus pour changer sa taille et fais un double-clic droit pour le remettre à sa place et sa taille de base.",
+    "troubleH": "Dépannage rapide",
+    "troubleSub": "Les vérifications les plus utiles avant d'envoyer un rapport de bug.",
+    "trouble": [
+      {
+        "q": "Windows affiche « Windows a protégé votre ordinateur » ou macOS bloque l'ouverture",
+        "a": "Les versions sont open source et pas encore signées commercialement. Sur Windows clique sur « Informations complémentaires » › « Exécuter quand même ». Sur macOS ouvre Réglages Système › Confidentialité et sécurité › « Ouvrir quand même »."
+      },
+      {
+        "q": "Le jeu ralentit ou saccade",
+        "a": "La 3D est calculée par le processeur et son coût grandit vite avec la résolution. Reviens à ×2 (ou passe sur Auto dans Menu pause › Affichage) et coupe la 3D à 60 fps."
+      },
+      {
+        "q": "Ma sauvegarde rapide ne se charge plus après une mise à jour",
+        "a": "Les sauvegardes rapides dépendent exactement de la version du moteur qui les a créées. Ta sauvegarde normale (.sav) reste intacte : charge-la puis sauvegarde en jeu."
+      },
+      {
+        "q": "Sur Linux, l'AppImage indique « No suitable fusermount binary found »",
+        "a": "Installe le paquet fuse3 de ta distribution, ou utilise l'archive portable tar.xz sur GitHub Releases (qui ne demande pas FUSE)."
+      },
+      {
+        "q": "Comment envoyer un rapport de bug proprement ?",
+        "a": "Utilise le bouton « Signaler un bug » dans le launcher (en bas à droite ou Paramètres › Avancé). Les chemins contenant ton nom d'utilisateur sont masqués automatiquement avant l'envoi dans #bugs. Ne joins jamais de cartouche."
+      }
+    ]
+  },
+  "faq": {
+    "h1": "Questions fréquentes",
+    "lead": "Des réponses claires sur la recompilation statique, la légalité, les plateformes, les sauvegardes et les prochaines étapes.",
+    "searchPlaceholder": "Filtrer les questions (ex. : iOS, Linux, émulateur, sauvegardes, ROM…)",
+    "searchAria": "Filtrer les questions de la FAQ",
+    "noResults": "Aucune question ne correspond à ta recherche.",
+    "groups": [
+      {
+        "title": "Général et légalité",
+        "items": [
+          {
+            "q": "IE Recomp est-il un émulateur ?",
+            "a": "Non. C'est une recompilation statique : les instructions ARM de la cartouche Nintendo DS sont traduites une seule fois en C++ natif et compilées pour ton PC. Seules les fonctions console appelées par le jeu (affichage, son, tactile, sauvegardes) sont reconstruites dans le moteur open source, ce qui permet la 3D HD, l'écran large et le 60 fps."
+          },
+          {
+            "q": "Le jeu ou une ROM sont-ils fournis ?",
+            "a": "Jamais. IE Recomp ne contient aucune donnée de jeu, aucun visuel officiel de LEVEL-5 ni aucune clé de chiffrement, et n'en télécharge jamais. Tu dois copier ta propre cartouche physique (.nds, ou un dump .3ds / .cci déchiffré pour Inazuma Eleven 3 à venir) et la fournir localement au launcher."
+          },
+          {
+            "q": "Est-ce gratuit ? Faut-il un compte ?",
+            "a": "Oui : 100 % gratuit et open source sous licence MIT, sans publicité, sans boutique et sans compte pour jouer en solo. Les sauvegardes cloud chiffrées et le multijoueur en ligne viendront plus tard en services facultatifs séparés."
+          },
+          {
+            "q": "Est-ce Inazuma Eleven Re ?",
+            "a": "Non. Inazuma Eleven Re est le remake officiel de LEVEL-5. IE Recomp est un projet indépendant et non officiel créé par des fans pour recompiler les jeux Nintendo DS (et bientôt 3DS) d'origine depuis tes propres cartouches."
+          },
+          {
+            "q": "Quelles cartouches et éditions sont vérifiées ?",
+            "a": "19 cartouches vérifiées (13 Nintendo DS + 6 Nintendo 3DS EU en Aperçu) sont détectées automatiquement avec leurs étiquettes Région · Langue : Inazuma Eleven (5 DS : YEEF FR, YEEP EU-EN, YEEI IT, YEES ES prochaine version et japonais 2008 YEEJ en Aperçu prochaine version), Inazuma Eleven 2 Tempête de Feu et Tempête de Glace (8 DS : BEEF/BEBF FR, BEEP/BEBP EU-EN, puis BEEI/BEBI IT et BEES/BEBS ES prochaine version) et Inazuma Eleven 3 sur Nintendo 3DS Europe (6 éditions en Aperçu en développement, non publiées : Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ)."
+          }
+        ]
+      },
+      {
+        "title": "Sauvegardes, copies de sécurité et mises à jour",
+        "items": [
+          {
+            "q": "Puis-je importer ma sauvegarde de DS ou d'émulateur ?",
+            "a": "Oui. Ouvre l'onglet Sauvegardes (ou clique sur Importer à l'accueil) pour importer un fichier .sav ou .dsv standard sur DS, ainsi que des sauvegardes ina3{O,B,S}_save.dat vérifiées (avec lecture réelle du résumé) pour Inazuma Eleven 3 (3DS, à venir). Avant chaque partie, le launcher conserve des copies de sécurité automatiques (jusqu'à 250 Mo, sauvegardes rapides comprises)."
+          },
+          {
+            "q": "Que permet de modifier l'éditeur de sauvegarde intégré au launcher ?",
+            "a": "Sur les sauvegardes européennes vérifiées d'Inazuma Eleven 1 et 2 (le japonais YEEJ en Aperçu reste en lecture seule), l'éditeur ajuste sans risque les points de prestige, les points d'amitié, les quantités d'objets (0 à 99, objets clés et d'histoire verrouillés), le niveau de chaque joueur (1 à 99 avec recalcul du niveau d'équipe) ainsi que les 6 emplacements de techniques spéciales apprises par joueur. Une copie de sécurité est créée automatiquement avant chaque écriture et la sauvegarde est marquée Modifiée."
+          },
+          {
+            "q": "Pourquoi mes sauvegardes rapides ne marchent-elles plus après une mise à jour ?",
+            "a": "Les sauvegardes rapides figent l'état mémoire exact d'une version précise du moteur. Ta sauvegarde normale du jeu (.sav) traverse toutes les mises à jour sans souci : garde toujours la sauvegarde du jeu comme sauvegarde principale."
+          }
+        ]
+      },
+      {
+        "title": "Plateformes (Linux, macOS, Steam Deck, Android, iOS)",
+        "items": [
+          {
+            "q": "Ça marche sous Linux, Steam Deck ou macOS ?",
+            "a": "Oui, Linux et macOS sont testés. Sous Linux et Steam Deck (SteamOS), prends l'AppImage ou l'archive tar.xz avec le compilateur g++ / c++ du système. Sur macOS 11+, utilise le .dmg universel (testé sur Apple Silicon ; les Mac Intel devraient aussi fonctionner) avec les outils en ligne de commande gratuits d'Apple (xcode-select --install)."
+          },
+          {
+            "q": "Où en est la version Android ?",
+            "a": "Android est en développement et n'est pas encore publié. Plutôt que des APK complets par jeu, IE Recomp repose sur une appli launcher unique qui charge des modules de jeu compilés, avec la compilation directe sur téléphone prévue en jalon suivant la v1."
+          },
+          {
+            "q": "Une version iOS / iPadOS est-elle prévue ?",
+            "a": "Pas sur l'App Store, et jamais sous forme d'émulateur interprété. Les règles d'Apple empêchent de charger du code natif recompilé localement sans distribuer le code du jeu (ce qu'IE Recomp refuse absolument). Selon la décision 0013, iOS est reporté après Android v1 et Inazuma Eleven 3 (3DS) ; la voie cible future sera un .ipa compilé localement sur Mac puis installé en sideloading (AltStore, SideStore ou TrollStore), avec import des fichiers de jeu via l'app Fichiers."
+          }
+        ]
+      },
+      {
+        "title": "Dépannage et écosystème",
+        "items": [
+          {
+            "q": "Windows SmartScreen ou macOS Gatekeeper m'avertit : est-ce sûr ?",
+            "a": "Oui. Chaque version est compilée de façon transparente depuis le code public MIT sur GitHub Actions et analysée sur VirusTotal. La signature Windows open source via SignPath Foundation est en cours ; d'ici là, clique sur « Informations complémentaires » › « Exécuter quand même » sous Windows, ou « Ouvrir quand même » dans Confidentialité et sécurité sur macOS."
+          },
+          {
+            "q": "Le jeu est lent sur mon PC : que faut-il changer ?",
+            "a": "Sur Nintendo DS, la 3D est calculée par le processeur : baisse d'abord la résolution 3D à ×2 (512 × 384) ou choisis Auto dans Menu pause › Affichage, et désactive la 3D à 60 fps (le rendu 3D multi-cœur arrive dans la prochaine mise à jour). Sur Inazuma Eleven 3 (3DS, à venir), le rendu passe par le GPU en Vulkan, Direct3D 11, OpenGL ou Metal en ×2 ou ×4 net."
+          },
+          {
+            "q": "IE Recomp fonctionne-t-il avec RecompLauncher et Decomp Buddy ?",
+            "a": "Oui ! IE Recomp est référencé sur Decomp Buddy et RecompLauncher. La prochaine version ajoute la synchronisation directe des succès avec RecompLauncher (mode Classé en partie normale, mode Libre dès qu'une sauvegarde rapide ou un retour en arrière est utilisé), en plus des 20 succès (335 pts) déjà prêts pour l'aperçu d'Inazuma Eleven 3 (3DS)."
+          }
+        ]
+      }
+    ]
+  },
+  "mods": {
+    "h1": "Mods, éditeur de jeu et éditeur de sauvegarde",
+    "lead": "Personnalise textures, polices, traductions, équipes, techniques et sauvegardes directement depuis le launcher — avec détection des conflits et zéro donnée de jeu partagée.",
+    "howH": "Fonctionnement des mods et ordre de chargement",
+    "howP": "Dans l'onglet Mods, clique sur « Installer un mod » ou glisse un dossier ou un .zip dans la fenêtre. IE Recomp gère les packs DS, patchs BPS, textures HD et traductions, ainsi que les packs de textures HD d'Inazuma Eleven 3 (3DS) (dossiers hd/textures/ et textures/, avec décompression automatique des archives .zip dans le launcher). Les mods activés sont numérotés dans leur ordre de chargement : en cas de conflit sur un fichier, le launcher le signale et te laisse les déplacer Plus tôt ou Plus tard.",
+    "stackTitle": "Exemple d'ordre de chargement (le dernier l'emporte)",
+    "stack": [
+      {
+        "title": "Mod Texte HD intégré",
+        "text": "Polices vectorielles nettes (Atkinson Hyperlegible / Rubik)"
+      },
+      {
+        "title": "Textures HD / Patch BPS communautaire",
+        "text": "Maillots personnalisés, terrains ou patch BPS propre"
+      },
+      {
+        "title": "Mod Éditeur (priorité haute)",
+        "text": "Tes propres réglages de joueurs, techniques, boutiques et matchs"
+      }
+    ],
+    "modGuideCta": "Lire « Ton premier mod en 5 minutes » sur GitHub (EN)",
+    "editorsH": "Éditeurs intégrés au launcher",
+    "editors": [
+      {
+        "title": "Éditeur de jeu et de mods",
+        "desc": "Modifie les joueurs (noms, surnom, poste, élément, PE/PT, stats, techniques), les techniques spéciales, les équipes (maillots, formations, capitaines, numéros), les adversaires de l'histoire, les objets et les boutiques depuis ta cartouche préparée.",
+        "bullets": [
+          "Enregistre proprement dans un mod « Éditeur » qui ne contient QUE tes changements.",
+          "Désactive-le à tout moment dans l'onglet Mods pour retrouver le jeu d'origine.",
+          "Disponible sur Inazuma Eleven 2 FR aujourd'hui, et étendu à toutes les cartouches européennes IE1 et IE2 à la prochaine version (le japonais YEEJ reste en lecture seule)."
+        ]
+      },
+      {
+        "title": "Éditeur de sauvegarde sécurisé",
+        "desc": "Ajuste les points de prestige, les points d'amitié, la quantité des objets (0 à 99, objets clés et d'histoire verrouillés), le niveau de chaque joueur (1 à 99 avec recalcul du niveau d'équipe) et les 6 emplacements de techniques spéciales apprises par joueur.",
+        "bullets": [
+          "Copie de sécurité automatique avant chaque modification, avec restauration en un clic.",
+          "Les sauvegardes modifiées portent de façon transparente et permanente la mention Modifiée ; les importées portent Importée.",
+          "Compatible avec les sauvegardes européennes vérifiées IE1 et IE2 (le japonais YEEJ en Aperçu reste en lecture seule) sans toucher ta cartouche."
+        ]
+      }
+    ],
+    "packsH": "Ce que tu peux modifier",
+    "packs": [
+      {
+        "title": "Packs de textures HD (DS et 3DS)",
+        "text": "Remplace les textures basse définition par des packs communautaires plus nets au-delà de la résolution DS d'origine (×1), ou charge des packs Inazuma Eleven 3 (3DS) depuis hd/textures/ et textures/ (archives .zip décompressées automatiquement par le launcher)."
+      },
+      {
+        "title": "Texte HD et polices",
+        "text": "Inazuma Eleven 2 intègre un mod Texte HD permettant de choisir entre les pixels DS d'origine, Atkinson Hyperlegible ou Rubik."
+      },
+      {
+        "title": "Traductions de fans",
+        "text": "Installe une traduction du texte du jeu comme un mod classique puis active-la dans Paramètres › Langue › Texte du jeu."
+      }
+    ],
+    "rulesH": "Partager un mod proprement (règle zéro donnée de jeu)",
+    "doTitle": "Sûr et légal à partager",
+    "doItems": [
+      "Patchs binaires différentiels BPS créés proprement depuis une cartouche vérifiée",
+      "Textures originales, polices, sons ou fichiers de traduction que tu as créés",
+      "Dossiers de mods JSON / Éditeur contenant uniquement tes valeurs modifiées"
+    ],
+    "dontTitle": "Ne jamais inclure ni redistribuer",
+    "dontItems": [
+      "Copies de cartouches (.nds, .3ds, .cci, .cia) ou exécutables précompilés du jeu",
+      "Archives extraites non modifiées, scripts originaux ou visuels officiels sous droits",
+      "Sauvegardes contenant un nom personnel ou privé"
+    ]
+  },
+  "discord": {
+    "h1": "Rejoindre la communauté IE Recomp",
+    "lead": "Demande de l'aide, suis les avancées du moteur, partage tes mods, signale un bug proprement ou aide à affiner nos traductions en 6 langues sur le serveur Discord officiel.",
+    "joinCta": "Rejoindre IE Recomp sur Discord",
+    "inviteNote": "Invitation permanente · Ouvert à tous · Aucun compte requis pour consulter GitHub",
+    "translateNote": "Les annonces et guides sont publiés en français avec un bouton interactif 🌐 Translate pour les lire dans d'autres langues.",
+    "channelsH": "Ce que tu trouveras sur le serveur",
+    "channels": [
+      {
+        "title": "Annonces et notes de version",
+        "text": "Toutes les nouveautés vérifiées du launcher, du moteur DS et du futur moteur 3DS."
+      },
+      {
+        "title": "Aide et installation",
+        "text": "Entraide rapide pour Windows, Linux, Steam Deck, macOS et les manettes."
+      },
+      {
+        "title": "Forum #bugs",
+        "text": "Suivi structuré relié directement au bouton « Signaler un bug » du launcher."
+      },
+      {
+        "title": "Mods et créations",
+        "text": "Partage de patchs BPS propres, textures HD, traductions et créations de l'éditeur."
+      },
+      {
+        "title": "Discussion générale",
+        "text": "Échanges autour d'Inazuma Eleven, de tes équipes et du développement en cours."
+      }
+    ],
+    "bugsH": "Rapports de bug respectueux de ta vie privée",
+    "bugsP": "Inutile de chercher tes journaux à la main. Clique sur « Signaler un bug » dans le launcher (en bas à droite ou Paramètres › Avancé) pour poster un rapport clair dans #bugs :",
+    "bugsSteps": [
+      "Masquage automatique des chemins : ton nom d'utilisateur système (%USERPROFILE%, %APPDATA%, $HOME) est retiré automatiquement avant l'envoi.",
+      "Visibilité publique annoncée : le rapport apparaît dans le forum public #bugs pour faciliter le suivi — évite toute donnée personnelle dans tes captures.",
+      "Mode diagnostic : si l'équipe te demande plus de détails, active le Mode diagnostic dans Paramètres › Avancé le temps de reproduire le bug."
+    ],
+    "rulesH": "Règles de la communauté",
+    "rules": [
+      "Zéro piratage : ne demande jamais, ne partage jamais et ne mets aucun lien vers des ROM, dumps, clés ou fichiers protégés.",
+      "Respect mutuel : garde des échanges bienveillants envers les joueurs, moddeurs, traducteurs et contributeurs.",
+      "Bons salons : utilise les salons d'aide et #bugs pour éviter que les problèmes ne se perdent.",
+      "Pas de spam : partage uniquement de vrais mods, guides ou discussions liés au projet."
+    ],
+    "contribH": "Contribuer au code ou aux 6 langues",
+    "contribP": "IE Recomp est open source MIT et maintenu en français, anglais, espagnol, italien, allemand et japonais. Les relectures de traduction par des natifs, correctifs et retours de test sont toujours les bienvenus sur GitHub.",
+    "contribCta": "Découvrir les dépôts sur GitHub"
+  },
+  "legal": {
+    "h1": "Mentions légales et confidentialité",
+    "lead": "Informations légales d'édition, non-affiliation, licences open source et engagements de confidentialité du projet IE Recomp.",
+    "sections": [
+      {
+        "title": "1. Éditeur et hébergement (LCEN, art. 6-III-2)",
+        "paragraphs": [
+          "Le site IE Recomp (ierecomp.com) et le projet sont édités à titre non professionnel, gratuit et sans but lucratif par un particulier résidant en France sous le pseudonyme NassCT. Conformément à l'article 6, III, 2° de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'éditeur a communiqué ses éléments d'identification personnelle à son hébergeur.",
+          "Contact (utilisateurs, demandes RGPD, droits d'auteur et modération) : contact@ierecomp.com · Discord : https://discord.gg/wWQhqh8KJU · Code source : https://github.com/NassCT/ie-recomp.",
+          "Hébergement : les pages statiques du site sont servies par GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis). Le nom de domaine ierecomp.com et les futurs services en ligne optionnels sont hébergés par OVH SAS — 2 rue Kellermann, 59100 Roubaix, France — RCS Lille Métropole 424 761 419 — https://www.ovhcloud.com."
+        ]
+      },
+      {
+        "title": "2. Propriété intellectuelle et non-affiliation",
+        "paragraphs": [
+          "IE Recomp est un projet de fans indépendant, gratuit, open source et non officiel. Il n'est ni affilié, ni soutenu, ni approuvé par LEVEL-5 Inc. ou Nintendo Co., Ltd.",
+          "Inazuma Eleven ainsi que ses noms, personnages et marques appartiennent à LEVEL-5 Inc. Nintendo DS et Nintendo 3DS sont des marques déposées de Nintendo Co., Ltd.",
+          "Zéro donnée de jeu et zéro clé cryptographique : IE Recomp n'héberge, ne fournit et ne distribue aucune ROM, aucun fichier protégé, aucun art officiel sous droits et aucune clé de déchiffrement. Chaque joueur fournit localement sa propre cartouche légitime (interopérabilité)."
+        ]
+      },
+      {
+        "title": "3. Licence open source et crédits",
+        "paragraphs": [
+          "IE Recomp (launcher ie-recomp, moteur DS ie-recomp-engine, moteur 3DS ie-recomp-engine-3ds et bot Discord ie-recomp-bot) est distribué sous licence MIT.",
+          "Le projet s'appuie sur des briques open source dont ie3ogre-nds-recomp de matheus2x (MIT), Clockwork / Zakuro / ctrnative (MIT), SDL 3 (zlib), Dear ImGui (MIT), ds-decomp, AMD FidelityFX FSR 1, SMAA, Tauri et React. Les notices complètes sont disponibles dans le launcher (Paramètres › Crédits) et dans chaque kit."
+        ]
+      },
+      {
+        "title": "4. Confidentialité, zéro télémétrie et rapports de bug (RGPD)",
+        "paragraphs": [
+          "Ce site statique ne dépose aucun cookie de suivi, ne charge aucun script de mesure d'audience ni aucune publicité, et n'effectue aucune requête vers des CDN externes.",
+          "Le launcher hors-ligne et les moteurs de jeu ne contiennent aucune télémétrie. Si la vérification des mises à jour est active (désactivable dans Paramètres › Launcher), le launcher consulte l'API publique GitHub Releases. La présence Discord fonctionne uniquement en local avec l'application Discord lorsqu'elle est ouverte.",
+          "Rapports de bug volontaires : lors d'un envoi depuis le launcher, le titre, la description, les captures choisies et le journal récent (avec masquage automatique des chemins contenant ton nom d'utilisateur système) sont transmis à notre bot Discord puis publiés dans le forum public #bugs. Évite d'inclure toute donnée personnelle dans tes captures. Les journaux du bot tronquent les adresses IP.",
+          "Futurs services en ligne facultatifs (sauvegardes cloud / multijoueur, pas encore ouverts) : minimisation RGPD, chiffrement AES-256-GCM des sauvegardes, IP tronquées, export complet et suppression sous 30 jours encadrés par une politique dédiée. Contact : contact@ierecomp.com."
+        ]
+      },
+      {
+        "title": "5. Gratuité et soutien volontaire",
+        "paragraphs": [
+          "IE Recomp est entièrement gratuit, sans boutique, sans accès anticipé payant et sans aucun avantage en jeu.",
+          "Tout éventuel don reste strictement volontaire, sans contrepartie ni obligation, et peut aider librement le jeu, le serveur ou le projet."
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "h1": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée. Choisis une langue pour revenir à l'accueil.",
+    "home": "Retour à l'accueil"
+  },
+  "names": {
+    "editions": {
+      "ie1": "Inazuma Eleven",
+      "fire": "Tempête de Feu",
+      "ice": "Tempête de Glace",
+      "ogre": "Les Ogres attaquent !",
+      "bomb": "Feu Explosif",
+      "spark": "Foudre Céleste"
+    },
+    "regions": {
+      "FR": "France",
+      "EU": "Europe",
+      "IT": "Italie",
+      "ES": "Espagne",
+      "JP": "Japon"
+    },
+    "languages": {
+      "en": "Anglais",
+      "fr": "Français",
+      "it": "Italien",
+      "ja": "Japonais",
+      "es": "Espagnol",
+      "de": "Allemand"
+    },
+    "platforms": {
+      "ds": "Nintendo DS",
+      "3ds": "Nintendo 3DS"
+    }
+  }
+};
+
+export default fr;

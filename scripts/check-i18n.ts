@@ -1,0 +1,96 @@
+// Checks the six dictionaries: same keys and list lengths as English, no empty text, lists that
+// match the data in src/data/site.ts, and French typography. Lists strings left identical to English.
+import { DICTS, RAW } from '../src/i18n/all.ts';
+import {
+  CATALOGS, DISCORD_CHANNEL_ICONS, FAQ_GROUPS, FEATURE_ICONS, GALLERY, GAMES, GUIDE_COMMANDS, HOME_FACT_ICONS,
+  LANGS, LEGAL_SECTIONS, MOD_EDITOR_ICONS, MOD_PACK_ICONS, PAGES, PIPELINE_ICONS, PLATFORMS, SCENES, TRUST_ICONS,
+} from '../src/data/site.ts';
+
+const errors: string[] = [];
+const err = (msg: string) => errors.push(msg);
+
+function compare(base: unknown, other: unknown, path: string, lang: string) {
+  if (Array.isArray(base)) {
+    if (!Array.isArray(other)) return err(`${lang}: ${path} should be a list`);
+    if (base.length !== other.length) err(`${lang}: ${path} has ${other.length} items, English has ${base.length}`);
+    base.forEach((v, i) => compare(v, other[i], `${path}[${i}]`, lang));
+  } else if (base && typeof base === 'object') {
+    if (!other || typeof other !== 'object' || Array.isArray(other)) return err(`${lang}: ${path} should be an object`);
+    const b = base as Record<string, unknown>;
+    const o = other as Record<string, unknown>;
+    for (const k of Object.keys(b)) {
+      if (!(k in o)) err(`${lang}: missing key ${path}.${k}`);
+      else compare(b[k], o[k], `${path}.${k}`, lang);
+    }
+    for (const k of Object.keys(o)) if (!(k in b)) err(`${lang}: extra key ${path}.${k}`);
+  } else if (typeof base !== typeof other) {
+    err(`${lang}: ${path} should be a ${typeof base}`);
+  } else if (typeof other === 'string' && !other.trim()) {
+    err(`${lang}: ${path} is empty`);
+  }
+}
+
+function strings(value: unknown, path = ''): [string, string][] {
+  if (typeof value === 'string') return [[path, value]];
+  if (Array.isArray(value)) return value.flatMap((v, i) => strings(v, `${path}[${i}]`));
+  if (value && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => strings(v, path ? `${path}.${k}` : k));
+  return [];
+}
+
+for (const lang of LANGS) {
+  if (lang !== 'en') compare(RAW.en, RAW[lang], '', lang);
+  const t = DICTS[lang];
+  const len = (path: string, list: readonly unknown[], data: readonly unknown[]) => {
+    if (list.length !== data.length) err(`${lang}: ${path} has ${list.length} items, src/data/site.ts has ${data.length}`);
+  };
+  len('home.facts', t.home.facts, HOME_FACT_ICONS);
+  len('home.features', t.home.features, FEATURE_ICONS);
+  len('home.pipeline', t.home.pipeline, PIPELINE_ICONS);
+  len('home.compare.scenes', t.home.compare.scenes, SCENES);
+  len('home.gamesPreview', t.home.gamesPreview, GAMES);
+  len('games.cards', t.games.cards, GAMES);
+  len('games.gallery', t.games.gallery, GALLERY);
+  len('download.platforms', t.download.platforms, PLATFORMS);
+  len('download.catalogs', t.download.catalogs, CATALOGS);
+  len('download.trust', t.download.trust, TRUST_ICONS);
+  len('guide.steps', t.guide.steps, GUIDE_COMMANDS);
+  len('faq.groups', t.faq.groups, FAQ_GROUPS);
+  t.faq.groups.forEach((g, i) => len(`faq.groups[${i}].items`, g.items, FAQ_GROUPS[i]?.ids ?? []));
+  len('mods.editors', t.mods.editors, MOD_EDITOR_ICONS);
+  len('mods.packs', t.mods.packs, MOD_PACK_ICONS);
+  len('discord.channels', t.discord.channels, DISCORD_CHANNEL_ICONS);
+  len('legal.sections', t.legal.sections, LEGAL_SECTIONS);
+  for (const p of PAGES) if (!t.seo[p]) err(`${lang}: no seo.${p}`);
+  for (const [path, s] of strings(t)) {
+    if (/\s$|^\s/.test(s)) err(`${lang}: ${path} starts or ends with a space`);
+    if (/ {2}/.test(s)) err(`${lang}: ${path} has a double space`);
+    if (/\.exe\b/i.test(s)) err(`${lang}: ${path} mentions an .exe file`);
+  }
+  for (const p of PAGES) {
+    const d = t.seo[p].description.length;
+    if (d > 200) err(`${lang}: seo.${p}.description is ${d} characters (keep it under 200)`);
+  }
+}
+
+// French: narrow no-break space before ? ! : ; » and after «, never a plain or wide one.
+for (const [path, s] of strings(DICTS.fr)) {
+  if (/[ \u00a0][?!:;»]/.test(s)) err(`fr: ${path} has a plain space before a high sign: ${s}`);
+  if (/«(?!\u202f)/.test(s) || /[^\u202f]»/.test(s)) err(`fr: ${path} has « » without a narrow no-break space: ${s}`);
+}
+
+// Untranslated strings (same text as English) are listed so a human can check them; names,
+// codes and technical labels are expected to stay the same.
+const same: string[] = [];
+const enStrings = new Map(strings(DICTS.en));
+for (const lang of LANGS.filter((l) => l !== 'en')) {
+  for (const [path, s] of strings(DICTS[lang])) {
+    if (s.length > 24 && enStrings.get(path) === s && !/^https?:/.test(s)) same.push(`${lang}: ${path}`);
+  }
+}
+
+if (same.length) console.log(`note: ${same.length} long strings are identical to English:\n  ${same.join('\n  ')}`);
+if (errors.length) {
+  console.error(`check-i18n: ${errors.length} problem(s)\n  ${errors.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`check-i18n: ${LANGS.length} languages, ${strings(DICTS.en).length} strings each, all consistent`);
