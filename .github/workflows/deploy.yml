@@ -41,6 +41,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+          # .well-known/ (Discord domain check) is a hidden folder, left out by default
+          include-hidden-files: true
 
   deploy:
     needs: build
