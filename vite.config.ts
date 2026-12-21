@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 // Open Graph. Its path is the base path of every link and asset (e.g. https://nassct.github.io/ie-recomp-site/).
 const siteUrl = new URL(process.env.SITE_URL || 'https://ierecomp.com/');
 if (!siteUrl.pathname.endsWith('/')) siteUrl.pathname += '/';
-const launcherVersion = process.env.LAUNCHER_VERSION || '0.1.32';
+const launcherVersion = process.env.LAUNCHER_VERSION || '0.1.33';
 
 export default defineConfig({
   base: siteUrl.pathname,
