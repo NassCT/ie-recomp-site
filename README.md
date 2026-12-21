@@ -14,6 +14,7 @@ npm run dev       # development server (pages rendered in the browser)
 npm run build     # checks, then the static site in dist/ (one HTML file per page and language)
 npm run preview   # serve dist/ at http://localhost:4173
 npm run check     # build, then check every page in dist/
+npm run build:shared  # build, then export the look shared with the account server (dist-shared/)
 ```
 
 `SITE_URL` sets the address used by canonical links, hreflang, the sitemap and Open Graph
@@ -30,6 +31,16 @@ version shown on the download page.
 - In the browser, `src/entry-client.tsx` loads only the dictionary of the page's language and
   hydrates the page (language menu, mobile menu, before/after slider, filters, copy buttons).
   Everything is readable without JavaScript.
+
+## Shared with the account server
+
+The account pages of `api.ierecomp.com` (sign-in, two-factor step, account creation, legal and
+status pages) use this site's own components, not a copy made by hand. `npm run build:shared` runs
+`src/entry-shared.tsx` and `scripts/export-shared.ts`, which write `dist-shared/`: the compiled style
+sheet, the logo, icon and fonts, and the header and footer rendered by `Layout.tsx` in the six
+languages (site links made absolute, language links left as placeholders for the server). The
+server copies it with its `tools/sync-site-ui.sh` (`--check` reports a drift). After a change to
+the header, footer, buttons, cards or design tokens, run that script in the server too.
 
 ## Translations
 

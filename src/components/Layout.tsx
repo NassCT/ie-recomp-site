@@ -3,7 +3,7 @@ import { Icon } from './Icon.tsx';
 import { Btn } from './ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { asset, href } from '../lib/site-url.ts';
-import { LANGS, LANG_INFO, LINKS, NAV, CONTACT_EMAIL, type Page } from '../data/site.ts';
+import { LANGS, LANG_INFO, LINKS, NAV, CONTACT_EMAIL, type Lang, type Page } from '../data/site.ts';
 
 /** Closes a <details> menu on Escape or on a click outside it (works without JS as a plain toggle). */
 function useDismiss(ref: React.RefObject<HTMLDetailsElement | null>) {
@@ -38,8 +38,15 @@ export function Brand() {
   );
 }
 
+/** Where a language link leads: the same page in that language, unless the context says otherwise. */
+function useLangHref(): (l: Lang) => string {
+  const { page, langHref } = useSite();
+  return langHref ?? ((l: Lang) => href(l, page));
+}
+
 function LangMenu() {
-  const { lang, page, t } = useSite();
+  const { lang, t } = useSite();
+  const langHref = useLangHref();
   const ref = useRef<HTMLDetailsElement>(null);
   useDismiss(ref);
   return (
@@ -52,7 +59,7 @@ function LangMenu() {
       <ul className="lang-pop" aria-label={t.ui.langLabel}>
         {LANGS.map((l) => (
           <li key={l}>
-            <a href={href(l, page)} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+            <a href={langHref(l)} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
               <span>{LANG_INFO[l].native}</span>
               <span className="code">{LANG_INFO[l].short}</span>
             </a>
@@ -78,6 +85,7 @@ function NavLinks({ current }: { current: Page }) {
 
 function MobileMenu() {
   const { lang, page, t } = useSite();
+  const langHref = useLangHref();
   const ref = useRef<HTMLDetailsElement>(null);
   useDismiss(ref);
   return (
@@ -93,7 +101,7 @@ function MobileMenu() {
         <ul className="mnav-langs" aria-label={t.ui.langLabel}>
           {LANGS.map((l) => (
             <li key={l}>
-              <a href={href(l, page)} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LANG_INFO[l].native}>
+              <a href={langHref(l)} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LANG_INFO[l].native}>
                 {LANG_INFO[l].short}
               </a>
             </li>
@@ -104,7 +112,7 @@ function MobileMenu() {
   );
 }
 
-function Header() {
+export function Header() {
   const { lang, page, t } = useSite();
   return (
     <header className="hdr">
@@ -123,8 +131,9 @@ function Header() {
   );
 }
 
-function Footer() {
-  const { lang, page, t } = useSite();
+export function Footer() {
+  const { lang, t } = useSite();
+  const langHref = useLangHref();
   const link = (p: Page) => <li key={p}><a href={href(lang, p)}>{t.nav[p]}</a></li>;
   return (
     <footer className="ftr">
@@ -160,7 +169,7 @@ function Footer() {
           <ul className="ftr-langs">
             {LANGS.map((l) => (
               <li key={l}>
-                <a href={href(l, page)} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_INFO[l].native}</a>
+                <a href={langHref(l)} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_INFO[l].native}</a>
               </li>
             ))}
           </ul>

@@ -2,3 +2,5 @@ node_modules/
 dist/
 build-ssr/
 .DS_Store
+dist-shared/
+build-shared/

@@ -9,6 +9,9 @@ export interface SiteContext {
   t: Dict;
   /** Release notes of the page's language (What's new page). */
   notes: ReleaseNotes;
+  /** Target of the language links; defaults to the same page in that language. The shared header and
+   * footer (scripts/export-shared.ts) put a placeholder here that the account server fills in. */
+  langHref?: (lang: Lang) => string;
 }
 
 const Ctx = createContext<SiteContext | null>(null);
