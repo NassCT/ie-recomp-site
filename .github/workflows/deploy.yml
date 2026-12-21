@@ -38,11 +38,16 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
-      - uses: actions/upload-pages-artifact@v4
+      # The Pages artifact made by hand: upload-pages-artifact leaves out hidden folders, and
+      # .well-known/ (Discord domain check) must be published.
+      - name: Pack the site
+        run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C dist .
+      - uses: actions/upload-artifact@v4
         with:
-          path: dist
-          # .well-known/ (Discord domain check) is a hidden folder, left out by default
-          include-hidden-files: true
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: build
