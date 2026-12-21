@@ -18,6 +18,8 @@ const it: Dict = {
   "nav": {
     "home": "Home",
     "games": "Giochi",
+    "compat": "Compatibilità",
+    "news": "Novità",
     "download": "Scarica",
     "guide": "Guida",
     "mods": "Mod",
@@ -44,6 +46,14 @@ const it: Dict = {
     "games": {
       "title": "Giochi e cartucce supportati — IE Recomp",
       "description": "Elenco completo delle cartucce di Inazuma Eleven, Inazuma Eleven 2 (Tempesta di Fuoco / Bufera di Neve) e Inazuma Eleven 3 (3DS Europa in sviluppo), con etichette Regione · Lingua."
+    },
+    "compat": {
+      "title": "Compatibilità delle cartucce — IE Recomp",
+      "description": "Lo stato di ogni cartuccia in IE Recomp: Inazuma Eleven e Inazuma Eleven 2 (DS) sono giocabili, Inazuma Eleven 3 (3DS) arriva presto."
+    },
+    "news": {
+      "title": "Novità — Note di versione di IE Recomp",
+      "description": "Cosa cambia per i giocatori in ogni versione di IE Recomp: nuove cartucce, funzioni e correzioni del launcher e dei kit di gioco."
     },
     "download": {
       "title": "Scarica il launcher IE Recomp — Windows, Linux e macOS",
@@ -133,11 +143,11 @@ const it: Dict = {
       },
       {
         "title": "Modalità 60 FPS e 30 FPS",
-        "text": "Il 3D fluido a 60 fps, avanzamento rapido ×4, riavvolgimento di 30 s, salvataggi rapidi e prossimo limite a 30 fps per il frame generation."
+        "text": "Il 3D fluido a 60 fps, avanzamento rapido ×4, riavvolgimento di 30 s, salvataggi rapidi e limite a 30 fps per gli strumenti di frame generation."
       },
       {
         "title": "Controller e seconda finestra",
-        "text": "Supporto completo per controller con vibrazione, stilo con stick destro, icone dei pulsanti dinamiche e prossima seconda finestra."
+        "text": "Supporto completo per controller con vibrazione, stilo con stick destro, icone dei pulsanti dinamiche e seconda finestra per mettere lo schermo inferiore su un altro monitor."
       },
       {
         "title": "Editor di salvataggi e mod",
@@ -145,7 +155,7 @@ const it: Dict = {
       },
       {
         "title": "Obiettivi",
-        "text": "Tieni traccia degli obiettivi per salvataggio con notifiche in gioco e prossima sincronizzazione con RecompLauncher (Classificata / Libera)."
+        "text": "Tieni traccia degli obiettivi per salvataggio con notifiche in gioco, ora sincronizzati con RecompLauncher."
       },
       {
         "title": "6 lingue integrate",
@@ -177,15 +187,28 @@ const it: Dict = {
     "gamesH": "Giochi supportati in breve",
     "gamesSub": "19 cartucce verificate (13 DS + 6 3DS EU in Anteprima) raggruppate in una voce per gioco con riconoscimento automatico Regione · Lingua.",
     "gamesCta": "Esplora tutte le cartucce supportate",
+    "ie3": {
+      "kicker": "Inazuma Eleven 3 · Nintendo 3DS",
+      "h": "Inazuma Eleven 3 è in arrivo",
+      "p": "Il nostro motore 3DS open source fa già girare Team Ogre Attacks! in modo nativo su PC, in 3D HD nitido e schermo panoramico. È in anteprima e arriverà in una versione tutta sua, per ora senza data; seguiranno Bomb Blast e Lightning Bolt. Il launcher riconosce già la tua cartuccia europea.",
+      "points": [
+        "Anteprima · non ancora scaricabile",
+        "Prima Team Ogre Attacks!",
+        "Cartucce europee · EN/FR/DE e EN/ES/IT"
+      ],
+      "cta": "Vedi la compatibilità",
+      "follow": "Segui su Discord",
+      "alt": "Inazuma Eleven 3: Team Ogre Attacks! nell'anteprima 3DS di IE Recomp, in 3D HD e schermo panoramico 16:9"
+    },
     "gamesPreview": [
       {
         "status": "Giocabile",
-        "regions": "5 cartucce DS · EU FR / EN / IT (ES e JP Anteprima nella prossima)",
-        "desc": "Storia e post-gioco completati in francese; cartucce europee inglese e italiana testate e giocabili."
+        "regions": "5 cartucce DS · FR / EN / IT / ES (JP in Anteprima)",
+        "desc": "Storia e post-gioco completati in francese; cartucce inglese, italiana e spagnola giocabili; giapponese in anteprima."
       },
       {
         "status": "Giocabile",
-        "regions": "8 cartucce DS · Tempesta di Fuoco e Bufera di Neve · FR / EN (IT e ES prossima)",
+        "regions": "8 cartucce DS · Tempesta di Fuoco e Bufera di Neve · FR / EN / IT / ES",
         "desc": "Entrambe le versioni giocabili fino ai titoli di coda e al post-gioco, con mod testo HD ed editor integrati (inclusi i 6 slot tecniche)."
       },
       {
@@ -197,7 +220,8 @@ const it: Dict = {
     "communityH": "Serve aiuto, vuoi condividere una mod o seguire lo sviluppo?",
     "communityP": "Unisciti alla community di IE Recomp su Discord o segui lo sviluppo sui nostri repository pubblici MIT su GitHub.",
     "communityDiscord": "Entra su Discord",
-    "communityGithub": "Vai su GitHub"
+    "communityGithub": "Vai su GitHub",
+    "newsBadge": "Novità · Launcher {launcher} e kit di gioco DS {kit}"
   },
   "games": {
     "h1": "Giochi e cartucce supportati",
@@ -213,19 +237,19 @@ const it: Dict = {
       {
         "subtitle": "5 cartucce Nintendo DS verificate (2008 / 2011)",
         "status": "Giocabile",
-        "summary": "Il primo capitolo della Raimon in modo nativo su PC. La versione francese è completata fino ai titoli di coda e al post-gioco; inglese europeo e italiano eseguono lo stesso motore e sono testati. Spagnolo (YEES) e giapponese 2008 (YEEJ, Anteprima) arrivano con la prossima versione.",
+        "summary": "Il primo capitolo della Raimon in modo nativo su PC. La versione francese è completata fino ai titoli di coda e al post-gioco; inglese europeo e italiano eseguono lo stesso motore e sono testati. Lo spagnolo (YEES) è arrivato con il launcher 0.1.33, e la cartuccia giapponese 2008 (YEEJ) si gioca in anteprima.",
         "features": [
           "Panoramico 16:9 / 21:9",
           "Il 3D HD ×1–×10",
           "Il 3D a 60 fps",
           "Obiettivi",
-          "Editor save 6 tecniche e mod (EU pross.)"
+          "Editor dei salvataggi (6 tecniche) e del gioco"
         ]
       },
       {
         "subtitle": "8 cartucce Nintendo DS verificate (4 lingue europee × 2 edizioni)",
         "status": "Giocabile",
-        "summary": "Entrambe le versioni sono giocabili dall'inizio ai titoli di coda e al post-gioco con il 3D HD, schermo panoramico, testo HD opzionale, editor di salvataggi (6 tecniche) e di mod integrati e obiettivi. Le cartucce italiana e spagnola arrivano nella prossima versione.",
+        "summary": "Entrambe le versioni sono giocabili dall'inizio ai titoli di coda e al post-gioco con il 3D HD, schermo panoramico, testo HD opzionale, editor di salvataggi (6 tecniche) e di mod integrati e obiettivi. Le cartucce italiana e spagnola sono arrivate con il launcher 0.1.33.",
         "features": [
           "Panoramico 16:9 / 21:9",
           "Il 3D HD ×1–×10",
@@ -289,20 +313,20 @@ const it: Dict = {
         "Nintendo DS",
         "✓ Auto / 16:9 / 21:9",
         "✓ Fino a ×10",
-        "◐ EU 6 tecn. (pross.; YEEJ sola lettura)",
-        "◐ EU prossima",
+        "✓ EU 6 tecn. (YEEJ sola lettura)",
+        "✓ EN / IT / ES",
         "✓ Integrati",
-        "Giocabile (FR/EN/IT; ES e YEEJ Anteprima pross.)"
+        "Giocabile (FR/EN/IT/ES; YEEJ Anteprima)"
       ],
       [
         "Inazuma Eleven 2 (8 cartucce)",
         "Nintendo DS",
         "✓ Auto / 16:9 / 21:9",
         "✓ Fino a ×10",
-        "✓ FR 6 tecn. (EN/IT/ES pross.)",
-        "✓ FR (EN/IT/ES pross.)",
+        "✓ 6 tecn.",
+        "✓ FR / EN / IT / ES",
         "✓ Integrati",
-        "Giocabile (FR/EN; IT/ES pross.)"
+        "Giocabile (FR/EN/IT/ES)"
       ],
       [
         "Inazuma Eleven 3 (6 cartucce EU)",
@@ -319,10 +343,65 @@ const it: Dict = {
     "roadmapP": "Oltre a DS e 3DS su PC, stiamo sviluppando salvataggi cloud cifrati opzionali (3 salvataggi per gioco), una modalità Multigiocatore online per Inazuma Eleven 1 e un'app Android unificata che carica moduli di gioco. Nessuno di questi servizi è ancora pubblicato: segui gli aggiornamenti su Discord e GitHub.",
     "states": {
       "playable": "Giocabile",
-      "next": "Prossima versione",
-      "previewNext": "Anteprima (pross.)",
-      "previewDev": "Anteprima (in dev)"
+      "preview": "Anteprima",
+      "soon": "In arrivo"
     }
+  },
+  "compat": {
+    "h1": "Compatibilità",
+    "lead": "Tutte le cartucce supportate da IE Recomp, con la loro etichetta Regione · Lingua, il codice di gioco e lo stato nella versione attuale.",
+    "current": "Versione attuale: launcher {launcher} · kit di gioco DS {kit}",
+    "cols": [
+      "Cartuccia",
+      "Regione · Lingua",
+      "Codice",
+      "Stato",
+      "Note"
+    ],
+    "legendH": "Cosa significano gli stati",
+    "legend": {
+      "playable": "Funziona nella versione attuale, con salvataggi, impostazioni e obiettivi.",
+      "preview": "Si può giocare, ma è ancora in prova: mancano alcune funzioni.",
+      "soon": "Riconosciuta dal launcher. Il gioco arriva in una versione tutta sua e non si può ancora giocare."
+    },
+    "codeHelp": "Il codice di gioco è stampato sull'etichetta della cartuccia (per esempio NTR-YEEF) e mostrato dal launcher.",
+    "notes": {
+      "ie1Story": "Storia e post-gioco giocati fino ai titoli di coda. Editor dei salvataggi e del gioco.",
+      "ie1Eu": "Stesso motore della cartuccia francese, provata con salvataggi, mappa e menu. Editor dei salvataggi e del gioco.",
+      "ie1New": "Nuova nel launcher 0.1.33, con la sua mod del testo HD. Editor dei salvataggi e del gioco.",
+      "ie1Jp": "Si gioca in anteprima mentre viene provata. I salvataggi sono elencati ma non si possono ancora modificare.",
+      "ie2Fr": "Giocata fino ai titoli di coda e al post-gioco. Mod del testo HD, editor dei salvataggi e del gioco.",
+      "ie2En": "Stesso motore delle cartucce francesi. Mod del testo HD, editor dei salvataggi e del gioco.",
+      "ie2New": "Nuova nel launcher 0.1.33, con la sua mod del testo HD e l'editor del gioco.",
+      "ie3First": "Arriva per prima, in anteprima in una versione tutta sua. Non ancora scaricabile.",
+      "ie3Next": "Non ancora scaricabile; arriva dopo Team Ogre Attacks!"
+    },
+    "needH": "Cosa ti serve",
+    "needP": "La tua cartuccia e un computer con Windows 10/11, Linux (Steam Deck compreso) o macOS. Il launcher costruisce il gioco da una copia della tua cartuccia; IE Recomp non include mai dati di gioco. Per Inazuma Eleven 3 servirà una copia decifrata della tua cartuccia europea.",
+    "needGuide": "Leggi la guida",
+    "reportH": "Qualcosa non funziona?",
+    "reportP": "Segnalalo nel canale #bugs del Discord con il codice di gioco della tabella. La finestra di segnalazione del launcher nasconde il tuo nome utente nei log inviati."
+  },
+  "news": {
+    "h1": "Novità",
+    "lead": "Cosa cambia per i giocatori in ogni versione del launcher e dei kit di gioco. Il launcher cerca gli aggiornamenti quando si avvia.",
+    "latest": "Ultima",
+    "products": {
+      "launcher": "Launcher",
+      "kitDs": "Kit di gioco DS",
+      "kit3ds": "Kit di gioco 3DS"
+    },
+    "kinds": {
+      "added": "Aggiunte",
+      "changed": "Modifiche",
+      "fixed": "Correzioni"
+    },
+    "published": "Pubblicata il {date}",
+    "kitNote": "Il kit di gioco è il motore che il launcher usa per preparare il tuo gioco; il launcher lo scarica per te.",
+    "selection": "Solo l'essenziale: le note complete sono su GitHub.",
+    "allNotes": "Tutte le note di versione su GitHub",
+    "download": "Scarica l'ultima versione",
+    "listAria": "Versioni, dalla più recente"
   },
   "download": {
     "h1": "Scarica IE Recomp",
@@ -374,7 +453,7 @@ const it: Dict = {
       },
       {
         "title": "RecompLauncher",
-        "text": "Trova IE Recomp su RecompLauncher (sincronizzazione obiettivi in arrivo)."
+        "text": "Trova IE Recomp su RecompLauncher, con la sincronizzazione degli obiettivi."
       },
       {
         "title": "Repository del launcher",
@@ -445,7 +524,7 @@ const it: Dict = {
         "bullets": [
           "La risoluzione 3D parte da ×2 (512 × 384) e arriva fino a ×10 (2560 × 1920) o Auto.",
           "Lo schermo panoramico è impostato su Auto per default (rileva 16:9, 21:9 o 16:10 su handheld PC).",
-          "Nella prossima versione: la Seconda finestra consente di spostare lo schermo touch su un secondo monitor.",
+          "La Seconda finestra porta lo schermo touch inferiore su un secondo monitor (F4 scambia i due schermi).",
           "Inazuma Eleven 3 (anteprima 3DS): il 3D è disegnato dalla scheda grafica (Vulkan, Direct3D 11, OpenGL o Metal) a ×2 o ×4, con schermo panoramico e audio senza clic."
         ]
       }
@@ -559,7 +638,7 @@ const it: Dict = {
           },
           {
             "q": "Quali cartucce ed edizioni sono verificate?",
-            "a": "Vengono riconosciute automaticamente 19 cartucce verificate (13 Nintendo DS + 6 Nintendo 3DS EU in Anteprima) con etichette Regione · Lingua: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES prossima versione e giapponese 2008 YEEJ Anteprima prossima versione), Inazuma Eleven 2 Tempesta di Fuoco e Bufera di Neve (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, oltre a BEEI/BEBI IT e BEES/BEBS ES prossima versione) e Inazuma Eleven 3 su Nintendo 3DS Europa (6 edizioni in Anteprima in sviluppo, non ancora pubblicate: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ)."
+            "a": "Vengono riconosciute automaticamente 19 cartucce verificate (13 Nintendo DS + 6 Nintendo 3DS Europa) con etichette Regione · Lingua: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES e il giapponese 2008 YEEJ in Anteprima), Inazuma Eleven 2 Tempesta di Fuoco e Bufera di Neve (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) e Inazuma Eleven 3 su Nintendo 3DS Europa (6 edizioni in anteprima, non ancora pubblicate: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). La pagina Compatibilità le elenca tutte."
           }
         ]
       },
@@ -606,11 +685,11 @@ const it: Dict = {
           },
           {
             "q": "Il gioco va lento sul mio PC: cosa posso regolare?",
-            "a": "Su Nintendo DS il 3D viene elaborato dalla CPU: abbassa la risoluzione 3D a ×2 (512 × 384) oppure scegli Auto in Menu pausa › Schermo e disattiva il 3D a 60 fps (il rendering 3D multi-core arriva nel prossimo aggiornamento). Su Inazuma Eleven 3 (3DS, in arrivo), il 3D gira su GPU tramite Vulkan, Direct3D 11, OpenGL o Metal a ×2 o ×4 nitido."
+            "a": "Su Nintendo DS il 3D viene elaborato dalla CPU: abbassa la risoluzione 3D a ×2 (512 × 384) oppure scegli Auto in Menu pausa › Schermo e disattiva il 3D a 60 fps (dal launcher 0.1.33 il 3D è disegnato su un massimo di quattro core del processore, e il benchmark della pagina Schermo consiglia una risoluzione). Su Inazuma Eleven 3 (3DS, in arrivo), il 3D gira su GPU tramite Vulkan, Direct3D 11, OpenGL o Metal a ×2 o ×4 nitido."
           },
           {
             "q": "IE Recomp funziona con RecompLauncher e Decomp Buddy?",
-            "a": "Sì! IE Recomp è presente su Decomp Buddy e RecompLauncher. La prossima versione aggiunge la sincronizzazione nativa degli obiettivi con RecompLauncher (Classificata in gioco normale, Libera quando si usano salvataggi rapidi o riavvolgimento), insieme ai 20 obiettivi (335 pt) già pronti per l'anteprima di Inazuma Eleven 3 (3DS)."
+            "a": "Sì! IE Recomp è presente su Decomp Buddy e RecompLauncher. Dal launcher 0.1.33 il gioco invia i suoi obiettivi a RecompLauncher, e 20 obiettivi (335 pt) sono pronti per l'anteprima di Inazuma Eleven 3 (3DS)."
           }
         ]
       }
@@ -645,7 +724,7 @@ const it: Dict = {
         "bullets": [
           "Salva in una mod «Editor» separata contenente SOLO le tue modifiche.",
           "Disattivala in qualsiasi momento nella scheda Mod per tornare al gioco originale.",
-          "Disponibile oggi su Inazuma Eleven 2 FR ed esteso a tutte le cartucce europee di IE1 e IE2 nella prossima versione (il giapponese YEEJ resta in sola lettura)."
+          "Disponibile per i salvataggi europei di Inazuma Eleven e Inazuma Eleven 2 (i salvataggi del giapponese YEEJ sono elencati ma non si possono ancora modificare)."
         ]
       },
       {

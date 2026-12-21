@@ -16,14 +16,16 @@ export const LANG_INFO: Record<Lang, { native: string; short: string; locale: st
   de: { native: 'Deutsch', short: 'DE', locale: 'de_DE' },
 };
 
-export const PAGES = ['home', 'games', 'download', 'guide', 'mods', 'faq', 'discord', 'legal'] as const;
+export const PAGES = ['home', 'games', 'compat', 'news', 'download', 'guide', 'mods', 'faq', 'discord', 'legal'] as const;
 export type Page = (typeof PAGES)[number];
-export const NAV: readonly Page[] = ['games', 'download', 'guide', 'mods', 'faq', 'discord'];
+export const NAV: readonly Page[] = ['games', 'compat', 'news', 'download', 'guide', 'mods', 'faq', 'discord'];
 
 /** Path segment of each page, the same in every language (/fr/games/, /ja/games/…). */
 export const PAGE_SLUG: Record<Page, string> = {
   home: '',
   games: 'games/',
+  compat: 'compatibility/',
+  news: 'news/',
   download: 'download/',
   guide: 'guide/',
   mods: 'mods/',
@@ -74,7 +76,10 @@ export const GALLERY = [
 export type Platform = 'ds' | '3ds';
 export type Edition = 'ie1' | 'fire' | 'ice' | 'ogre' | 'bomb' | 'spark';
 export type Region = 'FR' | 'EU' | 'IT' | 'ES' | 'JP';
-export type State = 'playable' | 'next' | 'previewNext' | 'previewDev';
+/** Status in the current release: playable, preview (playable, still being tested) or coming soon. */
+export type State = 'playable' | 'preview' | 'soon';
+/** Short note of the compatibility page (texts in src/i18n, compat.notes). */
+export type NoteId = 'ie1Story' | 'ie1Eu' | 'ie1New' | 'ie1Jp' | 'ie2Fr' | 'ie2En' | 'ie2New' | 'ie3First' | 'ie3Next';
 
 export interface Cartridge {
   code: string;
@@ -84,6 +89,7 @@ export interface Cartridge {
   region: Region;
   langs: readonly Lang[];
   state: State;
+  note: NoteId;
 }
 
 export interface Game {
@@ -94,43 +100,43 @@ export interface Game {
   cartridges: readonly Cartridge[];
 }
 
-const c = (code: string, title: string, edition: Edition, region: Region, langs: readonly Lang[], state: State): Cartridge =>
-  ({ code, title, edition, region, langs, state });
+const c = (code: string, title: string, edition: Edition, region: Region, langs: readonly Lang[], state: State, note: NoteId): Cartridge =>
+  ({ code, title, edition, region, langs, state, note });
 
 // Original cartridge titles: the same list as the launcher (src/lib/cartridges.ts in ie-recomp).
 export const GAMES: readonly Game[] = [
   {
     id: 'ie1', name: 'Inazuma Eleven', platform: 'ds', status: 'playable',
     cartridges: [
-      c('YEEF', 'Inazuma Eleven', 'ie1', 'FR', ['fr'], 'playable'),
-      c('YEEP', 'Inazuma Eleven', 'ie1', 'EU', ['en'], 'playable'),
-      c('YEEI', 'Inazuma Eleven', 'ie1', 'IT', ['it'], 'playable'),
-      c('YEES', 'Inazuma Eleven', 'ie1', 'ES', ['es'], 'next'),
-      c('YEEJ', 'イナズマイレブン', 'ie1', 'JP', ['ja'], 'previewNext'),
+      c('YEEF', 'Inazuma Eleven', 'ie1', 'FR', ['fr'], 'playable', 'ie1Story'),
+      c('YEEP', 'Inazuma Eleven', 'ie1', 'EU', ['en'], 'playable', 'ie1Eu'),
+      c('YEEI', 'Inazuma Eleven', 'ie1', 'IT', ['it'], 'playable', 'ie1Eu'),
+      c('YEES', 'Inazuma Eleven', 'ie1', 'ES', ['es'], 'playable', 'ie1New'),
+      c('YEEJ', 'イナズマイレブン', 'ie1', 'JP', ['ja'], 'preview', 'ie1Jp'),
     ],
   },
   {
     id: 'ie2', name: 'Inazuma Eleven 2', platform: 'ds', status: 'playable',
     cartridges: [
-      c('BEEF', 'Tempête de Feu', 'fire', 'FR', ['fr'], 'playable'),
-      c('BEBF', 'Tempête de Glace', 'ice', 'FR', ['fr'], 'playable'),
-      c('BEEP', 'Firestorm', 'fire', 'EU', ['en'], 'playable'),
-      c('BEBP', 'Blizzard', 'ice', 'EU', ['en'], 'playable'),
-      c('BEEI', 'Tempesta di Fuoco', 'fire', 'IT', ['it'], 'next'),
-      c('BEBI', 'Bufera di Neve', 'ice', 'IT', ['it'], 'next'),
-      c('BEES', 'Tormenta de Fuego', 'fire', 'ES', ['es'], 'next'),
-      c('BEBS', 'Ventisca Eterna', 'ice', 'ES', ['es'], 'next'),
+      c('BEEF', 'Tempête de Feu', 'fire', 'FR', ['fr'], 'playable', 'ie2Fr'),
+      c('BEBF', 'Tempête de Glace', 'ice', 'FR', ['fr'], 'playable', 'ie2Fr'),
+      c('BEEP', 'Firestorm', 'fire', 'EU', ['en'], 'playable', 'ie2En'),
+      c('BEBP', 'Blizzard', 'ice', 'EU', ['en'], 'playable', 'ie2En'),
+      c('BEEI', 'Tempesta di Fuoco', 'fire', 'IT', ['it'], 'playable', 'ie2New'),
+      c('BEBI', 'Bufera di Neve', 'ice', 'IT', ['it'], 'playable', 'ie2New'),
+      c('BEES', 'Tormenta de Fuego', 'fire', 'ES', ['es'], 'playable', 'ie2New'),
+      c('BEBS', 'Ventisca Eterna', 'ice', 'ES', ['es'], 'playable', 'ie2New'),
     ],
   },
   {
     id: 'ie3', name: 'Inazuma Eleven 3', platform: '3ds', status: 'dev',
     cartridges: [
-      c('AXGP', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'fr', 'de'], 'previewDev'),
-      c('AXGZ', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'es', 'it'], 'previewDev'),
-      c('AXBP', 'Bomb Blast', 'bomb', 'EU', ['en', 'fr', 'de'], 'previewDev'),
-      c('AXBZ', 'Bomb Blast', 'bomb', 'EU', ['en', 'es', 'it'], 'previewDev'),
-      c('AXSP', 'Lightning Bolt', 'spark', 'EU', ['en', 'fr', 'de'], 'previewDev'),
-      c('AXSZ', 'Lightning Bolt', 'spark', 'EU', ['en', 'es', 'it'], 'previewDev'),
+      c('AXGP', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'fr', 'de'], 'soon', 'ie3First'),
+      c('AXGZ', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'es', 'it'], 'soon', 'ie3First'),
+      c('AXBP', 'Bomb Blast', 'bomb', 'EU', ['en', 'fr', 'de'], 'soon', 'ie3Next'),
+      c('AXBZ', 'Bomb Blast', 'bomb', 'EU', ['en', 'es', 'it'], 'soon', 'ie3Next'),
+      c('AXSP', 'Lightning Bolt', 'spark', 'EU', ['en', 'fr', 'de'], 'soon', 'ie3Next'),
+      c('AXSZ', 'Lightning Bolt', 'spark', 'EU', ['en', 'es', 'it'], 'soon', 'ie3Next'),
     ],
   },
 ];

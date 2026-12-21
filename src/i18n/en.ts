@@ -17,6 +17,8 @@ const en = {
   "nav": {
     "home": "Home",
     "games": "Games",
+    "compat": "Compatibility",
+    "news": "What's new",
     "download": "Download",
     "guide": "Guide",
     "mods": "Mods",
@@ -43,6 +45,14 @@ const en = {
     "games": {
       "title": "Supported Games & Cartridges — IE Recomp",
       "description": "Full compatibility list for Inazuma Eleven, Inazuma Eleven 2 (Firestorm / Blizzard), and upcoming Inazuma Eleven 3 (3DS Europe), with Region · Language badges."
+    },
+    "compat": {
+      "title": "Compatibility: Supported Cartridges — IE Recomp",
+      "description": "Status of every cartridge in IE Recomp: Inazuma Eleven and Inazuma Eleven 2 (DS) are playable, Inazuma Eleven 3 (3DS) is coming soon."
+    },
+    "news": {
+      "title": "What's New — IE Recomp Release Notes",
+      "description": "What changed for players in each IE Recomp release: new cartridges, features and fixes in the launcher and the game kits."
     },
     "download": {
       "title": "Download IE Recomp Launcher — Windows, Linux & macOS",
@@ -132,11 +142,11 @@ const en = {
       },
       {
         "title": "60 FPS & 30 FPS modes",
-        "text": "Smooth 60 fps 3D motion, instant ×4 fast-forward, 30-second rewind, quick saves, and an upcoming 30 fps cap for frame-generation tools."
+        "text": "Smooth 60 fps 3D motion, instant ×4 fast-forward, 30-second rewind, quick saves, and a 30 fps cap for frame-generation tools."
       },
       {
         "title": "Controller & Second Window",
-        "text": "Full controller support with rumble, right-stick stylus cursor, live button icons, and upcoming dual-monitor Second Window mode."
+        "text": "Full controller support with rumble, right-stick stylus cursor, live button icons, and a Second Window to put the bottom screen on another monitor."
       },
       {
         "title": "Save & Mod Editors",
@@ -144,7 +154,7 @@ const en = {
       },
       {
         "title": "Achievements",
-        "text": "Track story and challenge achievements per save with in-game pop-ups and upcoming RecompLauncher Ranked / Casual sync."
+        "text": "Track story and challenge achievements per save with in-game pop-ups, now synced with RecompLauncher."
       },
       {
         "title": "6 Languages Built-in",
@@ -176,15 +186,28 @@ const en = {
     "gamesH": "Supported games at a glance",
     "gamesSub": "19 verified cartridges (13 DS + 6 3DS EU Preview) grouped cleanly under one entry per game with automatic Region · Language detection.",
     "gamesCta": "Explore full compatibility & cartridges",
+    "ie3": {
+      "kicker": "Inazuma Eleven 3 · Nintendo 3DS",
+      "h": "Inazuma Eleven 3 is on its way",
+      "p": "Our own open-source 3DS engine already runs Team Ogre Attacks! natively on PC, in sharp HD 3D and widescreen. It is in preview and will come in its own release, with no date yet; Bomb Blast and Lightning Bolt follow. The launcher already recognises your European cartridge.",
+      "points": [
+        "Preview · not downloadable yet",
+        "Team Ogre Attacks! first",
+        "European cartridges · EN/FR/DE and EN/ES/IT"
+      ],
+      "cta": "See compatibility",
+      "follow": "Follow on Discord",
+      "alt": "Inazuma Eleven 3: Team Ogre Attacks! in the IE Recomp 3DS preview, in HD 3D and 16:9 widescreen"
+    },
     "gamesPreview": [
       {
         "status": "Playable",
-        "regions": "5 DS cartridges · EU FR/EN/IT (ES & JP Preview next)",
-        "desc": "French story and post-game completed; European English and Italian tested and playable."
+        "regions": "5 DS cartridges · FR/EN/IT/ES (JP Preview)",
+        "desc": "French story and post-game completed; English, Italian and Spanish playable; Japanese in preview."
       },
       {
         "status": "Playable",
-        "regions": "8 DS cartridges · Firestorm & Blizzard FR/EN (IT & ES next)",
+        "regions": "8 DS cartridges · Firestorm & Blizzard FR/EN/IT/ES",
         "desc": "Both versions playable to end credits and post-game, with HD text mod and built-in game & 6-technique save editors."
       },
       {
@@ -196,7 +219,8 @@ const en = {
     "communityH": "Need help, want to share a mod, or follow progress?",
     "communityP": "Join the IE Recomp community on Discord or follow development across our public MIT repositories on GitHub.",
     "communityDiscord": "Join Discord",
-    "communityGithub": "Browse GitHub"
+    "communityGithub": "Browse GitHub",
+    "newsBadge": "New · Launcher {launcher} and DS game kit {kit}"
   },
   "games": {
     "h1": "Supported Games & Cartridges",
@@ -212,19 +236,19 @@ const en = {
       {
         "subtitle": "5 verified Nintendo DS cartridges (2008 / 2011)",
         "status": "Playable",
-        "summary": "The first chapter of Raimon's journey, running natively on PC. French story and post-game are finished through the credits; European English and Italian run the same engine and are tested. Spanish (YEES) and Japanese 2008 (YEEJ, Preview) arrive in the next release.",
+        "summary": "The first chapter of Raimon's journey, running natively on PC. French story and post-game are finished through the credits; European English and Italian run the same engine and are tested. Spanish (YEES) joined in launcher 0.1.33, and the Japanese 2008 cartridge (YEEJ) can be played as a preview.",
         "features": [
           "Widescreen 16:9 / 21:9",
           "HD 3D ×1–×10",
           "60 fps 3D",
           "Achievements",
-          "6-Technique Save & Mod Editor (EU next)"
+          "6-Technique Save & Game Editors"
         ]
       },
       {
         "subtitle": "8 verified Nintendo DS cartridges (4 European languages × 2 editions)",
         "status": "Playable",
-        "summary": "Both editions are playable from kickoff to end credits and post-game with HD 3D, widescreen, optional HD text, built-in 6-technique save & mod editors, and achievement tracking. Italian and Spanish cartridges join in the next release.",
+        "summary": "Both editions are playable from kickoff to end credits and post-game with HD 3D, widescreen, optional HD text, built-in 6-technique save & mod editors, and achievement tracking. Italian and Spanish cartridges joined in launcher 0.1.33.",
         "features": [
           "Widescreen 16:9 / 21:9",
           "HD 3D ×1–×10",
@@ -288,20 +312,20 @@ const en = {
         "Nintendo DS",
         "✓ Auto / 16:9 / 21:9",
         "✓ Up to ×10",
-        "◐ EU 6-tech (next; YEEJ read-only)",
-        "◐ EU next release",
+        "✓ EU 6-tech (YEEJ read-only)",
+        "✓ EN / IT / ES",
         "✓ Built-in",
-        "Playable (FR/EN/IT; ES & YEEJ Preview next)"
+        "Playable (FR/EN/IT/ES; YEEJ Preview)"
       ],
       [
         "Inazuma Eleven 2 (8 cartridges)",
         "Nintendo DS",
         "✓ Auto / 16:9 / 21:9",
         "✓ Up to ×10",
-        "✓ FR 6-tech (EN/IT/ES next)",
-        "✓ FR (EN/IT/ES next)",
+        "✓ 6-tech",
+        "✓ FR / EN / IT / ES",
         "✓ Built-in",
-        "Playable (FR/EN; IT/ES next)"
+        "Playable (FR/EN/IT/ES)"
       ],
       [
         "Inazuma Eleven 3 (6 EU cartridges)",
@@ -318,10 +342,65 @@ const en = {
     "roadmapP": "Beyond desktop DS & 3DS support, we are actively working on optional encrypted Cloud Saves (3 saves per game), an online Multiplayer mode for Inazuma Eleven 1, and a unified Android app loading modular game kits. None of these are published yet — follow updates on Discord and GitHub.",
     "states": {
       "playable": "Playable",
-      "next": "Next release",
-      "previewNext": "Preview (next)",
-      "previewDev": "Preview (in dev)"
+      "preview": "Preview",
+      "soon": "Coming soon"
     }
+  },
+  "compat": {
+    "h1": "Compatibility",
+    "lead": "Every cartridge IE Recomp supports, with its Region · Language label, its game code and its status in the current release.",
+    "current": "Current release: launcher {launcher} · DS game kit {kit}",
+    "cols": [
+      "Cartridge",
+      "Region · Language",
+      "Code",
+      "Status",
+      "Notes"
+    ],
+    "legendH": "What the statuses mean",
+    "legend": {
+      "playable": "Runs in the current release, with its saves, settings and achievements.",
+      "preview": "Can be played, but is still being tested: some features are missing.",
+      "soon": "Recognised by the launcher. The game comes in its own release and cannot be played yet."
+    },
+    "codeHelp": "The game code is printed on the cartridge label (for example NTR-YEEF) and shown by the launcher.",
+    "notes": {
+      "ie1Story": "Story and post-game played through to the end credits. Save and game editors.",
+      "ie1Eu": "Same engine as the French cartridge, tested with saves, the map and menus. Save and game editors.",
+      "ie1New": "New in launcher 0.1.33, with its HD text mod. Save and game editors.",
+      "ie1Jp": "Playable as a preview while it is being tested. Its saves are listed but cannot be edited yet.",
+      "ie2Fr": "Played through to the end credits and post-game. HD text mod, save and game editors.",
+      "ie2En": "Same engine as the French cartridges. HD text mod, save and game editors.",
+      "ie2New": "New in launcher 0.1.33, with its HD text mod and the game editor.",
+      "ie3First": "Comes first, as a preview in its own release. Not downloadable yet.",
+      "ie3Next": "Not downloadable yet; comes after Team Ogre Attacks!"
+    },
+    "needH": "What you need",
+    "needP": "Your own cartridge and a computer running Windows 10/11, Linux (Steam Deck included) or macOS. The launcher builds the game from a dump of your cartridge; IE Recomp never includes game data. Inazuma Eleven 3 will need a decrypted dump of your own European cartridge.",
+    "needGuide": "Read the guide",
+    "reportH": "Something doesn't work?",
+    "reportP": "Report it in the #bugs channel on Discord with the game code from this table. The launcher's bug report window hides your user name in the logs it sends."
+  },
+  "news": {
+    "h1": "What's new",
+    "lead": "What changed for players in each release of the launcher and the game kits. The launcher checks for updates when it starts.",
+    "latest": "Latest",
+    "products": {
+      "launcher": "Launcher",
+      "kitDs": "DS game kit",
+      "kit3ds": "3DS game kit"
+    },
+    "kinds": {
+      "added": "New",
+      "changed": "Changed",
+      "fixed": "Fixed"
+    },
+    "published": "Published on {date}",
+    "kitNote": "The game kit is the engine the launcher uses to prepare your game; the launcher fetches it for you.",
+    "selection": "Main changes only: the full notes are on GitHub.",
+    "allNotes": "All release notes on GitHub",
+    "download": "Download the latest version",
+    "listAria": "Releases, newest first"
   },
   "download": {
     "h1": "Download IE Recomp",
@@ -373,7 +452,7 @@ const en = {
       },
       {
         "title": "RecompLauncher",
-        "text": "Discover IE Recomp on RecompLauncher (achievement sync arriving next)."
+        "text": "Discover IE Recomp on RecompLauncher, with achievement sync."
       },
       {
         "title": "Launcher Repository",
@@ -444,7 +523,7 @@ const en = {
         "bullets": [
           "3D resolution defaults to ×2 (512 × 384) and scales up to ×10 (2560 × 1920) or Auto.",
           "Widescreen defaults to Auto (detects 16:9, 21:9, or 16:10 on handheld PCs).",
-          "Coming in the next release: Second Window mode lets you detach the bottom touch screen onto a second monitor.",
+          "Second Window mode puts the bottom touch screen on a second monitor (F4 swaps the two screens).",
           "Inazuma Eleven 3 (3DS preview): 3D is drawn by your graphics card (Vulkan, Direct3D 11, OpenGL or Metal) at ×2 or ×4, with widescreen and click-free audio."
         ]
       }
@@ -558,7 +637,7 @@ const en = {
           },
           {
             "q": "Which cartridges and editions are verified?",
-            "a": "19 verified cartridges (13 Nintendo DS + 6 Nintendo 3DS EU Preview) are detected automatically with Region · Language badges: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES next release, and Japanese 2008 YEEJ Preview next release), Inazuma Eleven 2 Firestorm & Blizzard (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, plus BEEI/BEBI IT and BEES/BEBS ES next release), and Inazuma Eleven 3 on Nintendo 3DS Europe (6 Preview editions in development, not released yet: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ)."
+            "a": "19 verified cartridges (13 Nintendo DS + 6 Nintendo 3DS Europe) are detected automatically with Region · Language badges: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES, and the Japanese 2008 YEEJ as a Preview), Inazuma Eleven 2 Firestorm & Blizzard (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES), and Inazuma Eleven 3 on Nintendo 3DS Europe (6 editions in preview, not released yet: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). The Compatibility page lists them all."
           }
         ]
       },
@@ -605,11 +684,11 @@ const en = {
           },
           {
             "q": "The game runs slowly on my PC — what should I adjust?",
-            "a": "On Nintendo DS, 3D rasterization runs on the CPU: lower 3D resolution to ×2 (512 × 384) or choose Auto in Pause menu › Display, and turn off 3D at 60 fps (multi-core 3D rendering also arrives in the next update). For upcoming Inazuma Eleven 3 (3DS), rendering runs on the GPU via Vulkan, Direct3D 11, OpenGL, or Metal at crisp ×2 or ×4."
+            "a": "On Nintendo DS, 3D rasterization runs on the CPU: lower 3D resolution to ×2 (512 × 384) or choose Auto in Pause menu › Display, and turn off 3D at 60 fps (since launcher 0.1.33, 3D is drawn on up to four CPU cores, and the Performance test in the Display page recommends a resolution). For upcoming Inazuma Eleven 3 (3DS), rendering runs on the GPU via Vulkan, Direct3D 11, OpenGL, or Metal at crisp ×2 or ×4."
           },
           {
             "q": "Does IE Recomp work with RecompLauncher and Decomp Buddy?",
-            "a": "Yes! IE Recomp is listed on both Decomp Buddy and RecompLauncher. The next release adds native Recomp Achievements integration with RecompLauncher (Ranked live play and Casual mode when using quick saves or rewind), alongside 20 achievements (335 pts) already ready for the upcoming Inazuma Eleven 3 (3DS) preview."
+            "a": "Yes! IE Recomp is listed on both Decomp Buddy and RecompLauncher. Since launcher 0.1.33 the game sends its achievements to RecompLauncher, and 20 achievements (335 pts) are ready for the upcoming Inazuma Eleven 3 (3DS) preview."
           }
         ]
       }
@@ -644,7 +723,7 @@ const en = {
         "bullets": [
           "Saves cleanly as a standalone \"Editor\" mod containing ONLY your edits.",
           "Toggle it off anytime in the Mods tab to return to vanilla.",
-          "Available for Inazuma Eleven 2 FR today, and expanding to all European IE1 & IE2 cartridges in the next release (Japanese YEEJ stays read-only)."
+          "Available for European Inazuma Eleven and Inazuma Eleven 2 saves (Japanese YEEJ saves are listed but cannot be edited yet)."
         ]
       },
       {

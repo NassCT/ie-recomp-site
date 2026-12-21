@@ -4,7 +4,9 @@ import { Icon } from '../components/Icon.tsx';
 import { Btn, Picture, PlatformBadge, Pill, SectionHead } from '../components/ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
+import { fill } from '../i18n/index.ts';
 import { FEATURE_ICONS, GAMES, HOME_FACT_ICONS, LINKS, PIPELINE_ICONS, SCENES } from '../data/site.ts';
+import { latestVersion } from '../data/releases.ts';
 
 export function Home() {
   const { lang, t } = useSite();
@@ -16,6 +18,11 @@ export function Home() {
         <div className="speed" aria-hidden="true" />
         <div className="wrap hero-in">
           <div className="hero-tx">
+            <a className="news-pill" href={href(lang, 'news')}>
+              <Icon name="bolt" />
+              <span>{fill(h.newsBadge, { launcher: latestVersion('launcher') ?? '', kit: latestVersion('kitDs') ?? '' })}</span>
+              <Icon name="arrow-right" className="ic news-arrow" />
+            </a>
             <p className="kicker">{h.kicker}</p>
             <h1>{h.h1}</h1>
             <p className="lead">{h.lead}</p>
@@ -102,6 +109,29 @@ export function Home() {
             })}
           </ul>
           <p className="more"><a href={href(lang, 'games')}>{h.gamesCta}<Icon name="arrow-right" /></a></p>
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="h-ie3">
+        <div className="wrap">
+          <div className="card ie3-teaser">
+            <div className="ie3-tx">
+              <p className="kicker">{h.ie3.kicker}</p>
+              <h2 id="h-ie3">{h.ie3.h}</h2>
+              <p>{h.ie3.p}</p>
+              <ul className="tags">
+                {h.ie3.points.map((pt) => <li key={pt}>{pt}</li>)}
+              </ul>
+              <div className="cta-row">
+                <Btn href={href(lang, 'compat', 'compat-ie3')} icon="cartridge">{h.ie3.cta}</Btn>
+                <Btn href={LINKS.discord} kind="blue" icon="discord">{h.ie3.follow}</Btn>
+              </div>
+            </div>
+            <figure className="ie3-shot">
+              <Picture shot={SCENES[2].after} alt={h.ie3.alt} sizes="(max-width: 960px) 100vw, 520px" />
+              <figcaption><Pill kind="dev">{t.games.states.preview}</Pill></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 

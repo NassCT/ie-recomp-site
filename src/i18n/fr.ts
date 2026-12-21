@@ -18,6 +18,8 @@ const fr: Dict = {
   "nav": {
     "home": "Accueil",
     "games": "Jeux",
+    "compat": "Compatibilité",
+    "news": "Nouveautés",
     "download": "Télécharger",
     "guide": "Guide",
     "mods": "Mods",
@@ -44,6 +46,14 @@ const fr: Dict = {
     "games": {
       "title": "Jeux et cartouches pris en charge — IE Recomp",
       "description": "Liste complète des cartouches Inazuma Eleven, Inazuma Eleven 2 (Tempête de Feu / Tempête de Glace) et Inazuma Eleven 3 (3DS Europe en développement), avec étiquettes Région · Langue."
+    },
+    "compat": {
+      "title": "Compatibilité des cartouches — IE Recomp",
+      "description": "L'état de chaque cartouche dans IE Recomp : Inazuma Eleven et Inazuma Eleven 2 (DS) sont jouables, Inazuma Eleven 3 (3DS) arrive bientôt."
+    },
+    "news": {
+      "title": "Nouveautés — Notes de version IE Recomp",
+      "description": "Ce qui change pour les joueurs à chaque version d’IE Recomp : nouvelles cartouches, fonctions et corrections du launcher et des kits de jeu."
     },
     "download": {
       "title": "Télécharger le launcher IE Recomp — Windows, Linux et macOS",
@@ -133,11 +143,11 @@ const fr: Dict = {
       },
       {
         "title": "Modes 60 FPS et 30 FPS",
-        "text": "Fluidité 3D à 60 fps, accélération ×4, retour en arrière de 30 s, sauvegardes rapides et futur mode 30 fps pour la génération d'images."
+        "text": "Fluidité 3D à 60 fps, accélération ×4, retour en arrière de 30 s, sauvegardes rapides et limite à 30 fps pour les outils de génération d'images."
       },
       {
         "title": "Manette et seconde fenêtre",
-        "text": "Prise en charge complète de la manette avec vibrations, curseur tactile au stick droit, icônes dynamiques et future seconde fenêtre."
+        "text": "Prise en charge complète de la manette avec vibrations, curseur tactile au stick droit, icônes dynamiques et deuxième fenêtre pour mettre l'écran du bas sur un autre moniteur."
       },
       {
         "title": "Éditeurs de sauvegarde et de mods",
@@ -145,7 +155,7 @@ const fr: Dict = {
       },
       {
         "title": "Succès",
-        "text": "Suis les succès par sauvegarde avec notifications en jeu et synchronisation RecompLauncher (Classé / Libre) à venir."
+        "text": "Suis les succès par sauvegarde avec notifications en jeu, maintenant synchronisés avec RecompLauncher."
       },
       {
         "title": "6 langues intégrées",
@@ -177,15 +187,28 @@ const fr: Dict = {
     "gamesH": "Les jeux pris en charge en un coup d'œil",
     "gamesSub": "19 cartouches vérifiées (13 DS + 6 3DS EU en Aperçu) regroupées sous une entrée claire par jeu avec détection automatique Région · Langue.",
     "gamesCta": "Voir toutes les cartouches compatibles",
+    "ie3": {
+      "kicker": "Inazuma Eleven 3 · Nintendo 3DS",
+      "h": "Inazuma Eleven 3 arrive",
+      "p": "Notre propre moteur 3DS open source fait déjà tourner Team Ogre Attacks! en natif sur PC, en 3D HD nette et en écran large. Il est en aperçu et sortira dans sa propre version, sans date pour l'instant ; Bomb Blast et Lightning Bolt suivront. Le launcher reconnaît déjà ta cartouche européenne.",
+      "points": [
+        "Aperçu · pas encore téléchargeable",
+        "Team Ogre Attacks! d'abord",
+        "Cartouches européennes · EN/FR/DE et EN/ES/IT"
+      ],
+      "cta": "Voir la compatibilité",
+      "follow": "Suivre sur Discord",
+      "alt": "Inazuma Eleven 3 : Team Ogre Attacks! dans l'aperçu 3DS d'IE Recomp, en 3D HD et en écran large 16:9"
+    },
     "gamesPreview": [
       {
         "status": "Jouable",
-        "regions": "5 cartouches DS · EU FR / EN / IT (ES et JP Aperçu ensuite)",
-        "desc": "Histoire et après-jeu terminés en français ; versions européennes anglaise et italienne testées et jouables."
+        "regions": "5 cartouches DS · FR / EN / IT / ES (JP en Aperçu)",
+        "desc": "Histoire et après-jeu terminés en français ; versions anglaise, italienne et espagnole jouables ; japonaise en aperçu."
       },
       {
         "status": "Jouable",
-        "regions": "8 cartouches DS · Tempête de Feu et de Glace · FR / EN (IT et ES ensuite)",
+        "regions": "8 cartouches DS · Tempête de Feu et de Glace · FR / EN / IT / ES",
         "desc": "Les deux versions jouables jusqu'au générique et l'après-jeu, avec mod texte HD et éditeurs de jeu et de sauvegarde (6 techniques) intégrés."
       },
       {
@@ -197,7 +220,8 @@ const fr: Dict = {
     "communityH": "Besoin d'aide, envie de partager un mod ou de suivre l'avancement ?",
     "communityP": "Rejoins la communauté IE Recomp sur Discord ou suis le développement sur nos dépôts publics MIT sur GitHub.",
     "communityDiscord": "Rejoindre Discord",
-    "communityGithub": "Voir sur GitHub"
+    "communityGithub": "Voir sur GitHub",
+    "newsBadge": "Nouveau · Launcher {launcher} et kit de jeu DS {kit}"
   },
   "games": {
     "h1": "Jeux et cartouches pris en charge",
@@ -213,19 +237,19 @@ const fr: Dict = {
       {
         "subtitle": "5 cartouches Nintendo DS vérifiées (2008 / 2011)",
         "status": "Jouable",
-        "summary": "Le premier chapitre de Raimon en natif sur PC. L'histoire et l'après-jeu français sont joués jusqu'au générique ; les versions européennes anglaise et italienne utilisent le même programme et sont testées. L'espagnol (YEES) et le japonais 2008 (YEEJ, Aperçu) arrivent à la prochaine version.",
+        "summary": "Le premier chapitre de Raimon en natif sur PC. L'histoire et l'après-jeu français sont joués jusqu'au générique ; les versions européennes anglaise et italienne utilisent le même programme et sont testées. L'espagnol (YEES) est arrivé avec le launcher 0.1.33, et la cartouche japonaise 2008 (YEEJ) se joue en aperçu.",
         "features": [
           "Écran large 16:9 / 21:9",
           "3D HD ×1–×10",
           "3D à 60 fps",
           "Succès",
-          "Éditeur save 6 techniques & mods (EU prochaine)"
+          "Éditeurs de sauvegarde (6 techniques) et de jeu"
         ]
       },
       {
         "subtitle": "8 cartouches Nintendo DS vérifiées (4 langues européennes × 2 éditions)",
         "status": "Jouable",
-        "summary": "Les deux versions sont jouables du début jusqu'au générique et à l'après-jeu avec 3D HD, écran large, texte HD en option, éditeurs de sauvegarde (6 techniques) et de mods intégrés et suivi des succès. Les cartouches italiennes et espagnoles arrivent à la prochaine version.",
+        "summary": "Les deux versions sont jouables du début jusqu'au générique et à l'après-jeu avec 3D HD, écran large, texte HD en option, éditeurs de sauvegarde (6 techniques) et de mods intégrés et suivi des succès. Les cartouches italiennes et espagnoles sont arrivées avec le launcher 0.1.33.",
         "features": [
           "Écran large 16:9 / 21:9",
           "3D HD ×1–×10",
@@ -289,20 +313,20 @@ const fr: Dict = {
         "Nintendo DS",
         "✓ Auto / 16:9 / 21:9",
         "✓ Jusqu'à ×10",
-        "◐ EU 6 tech. (prochaine ; YEEJ lecture seule)",
-        "◐ EU prochaine",
+        "✓ EU 6 tech. (YEEJ lecture seule)",
+        "✓ EN / IT / ES",
         "✓ Intégrés",
-        "Jouable (FR/EN/IT ; ES et YEEJ Aperçu ensuite)"
+        "Jouable (FR/EN/IT/ES ; YEEJ en Aperçu)"
       ],
       [
         "Inazuma Eleven 2 (8 cartouches)",
         "Nintendo DS",
         "✓ Auto / 16:9 / 21:9",
         "✓ Jusqu'à ×10",
-        "✓ FR 6 tech. (EN/IT/ES ensuite)",
-        "✓ FR (EN/IT/ES ensuite)",
+        "✓ 6 tech.",
+        "✓ FR / EN / IT / ES",
         "✓ Intégrés",
-        "Jouable (FR/EN ; IT/ES ensuite)"
+        "Jouable (FR/EN/IT/ES)"
       ],
       [
         "Inazuma Eleven 3 (6 cartouches EU)",
@@ -319,10 +343,65 @@ const fr: Dict = {
     "roadmapP": "Au-delà des versions PC DS et 3DS, nous préparons des sauvegardes cloud chiffrées en option (3 sauvegardes par jeu), un mode Multijoueur en ligne pour Inazuma Eleven 1, et une appli Android unique chargeant des modules de jeu. Rien de tout cela n'est encore ouvert : suis l'avancement sur Discord et GitHub.",
     "states": {
       "playable": "Jouable",
-      "next": "Prochaine version",
-      "previewNext": "Aperçu (prochaine)",
-      "previewDev": "Aperçu (en dev)"
+      "preview": "Aperçu",
+      "soon": "Bientôt"
     }
+  },
+  "compat": {
+    "h1": "Compatibilité",
+    "lead": "Toutes les cartouches prises en charge par IE Recomp, avec leur étiquette Région · Langue, leur code de jeu et leur état dans la version actuelle.",
+    "current": "Version actuelle : launcher {launcher} · kit de jeu DS {kit}",
+    "cols": [
+      "Cartouche",
+      "Région · Langue",
+      "Code",
+      "État",
+      "Notes"
+    ],
+    "legendH": "Ce que veulent dire les états",
+    "legend": {
+      "playable": "Tourne dans la version actuelle, avec ses sauvegardes, ses réglages et ses succès.",
+      "preview": "Se joue, mais est encore en test : certaines fonctions manquent.",
+      "soon": "Reconnue par le launcher. Le jeu arrive dans sa propre version et ne se joue pas encore."
+    },
+    "codeHelp": "Le code de jeu est imprimé sur l'étiquette de la cartouche (par exemple NTR-YEEF) et affiché par le launcher.",
+    "notes": {
+      "ie1Story": "Histoire et après-jeu joués jusqu'au générique. Éditeurs de sauvegarde et de jeu.",
+      "ie1Eu": "Même moteur que la cartouche française, testée avec des sauvegardes, la carte et les menus. Éditeurs de sauvegarde et de jeu.",
+      "ie1New": "Nouvelle dans le launcher 0.1.33, avec son mod de texte HD. Éditeurs de sauvegarde et de jeu.",
+      "ie1Jp": "Se joue en aperçu le temps d'être testée. Ses sauvegardes s'affichent mais ne se modifient pas encore.",
+      "ie2Fr": "Jouée jusqu'au générique et à l'après-jeu. Mod de texte HD, éditeurs de sauvegarde et de jeu.",
+      "ie2En": "Même moteur que les cartouches françaises. Mod de texte HD, éditeurs de sauvegarde et de jeu.",
+      "ie2New": "Nouvelle dans le launcher 0.1.33, avec son mod de texte HD et l'éditeur du jeu.",
+      "ie3First": "Arrive en premier, en aperçu dans sa propre version. Pas encore téléchargeable.",
+      "ie3Next": "Pas encore téléchargeable ; arrive après Team Ogre Attacks!"
+    },
+    "needH": "Ce qu’il te faut",
+    "needP": "Ta propre cartouche et un ordinateur sous Windows 10/11, Linux (Steam Deck compris) ou macOS. Le launcher construit le jeu à partir d'une copie de ta cartouche ; IE Recomp ne contient jamais de données du jeu. Pour Inazuma Eleven 3, il faudra une copie déchiffrée de ta propre cartouche européenne.",
+    "needGuide": "Lire le guide",
+    "reportH": "Quelque chose ne marche pas ?",
+    "reportP": "Signale-le dans le salon #bugs du Discord avec le code de jeu du tableau. La fenêtre de rapport de bug du launcher masque ton nom d'utilisateur dans les journaux envoyés."
+  },
+  "news": {
+    "h1": "Nouveautés",
+    "lead": "Ce qui change pour les joueurs à chaque version du launcher et des kits de jeu. Le launcher cherche les mises à jour à son démarrage.",
+    "latest": "Dernière",
+    "products": {
+      "launcher": "Launcher",
+      "kitDs": "Kit de jeu DS",
+      "kit3ds": "Kit de jeu 3DS"
+    },
+    "kinds": {
+      "added": "Ajouts",
+      "changed": "Changements",
+      "fixed": "Corrections"
+    },
+    "published": "Publiée le {date}",
+    "kitNote": "Le kit de jeu est le moteur dont le launcher se sert pour préparer ton jeu ; le launcher le récupère pour toi.",
+    "selection": "L'essentiel seulement : les notes complètes sont sur GitHub.",
+    "allNotes": "Toutes les notes de version sur GitHub",
+    "download": "Télécharger la dernière version",
+    "listAria": "Versions, de la plus récente à la plus ancienne"
   },
   "download": {
     "h1": "Télécharger IE Recomp",
@@ -374,7 +453,7 @@ const fr: Dict = {
       },
       {
         "title": "RecompLauncher",
-        "text": "Retrouve IE Recomp sur RecompLauncher (synchronisation des succès à venir)."
+        "text": "Retrouve IE Recomp sur RecompLauncher, avec la synchronisation des succès."
       },
       {
         "title": "Dépôt du launcher",
@@ -445,7 +524,7 @@ const fr: Dict = {
         "bullets": [
           "La résolution 3D démarre à ×2 (512 × 384) et monte jusqu'à ×10 (2560 × 1920) ou en mode Auto.",
           "L'écran large est sur Auto par défaut (détecte 16:9, 21:9 ou 16:10 sur console PC portable).",
-          "À venir à la prochaine version : la seconde fenêtre permet de déplacer l'écran tactile sur un second moniteur.",
+          "La deuxième fenêtre met l'écran tactile du bas sur un second moniteur (F4 inverse les deux écrans).",
           "Inazuma Eleven 3 (aperçu 3DS) : la 3D est dessinée par ta carte graphique (Vulkan, Direct3D 11, OpenGL ou Metal) en ×2 ou ×4, avec l'écran large et un son sans clic."
         ]
       }
@@ -559,7 +638,7 @@ const fr: Dict = {
           },
           {
             "q": "Quelles cartouches et éditions sont vérifiées ?",
-            "a": "19 cartouches vérifiées (13 Nintendo DS + 6 Nintendo 3DS EU en Aperçu) sont détectées automatiquement avec leurs étiquettes Région · Langue : Inazuma Eleven (5 DS : YEEF FR, YEEP EU-EN, YEEI IT, YEES ES prochaine version et japonais 2008 YEEJ en Aperçu prochaine version), Inazuma Eleven 2 Tempête de Feu et Tempête de Glace (8 DS : BEEF/BEBF FR, BEEP/BEBP EU-EN, puis BEEI/BEBI IT et BEES/BEBS ES prochaine version) et Inazuma Eleven 3 sur Nintendo 3DS Europe (6 éditions en Aperçu en développement, non publiées : Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ)."
+            "a": "19 cartouches vérifiées (13 Nintendo DS + 6 Nintendo 3DS Europe) sont détectées automatiquement avec leurs étiquettes Région · Langue : Inazuma Eleven (5 DS : YEEF FR, YEEP EU-EN, YEEI IT, YEES ES et le japonais 2008 YEEJ en Aperçu), Inazuma Eleven 2 Tempête de Feu et Tempête de Glace (8 DS : BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) et Inazuma Eleven 3 sur Nintendo 3DS Europe (6 éditions en aperçu, pas encore publiées : Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). La page Compatibilité les liste toutes."
           }
         ]
       },
@@ -606,11 +685,11 @@ const fr: Dict = {
           },
           {
             "q": "Le jeu est lent sur mon PC : que faut-il changer ?",
-            "a": "Sur Nintendo DS, la 3D est calculée par le processeur : baisse d'abord la résolution 3D à ×2 (512 × 384) ou choisis Auto dans Menu pause › Affichage, et désactive la 3D à 60 fps (le rendu 3D multi-cœur arrive dans la prochaine mise à jour). Sur Inazuma Eleven 3 (3DS, à venir), le rendu passe par le GPU en Vulkan, Direct3D 11, OpenGL ou Metal en ×2 ou ×4 net."
+            "a": "Sur Nintendo DS, la 3D est calculée par le processeur : baisse d'abord la résolution 3D à ×2 (512 × 384) ou choisis Auto dans Menu pause › Affichage, et désactive la 3D à 60 fps (depuis le launcher 0.1.33, la 3D est dessinée sur jusqu’à quatre cœurs du processeur, et le test de performance de la page Affichage conseille une résolution). Sur Inazuma Eleven 3 (3DS, à venir), le rendu passe par le GPU en Vulkan, Direct3D 11, OpenGL ou Metal en ×2 ou ×4 net."
           },
           {
             "q": "IE Recomp fonctionne-t-il avec RecompLauncher et Decomp Buddy ?",
-            "a": "Oui ! IE Recomp est référencé sur Decomp Buddy et RecompLauncher. La prochaine version ajoute la synchronisation directe des succès avec RecompLauncher (mode Classé en partie normale, mode Libre dès qu'une sauvegarde rapide ou un retour en arrière est utilisé), en plus des 20 succès (335 pts) déjà prêts pour l'aperçu d'Inazuma Eleven 3 (3DS)."
+            "a": "Oui ! IE Recomp est référencé sur Decomp Buddy et RecompLauncher. Depuis le launcher 0.1.33, le jeu envoie ses succès à RecompLauncher, et 20 succès (335 pts) sont prêts pour l'aperçu d'Inazuma Eleven 3 (3DS)."
           }
         ]
       }
@@ -645,7 +724,7 @@ const fr: Dict = {
         "bullets": [
           "Enregistre proprement dans un mod « Éditeur » qui ne contient QUE tes changements.",
           "Désactive-le à tout moment dans l'onglet Mods pour retrouver le jeu d'origine.",
-          "Disponible sur Inazuma Eleven 2 FR aujourd'hui, et étendu à toutes les cartouches européennes IE1 et IE2 à la prochaine version (le japonais YEEJ reste en lecture seule)."
+          "Disponible pour les sauvegardes européennes d'Inazuma Eleven et d'Inazuma Eleven 2 (les sauvegardes du japonais YEEJ s'affichent mais ne se modifient pas encore)."
         ]
       },
       {

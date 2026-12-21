@@ -5,6 +5,7 @@ import { App } from './App.tsx';
 import { prepare, type Dict } from './i18n/index.ts';
 import { BASE } from './lib/site-url.ts';
 import { DEFAULT_LANG, LANGS, PAGES, PAGE_SLUG, type Lang, type Page } from './data/site.ts';
+import type { ReleaseNotes } from './data/releases.ts';
 import './styles/main.css';
 
 // Only the page's language is downloaded.
@@ -15,6 +16,15 @@ const loaders: Record<Lang, () => Promise<{ default: Dict }>> = {
   ja: () => import('./i18n/ja.ts'),
   es: () => import('./i18n/es.ts'),
   de: () => import('./i18n/de.ts'),
+};
+// Release notes are only needed on the What's new page.
+const noteLoaders: Record<Lang, () => Promise<{ default: ReleaseNotes }>> = {
+  en: () => import('./data/notes/en.ts'),
+  fr: () => import('./data/notes/fr.ts'),
+  it: () => import('./data/notes/it.ts'),
+  ja: () => import('./data/notes/ja.ts'),
+  es: () => import('./data/notes/es.ts'),
+  de: () => import('./data/notes/de.ts'),
 };
 
 function fromAddress(): { lang: Lang; page: Page } {
@@ -47,8 +57,12 @@ async function start() {
     ? { lang: document.documentElement.lang as Lang, page: root.dataset.page as Page }
     : fromAddress();
   if (!PAGES.includes(page)) return; // the 404 page has nothing to hydrate
-  const t = prepare(lang, (await loaders[lang]()).default);
-  const app = <App lang={lang} page={page} t={t} />;
+  const [dict, notes] = await Promise.all([
+    loaders[lang](),
+    page === 'news' ? noteLoaders[lang]().then((m) => m.default) : Promise.resolve({}),
+  ]);
+  const t = prepare(lang, dict.default);
+  const app = <App lang={lang} page={page} t={t} notes={notes} />;
   if (prerendered) hydrateRoot(root, app);
   else {
     document.documentElement.lang = lang;

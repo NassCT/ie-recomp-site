@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const LANGS = ['en', 'fr', 'it', 'ja', 'es', 'de'];
-const SLUGS = ['', 'games/', 'download/', 'guide/', 'mods/', 'faq/', 'discord/', 'legal/'];
+const SLUGS = ['', 'games/', 'compatibility/', 'news/', 'download/', 'guide/', 'mods/', 'faq/', 'discord/', 'legal/'];
 
 // Hosts a page may link to. Downloads only through the release page, the repositories and the catalogs.
 const ALLOWED_HOSTS = new Set([

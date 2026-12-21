@@ -3,8 +3,11 @@ import { Layout } from './components/Layout.tsx';
 import { SiteProvider } from './lib/context.tsx';
 import type { Dict } from './i18n/index.ts';
 import type { Lang, Page } from './data/site.ts';
+import type { ReleaseNotes } from './data/releases.ts';
 import { Home } from './pages/Home.tsx';
 import { Games } from './pages/Games.tsx';
+import { Compat } from './pages/Compat.tsx';
+import { News } from './pages/News.tsx';
 import { Download } from './pages/Download.tsx';
 import { Guide } from './pages/Guide.tsx';
 import { Mods } from './pages/Mods.tsx';
@@ -15,6 +18,8 @@ import { Legal } from './pages/Legal.tsx';
 const VIEWS: Record<Page, ComponentType> = {
   home: Home,
   games: Games,
+  compat: Compat,
+  news: News,
   download: Download,
   guide: Guide,
   mods: Mods,
@@ -23,10 +28,10 @@ const VIEWS: Record<Page, ComponentType> = {
   legal: Legal,
 };
 
-export function App({ lang, page, t }: { lang: Lang; page: Page; t: Dict }) {
+export function App({ lang, page, t, notes }: { lang: Lang; page: Page; t: Dict; notes: ReleaseNotes }) {
   const View = VIEWS[page];
   return (
-    <SiteProvider value={{ lang, page, t }}>
+    <SiteProvider value={{ lang, page, t, notes }}>
       <Layout>
         <View />
       </Layout>

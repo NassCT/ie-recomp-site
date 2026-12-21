@@ -24,7 +24,7 @@ version shown on the download page.
 ## How it works
 
 - `vite build` builds the browser bundle, `vite build --ssr` the renderer (`src/entry-server.tsx`).
-- `scripts/prerender.ts` renders the 8 pages × 6 languages with `react-dom/server` into
+- `scripts/prerender.ts` renders the 10 pages × 6 languages with `react-dom/server` into
   `dist/<lang>/<page>/index.html`, with their own title, description, canonical, hreflang,
   Open Graph and JSON-LD, then writes `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`.
 - In the browser, `src/entry-client.tsx` loads only the dictionary of the page's language and
@@ -38,6 +38,9 @@ version shown on the download page.
 - `npm run check:i18n` also checks list lengths, empty texts, French typography (a narrow no-break
   space before `? ! : ;` and inside `« »` is added automatically) and lists texts left in English.
 - Language-independent data (cartridges, links, icons, screenshots) is in `src/data/site.ts`.
+- At each release, add it to `src/data/releases.ts` and its player-facing notes to the six
+  `src/data/notes/<lang>.ts` files (What's new page; the home and compatibility pages take the version
+  numbers from there); update cartridge states in `src/data/site.ts` if they changed.
   Cartridge titles are always the cartridge's own title; only the Region · Language label and the
   edition subtitle are translated.
 

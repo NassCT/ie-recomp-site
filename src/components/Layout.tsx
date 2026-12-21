@@ -136,7 +136,7 @@ function Footer() {
         </div>
         <nav aria-labelledby="f-project">
           <h2 id="f-project">{t.footer.colProject}</h2>
-          <ul>{(['home', 'games', 'download', 'guide'] as Page[]).map(link)}</ul>
+          <ul>{(['home', 'games', 'compat', 'news', 'download', 'guide'] as Page[]).map(link)}</ul>
         </nav>
         <nav aria-labelledby="f-res">
           <h2 id="f-res">{t.footer.colResources}</h2>

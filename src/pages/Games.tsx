@@ -86,6 +86,7 @@ export function Games() {
               );
             })}
           </div>
+          <p className="more"><a href={href(lang, 'compat')}>{t.nav.compat}<Icon name="arrow-right" /></a></p>
         </div>
       </section>
 

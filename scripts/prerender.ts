@@ -15,7 +15,7 @@ const dist = join(root, 'dist');
 const ssrDir = join(root, 'build-ssr');
 
 type Lang = 'en' | 'fr' | 'it' | 'ja' | 'es' | 'de';
-type Page = 'home' | 'games' | 'download' | 'guide' | 'mods' | 'faq' | 'discord' | 'legal';
+type Page = 'home' | 'games' | 'compat' | 'news' | 'download' | 'guide' | 'mods' | 'faq' | 'discord' | 'legal';
 
 interface Ssr {
   LANGS: readonly Lang[];

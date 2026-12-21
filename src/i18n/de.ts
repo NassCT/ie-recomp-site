@@ -18,6 +18,8 @@ const de: Dict = {
   "nav": {
     "home": "Start",
     "games": "Spiele",
+    "compat": "Kompatibilität",
+    "news": "Neuigkeiten",
     "download": "Download",
     "guide": "Guide",
     "mods": "Mods",
@@ -44,6 +46,14 @@ const de: Dict = {
     "games": {
       "title": "Unterstützte Spiele und Module — IE Recomp",
       "description": "Vollständige Kompatibilitätsliste für Inazuma Eleven, Inazuma Eleven 2 (Feuersturm / Eissturm) und Inazuma Eleven 3 (3DS Europa in Entwicklung) mit Region · Sprache."
+    },
+    "compat": {
+      "title": "Kompatibilität der Module — IE Recomp",
+      "description": "Der Stand jedes Moduls in IE Recomp: Inazuma Eleven und Inazuma Eleven 2 (DS) sind spielbar, Inazuma Eleven 3 (3DS) kommt bald."
+    },
+    "news": {
+      "title": "Neuigkeiten — Versionshinweise von IE Recomp",
+      "description": "Was sich für Spieler in jeder Version von IE Recomp ändert: neue Module, Funktionen und Fehlerbehebungen in Launcher und Spiel-Kits."
     },
     "download": {
       "title": "IE-Recomp-Launcher herunterladen — Windows, Linux & macOS",
@@ -133,11 +143,11 @@ const de: Dict = {
       },
       {
         "title": "60-FPS- und 30-FPS-Modi",
-        "text": "Flüssige 3D-Darstellung mit 60 fps, ×4-Vorspulen, 30 s Zurückspulen, Schnellspeicherungen und kommendes 30-fps-Limit für Frame Generation."
+        "text": "Flüssige 3D-Darstellung mit 60 fps, ×4-Vorspulen, 30 s Zurückspulen, Schnellspeicherungen und 30-fps-Limit für Frame-Generation-Tools."
       },
       {
         "title": "Controller & zweites Fenster",
-        "text": "Volle Controller-Unterstützung mit Vibration, Touchpen per rechtem Stick, dynamische Tastensymbole und kommendes zweites Fenster."
+        "text": "Volle Controller-Unterstützung mit Vibration, Touchpen per rechtem Stick, dynamische Tastensymbole und ein zweites Fenster für den unteren Bildschirm auf einem anderen Monitor."
       },
       {
         "title": "Spielstand- & Mod-Editoren",
@@ -145,7 +155,7 @@ const de: Dict = {
       },
       {
         "title": "Erfolge",
-        "text": "Verfolge Erfolge pro Spielstand mit In-Game-Benachrichtigungen und kommender RecompLauncher-Synchronisation (Rangliste / Locker)."
+        "text": "Verfolge Erfolge pro Spielstand mit In-Game-Benachrichtigungen, jetzt mit RecompLauncher synchronisiert."
       },
       {
         "title": "6 Sprachen integriert",
@@ -177,15 +187,28 @@ const de: Dict = {
     "gamesH": "Unterstützte Spiele im Überblick",
     "gamesSub": "19 verifizierte Module (13 DS + 6 3DS-EU-Vorschau) übersichtlich pro Spiel gebündelt mit automatischer Erkennung von Region · Sprache.",
     "gamesCta": "Alle unterstützten Module ansehen",
+    "ie3": {
+      "kicker": "Inazuma Eleven 3 · Nintendo 3DS",
+      "h": "Inazuma Eleven 3 ist unterwegs",
+      "p": "Unsere eigene Open-Source-3DS-Engine lässt Team Ogre Attacks! bereits nativ auf dem PC laufen, in scharfem HD-3D und Breitbild. Es ist in der Vorschau und erscheint in einer eigenen Version, noch ohne Datum; Bomb Blast und Lightning Bolt folgen. Der Launcher erkennt dein europäisches Modul bereits.",
+      "points": [
+        "Vorschau · noch nicht herunterladbar",
+        "Zuerst Team Ogre Attacks!",
+        "Europäische Module · EN/FR/DE und EN/ES/IT"
+      ],
+      "cta": "Kompatibilität ansehen",
+      "follow": "Auf Discord verfolgen",
+      "alt": "Inazuma Eleven 3: Team Ogre Attacks! in der 3DS-Vorschau von IE Recomp, in HD-3D und 16:9-Breitbild"
+    },
     "gamesPreview": [
       {
         "status": "Spielbar",
-        "regions": "5 DS-Module · EU FR / EN / IT (ES & JP Vorschau nächste Version)",
-        "desc": "Story und Post-Game auf Französisch komplett durchgespielt; europäisches Englisch und Italienisch getestet und spielbar."
+        "regions": "5 DS-Module · FR / EN / IT / ES (JP Vorschau)",
+        "desc": "Story und Post-Game auf Französisch komplett durchgespielt; Englisch, Italienisch und Spanisch spielbar; Japanisch als Vorschau."
       },
       {
         "status": "Spielbar",
-        "regions": "8 DS-Module · Feuersturm & Eissturm · FR / EN (IT & ES nächste Version)",
+        "regions": "8 DS-Module · Feuersturm & Eissturm · FR / EN / IT / ES",
         "desc": "Beide Editionen bis Abspann und Post-Game spielbar — mit HD-Text-Mod sowie Spiel- und 6-Techniken-Spielstand-Editor."
       },
       {
@@ -197,7 +220,8 @@ const de: Dict = {
     "communityH": "Brauchst du Hilfe, möchtest eine Mod teilen oder die Entwicklung verfolgen?",
     "communityP": "Tritt der IE-Recomp-Community auf Discord bei oder verfolge alle Fortschritte in unseren öffentlichen MIT-Repositories auf GitHub.",
     "communityDiscord": "Discord beitreten",
-    "communityGithub": "GitHub ansehen"
+    "communityGithub": "GitHub ansehen",
+    "newsBadge": "Neu · Launcher {launcher} und DS-Spiel-Kit {kit}"
   },
   "games": {
     "h1": "Unterstützte Spiele und Module",
@@ -213,19 +237,19 @@ const de: Dict = {
       {
         "subtitle": "5 verifizierte Nintendo-DS-Module (2008 / 2011)",
         "status": "Spielbar",
-        "summary": "Der Beginn von Raimons Geschichte nativ auf dem PC. Die französische Fassung wurde bis zum Abspann und im Post-Game durchgespielt; europäisches Englisch und Italienisch laufen auf derselben Engine und sind getestet. Spanisch (YEES) und Japanisch 2008 (YEEJ, Vorschau) folgen im nächsten Release.",
+        "summary": "Der Beginn von Raimons Geschichte nativ auf dem PC. Die französische Fassung wurde bis zum Abspann und im Post-Game durchgespielt; europäisches Englisch und Italienisch laufen auf derselben Engine und sind getestet. Spanisch (YEES) kam mit Launcher 0.1.33, und das japanische Modul von 2008 (YEEJ) ist als Vorschau spielbar.",
         "features": [
           "Breitbild 16:9 / 21:9",
           "HD-3D ×1–×10",
           "3D mit 60 fps",
           "Erfolge",
-          "6-Techniken-Save- & Mod-Editor (EU nächste)"
+          "Spielstand- (6 Techniken) & Spiel-Editor"
         ]
       },
       {
         "subtitle": "8 verifizierte Nintendo-DS-Module (4 europäische Sprachen × 2 Editionen)",
         "status": "Spielbar",
-        "summary": "Beide Versionen sind vom Anstoß bis zum Abspann und Post-Game spielbar — mit HD-3D, Breitbild, optionalem HD-Text, integriertem 6-Techniken-Spielstand- und Mod-Editor sowie Erfolgen. Italienische und spanische Module folgen in der nächsten Version.",
+        "summary": "Beide Versionen sind vom Anstoß bis zum Abspann und Post-Game spielbar — mit HD-3D, Breitbild, optionalem HD-Text, integriertem 6-Techniken-Spielstand- und Mod-Editor sowie Erfolgen. Italienische und spanische Module kamen mit Launcher 0.1.33.",
         "features": [
           "Breitbild 16:9 / 21:9",
           "HD-3D ×1–×10",
@@ -289,20 +313,20 @@ const de: Dict = {
         "Nintendo DS",
         "✓ Auto / 16:9 / 21:9",
         "✓ Bis ×10",
-        "◐ EU 6 Tech. (nächste; YEEJ schreibgesch.)",
-        "◐ EU nächste",
+        "✓ EU 6 Tech. (YEEJ schreibgesch.)",
+        "✓ EN / IT / ES",
         "✓ Integriert",
-        "Spielbar (FR/EN/IT; ES & YEEJ Vorschau nächste)"
+        "Spielbar (FR/EN/IT/ES; YEEJ Vorschau)"
       ],
       [
         "Inazuma Eleven 2 (8 Module)",
         "Nintendo DS",
         "✓ Auto / 16:9 / 21:9",
         "✓ Bis ×10",
-        "✓ FR 6 Tech. (EN/IT/ES nächste)",
-        "✓ FR (EN/IT/ES nächste)",
+        "✓ 6 Tech.",
+        "✓ FR / EN / IT / ES",
         "✓ Integriert",
-        "Spielbar (FR/EN; IT/ES nächste)"
+        "Spielbar (FR/EN/IT/ES)"
       ],
       [
         "Inazuma Eleven 3 (6 EU-Module)",
@@ -319,10 +343,65 @@ const de: Dict = {
     "roadmapP": "Über DS und 3DS am PC hinaus arbeiten wir an optionalen verschlüsselten Cloud-Spielständen (3 pro Spiel), einem Online-Mehrspielermodus für Inazuma Eleven 1 und einer einheitlichen Android-App für Spielmodule. Nichts davon ist bereits veröffentlicht — verfolge Updates auf Discord und GitHub.",
     "states": {
       "playable": "Spielbar",
-      "next": "Nächste Version",
-      "previewNext": "Vorschau (nächste)",
-      "previewDev": "Vorschau (in Entw.)"
+      "preview": "Vorschau",
+      "soon": "Demnächst"
     }
+  },
+  "compat": {
+    "h1": "Kompatibilität",
+    "lead": "Alle von IE Recomp unterstützten Module mit ihrer Kennung Region · Sprache, ihrem Spielcode und ihrem Stand in der aktuellen Version.",
+    "current": "Aktuelle Version: Launcher {launcher} · DS-Spiel-Kit {kit}",
+    "cols": [
+      "Modul",
+      "Region · Sprache",
+      "Code",
+      "Stand",
+      "Hinweise"
+    ],
+    "legendH": "Was die Stände bedeuten",
+    "legend": {
+      "playable": "Läuft in der aktuellen Version, mit Spielständen, Einstellungen und Erfolgen.",
+      "preview": "Spielbar, wird aber noch getestet: Einige Funktionen fehlen.",
+      "soon": "Vom Launcher erkannt. Das Spiel erscheint in einer eigenen Version und ist noch nicht spielbar."
+    },
+    "codeHelp": "Der Spielcode steht auf dem Etikett des Moduls (zum Beispiel NTR-YEEF) und wird vom Launcher angezeigt.",
+    "notes": {
+      "ie1Story": "Story und Post-Game bis zum Abspann gespielt. Spielstand- und Spiel-Editor.",
+      "ie1Eu": "Dieselbe Engine wie das französische Modul, getestet mit Spielständen, Karte und Menüs. Spielstand- und Spiel-Editor.",
+      "ie1New": "Neu mit Launcher 0.1.33, mit seiner HD-Text-Mod. Spielstand- und Spiel-Editor.",
+      "ie1Jp": "Als Vorschau spielbar, solange es getestet wird. Spielstände werden angezeigt, lassen sich aber noch nicht bearbeiten.",
+      "ie2Fr": "Bis zum Abspann und im Post-Game gespielt. HD-Text-Mod, Spielstand- und Spiel-Editor.",
+      "ie2En": "Dieselbe Engine wie die französischen Module. HD-Text-Mod, Spielstand- und Spiel-Editor.",
+      "ie2New": "Neu mit Launcher 0.1.33, mit seiner HD-Text-Mod und dem Spiel-Editor.",
+      "ie3First": "Kommt zuerst, als Vorschau in einer eigenen Version. Noch nicht herunterladbar.",
+      "ie3Next": "Noch nicht herunterladbar; kommt nach Team Ogre Attacks!"
+    },
+    "needH": "Was du brauchst",
+    "needP": "Dein eigenes Modul und einen Computer mit Windows 10/11, Linux (inklusive Steam Deck) oder macOS. Der Launcher erstellt das Spiel aus einer Kopie deines Moduls; IE Recomp enthält nie Spieldaten. Für Inazuma Eleven 3 brauchst du eine entschlüsselte Kopie deines eigenen europäischen Moduls.",
+    "needGuide": "Anleitung lesen",
+    "reportH": "Etwas funktioniert nicht?",
+    "reportP": "Melde es im Kanal #bugs auf Discord mit dem Spielcode aus der Tabelle. Das Fehlerbericht-Fenster des Launchers verbirgt deinen Benutzernamen in den gesendeten Protokollen."
+  },
+  "news": {
+    "h1": "Neuigkeiten",
+    "lead": "Was sich für Spieler in jeder Version des Launchers und der Spiel-Kits ändert. Der Launcher sucht beim Start nach Updates.",
+    "latest": "Neueste",
+    "products": {
+      "launcher": "Launcher",
+      "kitDs": "DS-Spiel-Kit",
+      "kit3ds": "3DS-Spiel-Kit"
+    },
+    "kinds": {
+      "added": "Neu",
+      "changed": "Geändert",
+      "fixed": "Behoben"
+    },
+    "published": "Veröffentlicht am {date}",
+    "kitNote": "Das Spiel-Kit ist die Engine, mit der der Launcher dein Spiel vorbereitet; der Launcher lädt es für dich herunter.",
+    "selection": "Nur das Wichtigste: Die vollständigen Hinweise stehen auf GitHub.",
+    "allNotes": "Alle Versionshinweise auf GitHub",
+    "download": "Neueste Version herunterladen",
+    "listAria": "Versionen, neueste zuerst"
   },
   "download": {
     "h1": "IE Recomp herunterladen",
@@ -374,7 +453,7 @@ const de: Dict = {
       },
       {
         "title": "RecompLauncher",
-        "text": "Finde IE Recomp in RecompLauncher (Erfolgs-Sync folgt in Kürze)."
+        "text": "Finde IE Recomp in RecompLauncher, mit Erfolgs-Synchronisation."
       },
       {
         "title": "Launcher-Repository",
@@ -445,7 +524,7 @@ const de: Dict = {
         "bullets": [
           "Die 3D-Auflösung startet bei ×2 (512 × 384) und reicht bis ×10 (2560 × 1920) oder Automatisch.",
           "Breitbild steht standardmäßig auf Automatisch (erkennt 16:9, 21:9 sowie 16:10 auf Handheld-PCs).",
-          "Im nächsten Release: Das zweite Fenster lässt dich den Touchscreen auf einen zweiten Monitor auslagern.",
+          "Das zweite Fenster bringt den unteren Touchscreen auf einen zweiten Monitor (F4 tauscht die beiden Bildschirme).",
           "Inazuma Eleven 3 (3DS-Vorschau): Das 3D zeichnet deine Grafikkarte (Vulkan, Direct3D 11, OpenGL oder Metal) in ×2 oder ×4, mit Breitbild und klickfreiem Ton."
         ]
       }
@@ -559,7 +638,7 @@ const de: Dict = {
           },
           {
             "q": "Welche Module und Editionen sind verifiziert?",
-            "a": "19 verifizierte Module (13 Nintendo DS + 6 Nintendo 3DS EU Vorschau) werden automatisch mit Region-·-Sprache-Kennung erkannt: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES nächste Version sowie Japanisch 2008 YEEJ Vorschau nächste Version), Inazuma Eleven 2 Feuersturm & Eissturm (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN sowie BEEI/BEBI IT und BEES/BEBS ES nächste Version) und Inazuma Eleven 3 für Nintendo 3DS Europa (6 Vorschau-Editionen in Entwicklung, noch nicht veröffentlicht: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ)."
+            "a": "19 verifizierte Module (13 Nintendo DS + 6 Nintendo 3DS Europa) werden automatisch mit Region-·-Sprache-Kennung erkannt: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES sowie Japanisch 2008 YEEJ als Vorschau), Inazuma Eleven 2 Feuersturm & Eissturm (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) und Inazuma Eleven 3 für Nintendo 3DS Europa (6 Editionen in der Vorschau, noch nicht veröffentlicht: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). Die Seite Kompatibilität listet sie alle auf."
           }
         ]
       },
@@ -606,11 +685,11 @@ const de: Dict = {
           },
           {
             "q": "Das Spiel läuft langsam — was sollte ich anpassen?",
-            "a": "Auf Nintendo DS läuft 3D-Rendering auf der CPU: Reduziere die 3D-Auflösung auf ×2 (512 × 384) oder wähle Automatisch im Pausenmenü › Anzeige und schalte 3D mit 60 fps aus (Multi-Core-3D folgt im nächsten Update). Beim kommenden Inazuma Eleven 3 (3DS) läuft die Grafik auf der GPU über Vulkan, Direct3D 11, OpenGL oder Metal in scharfem ×2 oder ×4."
+            "a": "Auf Nintendo DS läuft 3D-Rendering auf der CPU: Reduziere die 3D-Auflösung auf ×2 (512 × 384) oder wähle Automatisch im Pausenmenü › Anzeige und schalte 3D mit 60 fps aus (seit Launcher 0.1.33 wird 3D auf bis zu vier CPU-Kernen gezeichnet, und der Leistungsbenchmark auf der Seite „Anzeige“ empfiehlt eine Auflösung). Beim kommenden Inazuma Eleven 3 (3DS) läuft die Grafik auf der GPU über Vulkan, Direct3D 11, OpenGL oder Metal in scharfem ×2 oder ×4."
           },
           {
             "q": "Funktioniert IE Recomp mit RecompLauncher und Decomp Buddy?",
-            "a": "Ja! IE Recomp ist auf Decomp Buddy und RecompLauncher gelistet. Das nächste Release ergänzt native Recomp-Achievements-Synchronisation mit RecompLauncher (Rangliste im normalen Spiel, Locker bei Nutzung von Schnellspeicherung oder Zurückspulen) sowie 20 Erfolge (335 Pkt.), die bereits für die Vorschau von Inazuma Eleven 3 (3DS) bereitstehen."
+            "a": "Ja! IE Recomp ist auf Decomp Buddy und RecompLauncher gelistet. Seit Launcher 0.1.33 sendet das Spiel seine Erfolge an RecompLauncher, und 20 Erfolge (335 Pkt.) stehen für die Vorschau von Inazuma Eleven 3 (3DS) bereit."
           }
         ]
       }
@@ -645,7 +724,7 @@ const de: Dict = {
         "bullets": [
           "Speichert sauber als eigene „Editor“-Mod mit AUSSCHLIESSLICH deinen Änderungen.",
           "Jederzeit im Tab Mods deaktivierbar, um wieder das Originalspiel zu spielen.",
-          "Heute verfügbar für Inazuma Eleven 2 FR und im nächsten Release für alle europäischen IE1- und IE2-Module (japanisches YEEJ bleibt schreibgeschützt)."
+          "Verfügbar für europäische Spielstände von Inazuma Eleven und Inazuma Eleven 2 (Spielstände des japanischen YEEJ werden angezeigt, lassen sich aber noch nicht bearbeiten)."
         ]
       },
       {

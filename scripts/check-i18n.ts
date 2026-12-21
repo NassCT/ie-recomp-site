@@ -1,6 +1,8 @@
 // Checks the six dictionaries: same keys and list lengths as English, no empty text, lists that
 // match the data in src/data/site.ts, and French typography. Lists strings left identical to English.
 import { DICTS, RAW } from '../src/i18n/all.ts';
+import { NOTES } from '../src/data/notes/index.ts';
+import { RELEASES } from '../src/data/releases.ts';
 import {
   CATALOGS, DISCORD_CHANNEL_ICONS, FAQ_GROUPS, FEATURE_ICONS, GALLERY, GAMES, GUIDE_COMMANDS, HOME_FACT_ICONS,
   LANGS, LEGAL_SECTIONS, MOD_EDITOR_ICONS, MOD_PACK_ICONS, PAGES, PIPELINE_ICONS, PLATFORMS, SCENES, TRUST_ICONS,
@@ -69,6 +71,25 @@ for (const lang of LANGS) {
   for (const p of PAGES) {
     const d = t.seo[p].description.length;
     if (d > 200) err(`${lang}: seo.${p}.description is ${d} characters (keep it under 200)`);
+  }
+}
+
+// Release notes: every release in every language, with as many bullets of each kind as English.
+for (const lang of LANGS) {
+  const ids = new Set(RELEASES.map((r) => r.id));
+  for (const id of Object.keys(NOTES[lang])) if (!ids.has(id)) err(`${lang}: release notes for unknown release ${id}`);
+  for (const r of RELEASES) {
+    const notes = NOTES[lang][r.id];
+    if (!notes) { err(`${lang}: no release notes for ${r.id}`); continue; }
+    for (const kind of ['added', 'changed', 'fixed'] as const) {
+      const n = notes[kind]?.length ?? 0;
+      const base = NOTES.en[r.id]?.[kind]?.length ?? 0;
+      if (n !== base) err(`${lang}: ${r.id}.${kind} has ${n} bullets, English has ${base}`);
+      for (const line of notes[kind] ?? []) {
+        if (!/^\*\*[^*]+\*\*/.test(line)) err(`${lang}: ${r.id}.${kind} bullet without a **title**: ${line.slice(0, 40)}`);
+        if (/\.exe\b/i.test(line)) err(`${lang}: ${r.id} mentions an .exe file`);
+      }
+    }
   }
 }
 
