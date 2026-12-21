@@ -39,17 +39,13 @@ const notes: ReleaseNotes = {
     ],
   },
   'kitDs-0.1.64': {
-    fixed: [
-      "**Windows: il gioco si prepara di nuovo con il launcher 0.1.32**: il kit 0.1.63 richiedeva due librerie di Windows che il launcher 0.1.32 non collega, e la preparazione si fermava. Ora vengono caricate durante il gioco.",
-    ],
-  },
-  'kitDs-0.1.63': {
     changed: [
       "**Avviso quando il PC non regge**: sopra ×2, se le immagini arrivano in ritardo o l'audio si interrompe per un po', il gioco lo segnala una volta e il menu di pausa propone una risoluzione 3D più bassa. Non cambia nulla senza la tua scelta.",
       "**Riavvolgimento più leggero**: con la 3D alta conserva i suoi 30 secondi e costa molto meno.",
     ],
     fixed: [
       "**La borsa con lo schermo panoramico**: un solo tocco apre di nuovo il menu dopo aver trascinato la borsa al bordo dello schermo.",
+      "**Windows: il gioco si prepara di nuovo con il launcher 0.1.32**: il kit 0.1.63 richiedeva due librerie di Windows che il launcher 0.1.32 non collega, e la preparazione si fermava. Ora vengono caricate durante il gioco.",
     ],
   },
 };

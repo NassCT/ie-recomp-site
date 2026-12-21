@@ -23,7 +23,6 @@ export type ReleaseNotes = Record<string, Partial<Record<NoteKind, readonly stri
 export const RELEASES: readonly Release[] = [
   { id: 'launcher-0.1.33', product: 'launcher', version: '0.1.33', date: '2026-12-20' },
   { id: 'kitDs-0.1.64', product: 'kitDs', version: '0.1.64', date: '2026-12-20' },
-  { id: 'kitDs-0.1.63', product: 'kitDs', version: '0.1.63', date: '2026-12-20' },
 ];
 
 /** Newest published version of a product, or undefined if it has none yet. */

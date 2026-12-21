@@ -39,17 +39,13 @@ const notes: ReleaseNotes = {
     ],
   },
   'kitDs-0.1.64': {
-    fixed: [
-      "**Windows: Das Spiel lässt sich mit Launcher 0.1.32 wieder vorbereiten**: Kit 0.1.63 brauchte zwei Windows-Bibliotheken, die Launcher 0.1.32 nicht einbindet, und die Vorbereitung brach ab. Sie werden jetzt während des Spiels geladen.",
-    ],
-  },
-  'kitDs-0.1.63': {
     changed: [
       "**Hinweis, wenn dein PC nicht mitkommt**: Über ×2 meldet das Spiel einmal, wenn Bilder eine Weile zu spät kommen oder der Ton aussetzt, und das Pausenmenü schlägt eine niedrigere 3D-Auflösung vor. Ohne deine Wahl ändert sich nichts.",
       "**Leichteres Zurückspulen**: Bei hoher 3D-Auflösung bleiben die vollen 30 Sekunden, bei viel weniger Aufwand.",
     ],
     fixed: [
       "**Die Tasche im Breitbild**: Ein einziges Tippen öffnet wieder das Menü, nachdem die Tasche an den Bildschirmrand gezogen wurde.",
+      "**Windows: Das Spiel lässt sich mit Launcher 0.1.32 wieder vorbereiten**: Kit 0.1.63 brauchte zwei Windows-Bibliotheken, die Launcher 0.1.32 nicht einbindet, und die Vorbereitung brach ab. Sie werden jetzt während des Spiels geladen.",
     ],
   },
 };

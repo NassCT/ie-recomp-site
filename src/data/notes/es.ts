@@ -39,17 +39,13 @@ const notes: ReleaseNotes = {
     ],
   },
   'kitDs-0.1.64': {
-    fixed: [
-      "**Windows: el juego vuelve a prepararse con el launcher 0.1.32**: el kit 0.1.63 pedía dos bibliotecas de Windows que el launcher 0.1.32 no enlaza, y la preparación se detenía. Ahora se cargan durante la partida.",
-    ],
-  },
-  'kitDs-0.1.63': {
     changed: [
       "**Aviso cuando tu PC no puede**: por encima de ×2, si las imágenes llegan tarde o el sonido se corta un rato, el juego lo avisa una vez y el menú de pausa propone una resolución 3D más baja. Nada cambia sin tu elección.",
       "**Rebobinado más ligero**: con la 3D alta conserva sus 30 segundos y cuesta mucho menos.",
     ],
     fixed: [
       "**La bolsa en pantalla panorámica**: un solo toque vuelve a abrir el menú después de arrastrar la bolsa al borde de la pantalla.",
+      "**Windows: el juego vuelve a prepararse con el launcher 0.1.32**: el kit 0.1.63 pedía dos bibliotecas de Windows que el launcher 0.1.32 no enlaza, y la preparación se detenía. Ahora se cargan durante la partida.",
     ],
   },
 };

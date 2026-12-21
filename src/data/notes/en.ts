@@ -39,17 +39,13 @@ const notes: ReleaseNotes = {
     ],
   },
   'kitDs-0.1.64': {
-    fixed: [
-      "**Windows: the game builds again with launcher 0.1.32**: kit 0.1.63 needed two Windows libraries that launcher 0.1.32 doesn't link, so the preparation stopped. They are now loaded while the game runs.",
-    ],
-  },
-  'kitDs-0.1.63': {
     changed: [
       "**Warning when your PC can't keep up**: at a 3D resolution above ×2, if frames come late or the sound cuts out for a while, the game says so once and the pause menu offers a lower resolution. Nothing changes unless you choose it.",
       "**Lighter rewind**: at high 3D resolutions, rewind keeps its full 30 seconds and costs much less.",
     ],
     fixed: [
       "**The bag in widescreen**: one tap opens the menu again after the bag was dragged to the edge of the screen.",
+      "**Windows: the game builds again with launcher 0.1.32**: kit 0.1.63 needed two Windows libraries that launcher 0.1.32 doesn't link, so the preparation stopped. They are now loaded while the game runs.",
     ],
   },
 };

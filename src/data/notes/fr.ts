@@ -39,17 +39,13 @@ const notes: ReleaseNotes = {
     ],
   },
   'kitDs-0.1.64': {
-    fixed: [
-      "**Windows : le jeu se prépare de nouveau avec le launcher 0.1.32** : le kit 0.1.63 demandait deux bibliothèques Windows que le launcher 0.1.32 n'ajoute pas, et la préparation s'arrêtait. Elles sont maintenant chargées pendant la partie.",
-    ],
-  },
-  'kitDs-0.1.63': {
     changed: [
       "**Avertissement quand ton PC ne suit pas** : au-dessus de ×2, si les images arrivent en retard ou si le son coupe un moment, le jeu le signale une fois et le menu pause propose une résolution 3D plus basse. Rien ne change sans ton choix.",
       "**Retour en arrière plus léger** : en 3D haute, il garde ses 30 secondes et coûte beaucoup moins.",
     ],
     fixed: [
       "**Le sac en écran large** : un seul toucher ouvre de nouveau le menu après avoir glissé le sac au bord de l'écran.",
+      "**Windows : le jeu se prépare de nouveau avec le launcher 0.1.32** : le kit 0.1.63 demandait deux bibliothèques Windows que le launcher 0.1.32 n'ajoute pas, et la préparation s'arrêtait. Elles sont maintenant chargées pendant la partie.",
     ],
   },
 };
