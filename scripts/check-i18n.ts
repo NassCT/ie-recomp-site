@@ -1,8 +1,9 @@
 // Checks the six dictionaries: same keys and list lengths as English, no empty text, lists that
 // match the data in src/data/site.ts, and French typography. Lists strings left identical to English.
 import { DICTS, RAW } from '../src/i18n/all.ts';
-import { NOTES } from '../src/data/notes/index.ts';
-import { RELEASES } from '../src/data/releases.ts';
+import { PUBLISHED_NOTES } from '../src/data/notes/index.ts';
+import { PUBLISHED_RELEASES } from '../src/data/releases.ts';
+import { DRAFT_NOTES, DRAFT_RELEASES } from '../src/data/drafts.ts';
 import {
   CATALOGS, DISCORD_CHANNEL_ICONS, FAQ_GROUPS, FEATURE_ICONS, GALLERY, GAMES, GUIDE_COMMANDS, HOME_FACT_ICONS,
   LANGS, LEGAL_SECTIONS, MOD_EDITOR_ICONS, MOD_PACK_ICONS, PAGES, PIPELINE_ICONS, PLATFORMS, SCENES, TRUST_ICONS,
@@ -75,7 +76,14 @@ for (const lang of LANGS) {
 }
 
 // Release notes: every release in every language, with as many bullets of each kind as English.
+// Drafts (src/data/drafts.ts) are checked the same way, so they are ready the day they come out.
+const RELEASES = [...DRAFT_RELEASES, ...PUBLISHED_RELEASES];
+const NOTES = Object.fromEntries(LANGS.map((l) => [l, { ...DRAFT_NOTES[l], ...PUBLISHED_NOTES[l] }])) as typeof PUBLISHED_NOTES;
+for (const r of DRAFT_RELEASES) if (!r.draft) err(`drafts.ts: ${r.id} has no draft: true`);
+for (const r of PUBLISHED_RELEASES) if (r.draft) err(`releases.ts: ${r.id} is marked draft`);
 for (const lang of LANGS) {
+  for (const id of Object.keys(DRAFT_NOTES[lang])) if (id in PUBLISHED_NOTES[lang]) err(`${lang}: ${id} is both a draft and published`);
+
   const ids = new Set(RELEASES.map((r) => r.id));
   for (const id of Object.keys(NOTES[lang])) if (!ids.has(id)) err(`${lang}: release notes for unknown release ${id}`);
   for (const r of RELEASES) {

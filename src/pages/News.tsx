@@ -44,7 +44,9 @@ export function News() {
                         <span>{n.products[r.product]}</span> <span className="release-v">{r.version}</span>
                       </h2>
                       <div className="release-meta">
-                        {RELEASES.findIndex((x) => x.product === r.product) === i && <Pill kind="ok">{n.latest}</Pill>}
+                        {/* Only seen in a SHOW_DRAFTS=1 preview, so it is not translated. */}
+                        {r.draft && <Pill kind="dev">Draft</Pill>}
+                        {!r.draft && RELEASES.findIndex((x) => x.product === r.product && !x.draft) === i && <Pill kind="ok">{n.latest}</Pill>}
                         <time dateTime={r.date}>{fill(n.published, { date: formatDate(lang, r.date) })}</time>
                       </div>
                     </header>

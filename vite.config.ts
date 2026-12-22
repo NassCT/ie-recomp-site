@@ -13,6 +13,8 @@ export default defineConfig({
   define: {
     __SITE_URL__: JSON.stringify(siteUrl.href),
     __LAUNCHER_VERSION__: JSON.stringify(launcherVersion),
+    // Unreleased notes (src/data/drafts.ts) are built only into a preview: SHOW_DRAFTS=1.
+    __SHOW_DRAFTS__: JSON.stringify(process.env.SHOW_DRAFTS === '1'),
   },
   build: {
     manifest: true,

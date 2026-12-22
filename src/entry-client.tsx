@@ -5,7 +5,8 @@ import { App } from './App.tsx';
 import { prepare, type Dict } from './i18n/index.ts';
 import { BASE } from './lib/site-url.ts';
 import { DEFAULT_LANG, LANGS, PAGES, PAGE_SLUG, type Lang, type Page } from './data/site.ts';
-import type { ReleaseNotes } from './data/releases.ts';
+import { SHOW_DRAFTS, type ReleaseNotes } from './data/releases.ts';
+import { DRAFT_NOTES } from './data/drafts.ts'; // dropped from the bundle unless SHOW_DRAFTS=1
 import './styles/main.css';
 
 // Only the page's language is downloaded.
@@ -26,6 +27,12 @@ const noteLoaders: Record<Lang, () => Promise<{ default: ReleaseNotes }>> = {
   es: () => import('./data/notes/es.ts'),
   de: () => import('./data/notes/de.ts'),
 };
+
+async function loadNotes(lang: Lang): Promise<ReleaseNotes> {
+  const notes = (await noteLoaders[lang]()).default;
+  if (!SHOW_DRAFTS) return notes; // a normal build has no draft at all
+  return { ...DRAFT_NOTES[lang], ...notes };
+}
 
 function fromAddress(): { lang: Lang; page: Page } {
   const parts = location.pathname.slice(BASE.length).split('/').filter(Boolean);
@@ -59,7 +66,7 @@ async function start() {
   if (!PAGES.includes(page)) return; // the 404 page has nothing to hydrate
   const [dict, notes] = await Promise.all([
     loaders[lang](),
-    page === 'news' ? noteLoaders[lang]().then((m) => m.default) : Promise.resolve({}),
+    page === 'news' ? loadNotes(lang) : Promise.resolve({}),
   ]);
   const t = prepare(lang, dict.default);
   const app = <App lang={lang} page={page} t={t} notes={notes} />;
