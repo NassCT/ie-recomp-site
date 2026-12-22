@@ -183,7 +183,7 @@ export const GUIDE_COMMANDS: readonly (readonly { label: string; cmd: string }[]
 ];
 
 export const FAQ_GROUPS: readonly { icon: IconName; ids: readonly string[] }[] = [
-  { icon: 'shield', ids: ['emulator', 'cartridge', 'free', 'ie-re', 'supported-cartridges'] },
+  { icon: 'shield', ids: ['inazuma-eleven-2-pc', 'emulator', 'cartridge', 'free', 'ie-re', 'supported-cartridges'] },
   { icon: 'layers', ids: ['saves', 'save-editor', 'quicksaves'] },
   { icon: 'monitor', ids: ['linux-mac', 'android', 'ios'] },
   { icon: 'wrench', ids: ['smartscreen', 'performance', 'recomplauncher'] },

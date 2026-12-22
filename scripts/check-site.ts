@@ -25,6 +25,9 @@ if (!canonical) throw new Error('dist/index.html has no canonical link; run npm 
 const SITE_URL = canonical;
 const BASE = new URL(SITE_URL).pathname;
 
+/** Characters as a reader sees them: HTML entities count once. */
+const length = (s: string) => [...s.replace(/&(amp|lt|gt|quot|#x?\w+);/g, '_')].length;
+
 async function exists(path: string) {
   try {
     await stat(path);
@@ -63,7 +66,12 @@ for (const lang of LANGS) {
     if (!title) err(`${where}: no <title>`);
     else if (titles.has(title)) err(`${where}: same <title> as ${titles.get(title)}`);
     else titles.set(title, where);
-    if (!/<meta name="description" content="[^"]{50,}"/.test(doc)) err(`${where}: no meta description`);
+    // Search engines cut longer titles and descriptions (Japanese characters are twice as wide).
+    const [maxTitle, maxDescription] = lang === 'ja' ? [32, 80] : [60, 155];
+    const description = doc.match(/<meta name="description" content="([^"]*)"/)?.[1];
+    if (title && length(title) > maxTitle) err(`${where}: <title> over ${maxTitle} characters (${length(title)})`);
+    if (!description || length(description) < 50) err(`${where}: no meta description`);
+    else if (length(description) > maxDescription) err(`${where}: meta description over ${maxDescription} characters (${length(description)})`);
     if (!doc.includes(`<link rel="canonical" href="${url}"`)) err(`${where}: canonical is not ${url}`);
     for (const l of LANGS) {
       const alt = SITE_URL + (l === 'en' ? '' : `${l}/`) + slug;
@@ -74,7 +82,6 @@ for (const lang of LANGS) {
       if (!doc.includes(`property="${p}"`)) err(`${where}: no ${p}`);
     }
     if (!doc.includes(`property="og:image" content="${SITE_URL}og-${lang}.jpg"`)) err(`${where}: og:image is not og-${lang}.jpg`);
-    if (!/<meta name="description" content="[^"]{50,160}"/.test(doc) && lang !== 'ja') err(`${where}: meta description over 160 characters`);
     const ld = doc.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
     try {
       const data = JSON.parse(ld ?? '');

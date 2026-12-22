@@ -40,44 +40,44 @@ const it: Dict = {
   },
   "seo": {
     "home": {
-      "title": "IE Recomp — Inazuma Eleven nativo su PC",
-      "description": "Gioca alle tue cartucce di Inazuma Eleven e Inazuma Eleven 2 in modo nativo su PC (Windows, Linux, macOS): 3D HD, schermo panoramico, 60 fps e mod. Gratis, MIT."
+      "title": "IE Recomp — Inazuma Eleven e Inazuma Eleven 2 su PC",
+      "description": "Inazuma Eleven Recomp: gioca alle tue cartucce DS di Inazuma Eleven e Inazuma Eleven 2 in nativo su Windows, Linux e macOS. 3D HD, 16:9. Gratis."
     },
     "games": {
-      "title": "Giochi e cartucce supportati — IE Recomp",
-      "description": "Tutte le cartucce di Inazuma Eleven, Inazuma Eleven 2 (Tempesta di Fuoco / Bufera di Neve) e Inazuma Eleven 3 (3DS Europa, in sviluppo), per regione e lingua."
+      "title": "Cartucce Inazuma Eleven 1, 2 e 3 su PC — IE Recomp",
+      "description": "Quali cartucce di Inazuma Eleven, Inazuma Eleven 2 (Tempesta di Fuoco, Bufera di Neve) e Inazuma Eleven 3 vanno su PC, per regione e lingua."
     },
     "compat": {
-      "title": "Compatibilità delle cartucce — IE Recomp",
-      "description": "Lo stato di ogni cartuccia in IE Recomp: Inazuma Eleven e Inazuma Eleven 2 (DS) sono giocabili, Inazuma Eleven 3 (3DS) arriva presto."
+      "title": "Inazuma Eleven 2 su PC: compatibilità — IE Recomp",
+      "description": "La tua cartuccia si gioca su PC? Con IE Recomp Inazuma Eleven e Inazuma Eleven 2 (DS) sono giocabili; Inazuma Eleven 3 (3DS) arriva presto."
     },
     "news": {
-      "title": "Novità — Note di versione di IE Recomp",
-      "description": "Cosa cambia per i giocatori in ogni versione di IE Recomp: nuove cartucce, funzioni e correzioni del launcher e dei kit di gioco."
+      "title": "Novità su Inazuma Eleven per PC — IE Recomp",
+      "description": "Note di versione di IE Recomp: cosa cambia in ogni versione per giocare a Inazuma Eleven e Inazuma Eleven 2 su PC, cartucce e correzioni."
     },
     "download": {
-      "title": "Scarica il launcher IE Recomp — Windows, Linux e macOS",
-      "description": "Scarica il launcher ufficiale open source MIT di IE Recomp per Windows 10/11, Linux (Steam Deck) e macOS da GitHub Releases, Decomp Buddy o RecompLauncher."
+      "title": "Scarica il launcher Inazuma Eleven Recomp — IE Recomp",
+      "description": "Il launcher IE Recomp, gratuito e open source, per Windows, Linux (Steam Deck) e macOS: crea Inazuma Eleven 1 o 2 dalla tua cartuccia."
     },
     "guide": {
-      "title": "Guida introduttiva — IE Recomp",
-      "description": "Guida passo passo: estrai la tua cartuccia, compila il gioco nativo su PC, imposta controller, schermo panoramico e schermo piccolo, risolvi i problemi."
+      "title": "Giocare a Inazuma Eleven 2 su PC: guida — IE Recomp",
+      "description": "Passo passo: estrai la tua cartuccia di Inazuma Eleven o Inazuma Eleven 2, crea la versione PC nativa, imposta comandi e 16:9, risolvi i problemi."
     },
     "faq": {
-      "title": "Domande frequenti (FAQ) — IE Recomp",
-      "description": "Risposte su ricompilazione statica, legalità delle cartucce, salvataggi, copie di backup, Linux, macOS, Android, stato iOS e RecompLauncher."
+      "title": "Inazuma Eleven 2 su PC? Le risposte — IE Recomp",
+      "description": "Inazuma Eleven Recomp è un emulatore? È Inazuma Eleven Re? Risposte su Inazuma Eleven 2 su PC, cartucce, salvataggi, Linux, macOS e telefoni."
     },
     "mods": {
-      "title": "Mod, editor di gioco ed editor di salvataggi — IE Recomp",
-      "description": "Installa le mod e patch BPS con rilevamento conflitti, modifica giocatori, tecniche speciali, squadre e salvataggi in sicurezza e condividi senza dati di gioco."
+      "title": "Mod di Inazuma Eleven ed editor su PC — IE Recomp",
+      "description": "Mod per Inazuma Eleven e Inazuma Eleven 2 su PC: installa mod e patch BPS, modifica giocatori, squadre e salvataggi, condividi senza dati di gioco."
     },
     "discord": {
-      "title": "Community Discord e segnalazioni bug — IE Recomp",
-      "description": "Unisciti al server Discord ufficiale di IE Recomp per supporto, annunci multilingue, mod, segnalazioni bug rispettose della privacy e traduzioni in 6 lingue."
+      "title": "Discord Inazuma Eleven su PC e bug — IE Recomp",
+      "description": "Entra nel Discord di IE Recomp: aiuto per giocare a Inazuma Eleven e Inazuma Eleven 2 su PC, annunci, mod, segnalazioni di bug e traduzioni."
     },
     "legal": {
-      "title": "Note legali e privacy — IE Recomp",
-      "description": "Note legali LCEN, hosting, non affiliazione a LEVEL-5 e Nintendo, licenze MIT, privacy GDPR, segnalazioni bug e supporto volontario."
+      "title": "Note legali e privacy — Inazuma Eleven Recomp",
+      "description": "Chi pubblica IE Recomp (Inazuma Eleven Recomp), hosting, nessuna affiliazione con LEVEL-5 o Nintendo, licenze MIT, privacy e sostegno volontario."
     },
     "notFound": {
       "title": "Pagina non trovata — IE Recomp",
@@ -621,6 +621,10 @@ const it: Dict = {
         "title": "Generale e legalità",
         "items": [
           {
+            "q": "Si può giocare a Inazuma Eleven 2 su PC?",
+            "a": "Sì. Con IE Recomp (Inazuma Eleven Recomp) giochi alla tua cartuccia DS di Inazuma Eleven 2, Tempesta di Fuoco o Bufera di Neve, in nativo su Windows, Linux o macOS: estrai la cartuccia, dai il file al launcher e lui crea la versione PC. Inazuma Eleven 1 funziona allo stesso modo."
+          },
+          {
             "q": "IE Recomp è un emulatore?",
             "a": "No. È una ricompilazione statica: le istruzioni ARM della cartuccia Nintendo DS vengono tradotte una volta in C++ nativo e compilate per il tuo PC. Solo i sottosistemi della console usati dal gioco (grafica, audio, touch, salvataggi) sono ricostruiti nel motore open source, rendendo possibili schermo panoramico, il 3D HD e i 60 fps."
           },
@@ -633,8 +637,8 @@ const it: Dict = {
             "a": "Sì, 100% gratuito e open source con licenza MIT, senza pubblicità, senza negozio e senza account per giocare in singolo. Salvataggi cloud cifrati e multigiocatore online arriveranno più avanti come servizi facoltativi separati."
           },
           {
-            "q": "È la stessa cosa di Inazuma Eleven Re?",
-            "a": "No. Inazuma Eleven Re è il remake commerciale ufficiale di LEVEL-5. IE Recomp è un progetto amatoriale indipendente e non ufficiale che ricompila i giochi Nintendo DS (e presto 3DS) originali dalle tue cartucce."
+            "q": "È Inazuma Eleven Re o Victory Road?",
+            "a": "No. Inazuma Eleven: Victory Road è il nuovo gioco di LEVEL-5 e Inazuma Eleven Re è il suo remake ufficiale. IE Recomp è un progetto amatoriale indipendente e non ufficiale che ricompila i giochi Nintendo DS (e presto 3DS) originali dalle tue cartucce."
           },
           {
             "q": "Quali cartucce ed edizioni sono verificate?",

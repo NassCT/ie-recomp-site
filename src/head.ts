@@ -9,6 +9,17 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** Open Graph / Twitter card of a language, drawn from the project's logo by scripts/og-images.ts. */
 export const OG_IMAGE = { path: (lang: Lang) => `og-${lang}.jpg`, width: 1200, height: 630 };
 
+/** The other names players type for the project. */
+const ALT_NAMES = ['Inazuma Eleven Recomp', 'ie-recomp'] as const;
+/** Pages about the project on other sites (JSON-LD `sameAs` only, not links of the pages). */
+const LISTINGS = [
+  LINKS.decompBuddy,
+  LINKS.recompLauncher,
+  'https://quiverlauncher.com/apps/inazuma-eleven-2-firestorm-blizzard-inazuma-eleven-recomp',
+  'https://playported.com/ports/3552-inazuma-eleven/',
+  'https://inazuma-eleven.fr/mods/mod.html?slug=ie-recomp-inazuma-eleven-native-on-pc',
+];
+
 function jsonLd(lang: Lang, page: Page): object {
   const t = DICTS[lang];
   const url = absUrl(lang, page);
@@ -19,7 +30,7 @@ function jsonLd(lang: Lang, page: Page): object {
       '@id': `${SITE_URL}#website`,
       url: SITE_URL,
       name: 'IE Recomp',
-      alternateName: ['ie-recomp', 'Inazuma Eleven Recomp'],
+      alternateName: [...ALT_NAMES],
       inLanguage: [...LANGS],
       publisher: { '@id': `${SITE_URL}#org` },
     },
@@ -27,10 +38,11 @@ function jsonLd(lang: Lang, page: Page): object {
       '@type': 'Organization',
       '@id': `${SITE_URL}#org`,
       name: 'IE Recomp',
+      alternateName: [...ALT_NAMES],
       url: SITE_URL,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}logo-256.png`, width: 256, height: 256 },
       email: 'contact@ierecomp.com',
-      sameAs: [LINKS.repo, LINKS.engine, LINKS.engine3ds, LINKS.discord, LINKS.decompBuddy, LINKS.recompLauncher],
+      sameAs: [LINKS.repo, LINKS.engine, LINKS.engine3ds, LINKS.discord, ...LISTINGS],
     },
     {
       '@type': 'WebPage',
@@ -59,6 +71,8 @@ function jsonLd(lang: Lang, page: Page): object {
       '@type': 'SoftwareApplication',
       '@id': `${SITE_URL}#app`,
       name: 'IE Recomp',
+      alternateName: [...ALT_NAMES],
+      sameAs: [LINKS.repo, ...LISTINGS],
       description: t.seo.home.description,
       url: absUrl(lang, 'home'),
       applicationCategory: 'GameApplication',

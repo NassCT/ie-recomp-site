@@ -40,44 +40,44 @@ const ja: Dict = {
   },
   "seo": {
     "home": {
-      "title": "IE Recomp — イナズマイレブンをPCでネイティブ実行",
-      "description": "自分のカートリッジからイナズマイレブン・イナズマイレブン2をPC（Windows・Linux・macOS）でネイティブ実行：最大×10の3D解像度、ワイドスクリーン、60 fps、MOD対応。無料・MIT。"
+      "title": "IE Recomp｜イナズマイレブン1・2をPCで",
+      "description": "Inazuma Eleven Recomp：自分のDSソフトのイナズマイレブン1・2をPC（Windows・Linux・macOS）でネイティブ実行。無料。"
     },
     "games": {
-      "title": "対応ゲームとカートリッジ一覧 — IE Recomp",
-      "description": "イナズマイレブン、イナズマイレブン2（ファイア・ブリザード）、開発中のイナズマイレブン3（欧州3DS版）の地域・言語別対応状況。"
+      "title": "PC対応のイナズマイレブン一覧｜IE Recomp",
+      "description": "PCで遊べるイナズマイレブン、イナズマイレブン2（ファイア・ブリザード）、イナズマイレブン3のカートリッジを地域・言語別に紹介。"
     },
     "compat": {
-      "title": "対応カートリッジ一覧 — IE Recomp",
-      "description": "IE Recomp の各カートリッジの対応状況：イナズマイレブンとイナズマイレブン2（DS）はプレイ可能、イナズマイレブン3（3DS）は近日公開予定です。"
+      "title": "イナズマイレブン2のPC対応状況｜IE Recomp",
+      "description": "手元のカートリッジはPCで遊べる？イナズマイレブンとイナズマイレブン2（DS）はプレイ可能、イナズマイレブン3（3DS）は近日公開。"
     },
     "news": {
-      "title": "更新情報 — IE Recomp リリースノート",
-      "description": "IE Recomp の各リリースでプレイヤー向けに変わったこと：ランチャーとゲームキットの新しいカートリッジ、機能、修正。"
+      "title": "イナズマイレブンPC版の更新情報｜IE Recomp",
+      "description": "IE Recompのリリースノート。イナズマイレブン・イナズマイレブン2をPCで遊ぶための新機能、対応カートリッジ、修正を掲載。"
     },
     "download": {
-      "title": "IE Recompランチャーをダウンロード — Windows・Linux・macOS",
-      "description": "Windows 10/11・Linux（Steam Deck）・macOS向けの公式MITオープンソースランチャーをGitHub Releases、Decomp Buddy、RecompLauncherから取得。"
+      "title": "IE Recompランチャーをダウンロード",
+      "description": "Windows・Linux・macOS向けの無料オープンソースランチャー。自分のカートリッジからイナズマイレブン1・2をPC向けに構築します。"
     },
     "guide": {
-      "title": "はじめに（プレイヤーガイド） — IE Recomp",
-      "description": "自分のカートリッジの吸い出しからネイティブPCビルド、コントローラー設定、ワイドスクリーン、小画面、トラブル解決までの手順ガイド。"
+      "title": "イナズマイレブン2をPCで遊ぶ手順｜IE Recomp",
+      "description": "自分のイナズマイレブン／イナズマイレブン2の吸い出し、PC版の構築、操作とワイド画面の設定、トラブル解決までを順番に解説。"
     },
     "faq": {
-      "title": "よくある質問（FAQ） — IE Recomp",
-      "description": "静的再コンパイル、カートリッジと法的扱い、セーブデータ、バックアップ、Linux・macOS・Android・iOSの方針、RecompLauncherに関する回答。"
+      "title": "イナズマイレブン2はPCで遊べる？｜IE Recomp",
+      "description": "Inazuma Eleven Recompはエミュレーター？イナズマイレブンReとは違う？PCで遊ぶ方法、セーブ、Linux、スマホの疑問に回答。"
     },
     "mods": {
-      "title": "MOD・ゲームエディター・セーブエディター — IE Recomp",
-      "description": "競合検出付きのMOD・BPSパッチ導入、選手・必殺技・チーム・セーブデータの安全な編集、ゲームデータを含まない健全なMOD共有方法。"
+      "title": "イナズマイレブンのMODと編集｜IE Recomp",
+      "description": "PCのイナズマイレブン1・2でMODやBPSパッチを導入し、選手・チーム・セーブを安全に編集。ゲームデータを含まずに共有できます。"
     },
     "discord": {
-      "title": "Discordコミュニティと不具合報告 — IE Recomp",
-      "description": "公式IE Recomp Discordサーバーでのサポート、多言語案内、MOD紹介、プライバシーに配慮した不具合報告、6言語翻訳への参加案内。"
+      "title": "イナズマイレブンPC版Discord｜IE Recomp",
+      "description": "IE Recompの公式Discord。イナズマイレブン1・2をPCで遊ぶためのサポート、お知らせ、MOD、不具合報告、翻訳への参加。"
     },
     "legal": {
-      "title": "法的情報とプライバシー — IE Recomp",
-      "description": "LCEN運営者情報、ホスティング、レベルファイブ・任天堂との無関係明記、MITライセンス、GDPRプライバシー、不具合報告、任意支援の方針。"
+      "title": "法的情報とプライバシー｜IE Recomp",
+      "description": "IE Recomp（Inazuma Eleven Recomp）の運営者、ホスティング、LEVEL-5・任天堂と無関係であること、MITライセンス。"
     },
     "notFound": {
       "title": "ページが見つかりません — IE Recomp",
@@ -621,6 +621,10 @@ const ja: Dict = {
         "title": "基本と法的扱い",
         "items": [
           {
+            "q": "イナズマイレブン2はPCで遊べますか？",
+            "a": "はい。IE Recomp（Inazuma Eleven Recomp）なら、自分のDS版イナズマイレブン2（ファイア・ブリザード）をWindows・Linux・macOSでネイティブに遊べます。カートリッジを吸い出してランチャーにファイルを指定すると、PC版が構築されます。初代イナズマイレブンも同じ手順です。"
+          },
+          {
             "q": "IE Recompはエミュレーターですか？",
             "a": "いいえ、静的再コンパイルです。ニンテンドーDSカートリッジのARM命令を一度だけネイティブC++へ変換してPC向けにビルドします。画面・音声・タッチ・セーブなどハードウェア周辺だけをオープンソースのランタイムで再現するため、ワイドスクリーン・HD 3D・60 fpsをネイティブに実現できます。"
           },
@@ -633,8 +637,8 @@ const ja: Dict = {
             "a": "はい、MITライセンスの完全無料オープンソースで、広告もショップもなく、ソロプレイにアカウントは不要です。暗号化クラウドセーブやオンラインマルチプレイは、将来的に任意の別機能として提供予定です。"
           },
           {
-            "q": "「イナズマイレブン RE」と同じものですか？",
-            "a": "いいえ。「イナズマイレブン RE」はレベルファイブによる公式リメイク作品です。IE Recompは、原作DS版（および開発中の3DS版）を自分のカートリッジから再構築する非公式のファンプロジェクトです。"
+            "q": "「イナズマイレブン RE」や「ヴィクトリーロード」と同じものですか？",
+            "a": "いいえ。「イナズマイレブン 英雄たちのヴィクトリーロード」はレベルファイブの新作、「イナズマイレブン RE」は公式リメイク作品です。IE Recompは、原作DS版（および開発中の3DS版）を自分のカートリッジから再構築する非公式のファンプロジェクトです。"
           },
           {
             "q": "どのカートリッジとバージョンに対応していますか？",
