@@ -2,7 +2,7 @@
 import { DICTS } from './i18n/all.ts';
 import { absUrl, asset, LAUNCHER_VERSION, SITE_URL } from './lib/site-url.ts';
 import { latestVersion } from './data/releases.ts';
-import { DEFAULT_LANG, FAQ_GROUPS, LANGS, LANG_INFO, LINKS, type Lang, type Page } from './data/site.ts';
+import { DEFAULT_LANG, FAQ_GROUPS, GAMES, LANGS, LANG_INFO, LINKS, type Lang, type Page } from './data/site.ts';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -24,6 +24,7 @@ function jsonLd(lang: Lang, page: Page): object {
   const t = DICTS[lang];
   const url = absUrl(lang, page);
   const seo = t.seo[page];
+  const game = GAMES.find((g) => g.id === page);
   const graph: object[] = [
     {
       '@type': 'WebSite',
@@ -53,20 +54,19 @@ function jsonLd(lang: Lang, page: Page): object {
       inLanguage: lang,
       isPartOf: { '@id': `${SITE_URL}#website` },
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}${OG_IMAGE.path(lang)}`, width: OG_IMAGE.width, height: OG_IMAGE.height },
+      ...(game ? { about: { '@type': 'VideoGame', name: game.name, gamePlatform: DICTS.en.names.platforms[game.platform], publisher: { '@type': 'Organization', name: 'LEVEL-5' } } } : {}),
       ...(page === 'home' ? {} : { breadcrumb: { '@id': `${url}#breadcrumb` } }),
     },
   ];
   if (page !== 'home') {
+    const trail: Page[] = game ? ['home', 'games', page] : ['home', page];
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: t.nav.home, item: absUrl(lang, 'home') },
-        { '@type': 'ListItem', position: 2, name: t.nav[page], item: url },
-      ],
+      itemListElement: trail.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: t.nav[p], item: absUrl(lang, p) })),
     });
   }
-  if (page === 'home' || page === 'download' || page === 'games') {
+  if (page === 'home' || page === 'download' || page === 'games' || game?.status === 'playable') {
     graph.push({
       '@type': 'SoftwareApplication',
       '@id': `${SITE_URL}#app`,
@@ -101,6 +101,14 @@ function jsonLd(lang: Lang, page: Page): object {
           acceptedAnswer: { '@type': 'Answer', text: x.a },
         })),
       ),
+    });
+  }
+  if (game) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: lang,
+      mainEntity: t.gamePages[game.id].faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
     });
   }
   return { '@context': 'https://schema.org', '@graph': graph };

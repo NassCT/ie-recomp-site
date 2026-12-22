@@ -2,21 +2,32 @@
 import { useState, type CSSProperties } from 'react';
 import { Picture, PlatformBadge } from './ui.tsx';
 import { useSite } from '../lib/context.tsx';
-import { SCENES } from '../data/site.ts';
+import { SCENES, type Platform, type Shot } from '../data/site.ts';
 
-export function Compare() {
+export interface CompareItem {
+  id: string;
+  platform: Platform;
+  before: Shot;
+  after: Shot;
+  text: { tab: string; caption: string; beforeAlt: string; afterAlt: string; beforeLabel: string; afterLabel: string };
+}
+
+/** `items`: the captures to compare; by default those of the home page. */
+export function Compare({ items }: { items?: readonly CompareItem[] }) {
   const { t } = useSite();
   const c = t.home.compare;
+  const scenes: readonly CompareItem[] = items ?? SCENES.map((s, i) => ({ ...s, text: c.scenes[i] }));
+  const single = scenes.length === 1; // no tabs for one capture
   const [scene, setScene] = useState(0);
   const [pos, setPos] = useState(50);
-  const s = SCENES[scene];
-  const text = c.scenes[scene];
+  const s = scenes[scene];
+  const text = s.text;
   const style = { '--pos': `${pos}%` } as CSSProperties;
 
   return (
     <div className="cmp">
-      <div className="cmp-tabs js-only" role="tablist" aria-label={t.ui.sceneTabs}>
-        {SCENES.map((sc, i) => (
+      {!single && <div className="cmp-tabs js-only" role="tablist" aria-label={t.ui.sceneTabs}>
+        {scenes.map((sc, i) => (
           <button
             key={sc.id}
             type="button"
@@ -29,17 +40,17 @@ export function Compare() {
             onClick={() => setScene(i)}
             onKeyDown={(e) => {
               if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-              const next = (i + (e.key === 'ArrowRight' ? 1 : SCENES.length - 1)) % SCENES.length;
+              const next = (i + (e.key === 'ArrowRight' ? 1 : scenes.length - 1)) % scenes.length;
               setScene(next);
               (e.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
             }}
           >
             <span className="tag">{sc.platform === 'ds' ? 'DS' : '3DS'}</span>
-            {c.scenes[i].tab}
+            {sc.text.tab}
           </button>
         ))}
-      </div>
-      <figure className="cmp-fig" id="cmp-panel" role="tabpanel" aria-labelledby={`cmp-tab-${s.id}`}>
+      </div>}
+      <figure className="cmp-fig" id="cmp-panel" {...(single ? {} : { role: 'tabpanel', 'aria-labelledby': `cmp-tab-${s.id}` })}>
         <div className="cmp-stage" style={style}>
           <Picture key={`b-${s.id}`} shot={s.before} alt={text.beforeAlt} sizes="(max-width: 1200px) 100vw, 1140px" className="cmp-before" />
           <div className="cmp-after">

@@ -37,7 +37,7 @@ async function loadNotes(lang: Lang): Promise<ReleaseNotes> {
 function fromAddress(): { lang: Lang; page: Page } {
   const parts = location.pathname.slice(BASE.length).split('/').filter(Boolean);
   const lang = (LANGS as readonly string[]).includes(parts[0]) ? (parts.shift() as Lang) : DEFAULT_LANG;
-  const page = PAGES.find((p) => PAGE_SLUG[p] === (parts[0] ? `${parts[0]}/` : '')) ?? 'home';
+  const page = PAGES.find((p) => PAGE_SLUG[p] === parts.map((s) => `${s}/`).join('')) ?? 'home';
   return { lang, page };
 }
 

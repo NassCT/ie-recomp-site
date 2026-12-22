@@ -15,6 +15,9 @@ const en = {
     "languagesH": "Languages"
   },
   "nav": {
+    "ie1": "Inazuma Eleven",
+    "ie2": "Inazuma Eleven 2",
+    "ie3": "Inazuma Eleven 3",
     "home": "Home",
     "games": "Games",
     "compat": "Compatibility",
@@ -38,6 +41,18 @@ const en = {
     "githubEngine3ds": "3DS Engine (MIT)"
   },
   "seo": {
+    "ie1": {
+      "title": "Inazuma Eleven on PC (Nintendo DS) — IE Recomp",
+      "description": "Play the first Inazuma Eleven on PC with your own DS cartridge: HD 3D, widescreen, DS save import, achievements. Windows, Linux and macOS. Free."
+    },
+    "ie2": {
+      "title": "Inazuma Eleven 2 on PC: Firestorm & Blizzard — IE Recomp",
+      "description": "Play Inazuma Eleven 2 Firestorm or Blizzard on PC with your own DS cartridge: HD 3D, widescreen, HD text, mods. Windows, Linux and macOS. Free."
+    },
+    "ie3": {
+      "title": "Inazuma Eleven 3 on PC: 3DS version status — IE Recomp",
+      "description": "Inazuma Eleven 3 on PC is in development and not out yet: Team Ogre Attacks! first, then Bomb Blast and Lightning Bolt. What works and what is next."
+    },
     "home": {
       "title": "IE Recomp — Inazuma Eleven & Inazuma Eleven 2 on PC",
       "description": "Inazuma Eleven Recomp: play your own Inazuma Eleven and Inazuma Eleven 2 DS cartridges natively on Windows, Linux and macOS. HD 3D, widescreen. Free."
@@ -894,6 +909,182 @@ const en = {
       "ds": "Nintendo DS",
       "3ds": "Nintendo 3DS"
     }
+  },
+  "gamePages": {
+    "common": {
+      "play": "Download IE Recomp",
+      "carts": "Check my cartridge",
+      "compareH": "Before and after",
+      "aboutH": "About the game",
+      "pointsH": "What the PC version adds",
+      "cartsH": "Supported cartridges",
+      "cartsSoonH": "Planned cartridges",
+      "cartsP": "IE Recomp recognises the cartridge by itself. Its original title, region and language never change.",
+      "howH": "How to play it on PC",
+      "how": [
+        {
+          "title": "Dump your cartridge",
+          "text": "Make a copy of your own cartridge. IE Recomp contains no game data and never links to any."
+        },
+        {
+          "title": "Add it to the launcher",
+          "text": "The launcher recognises the game, its region and its language, then builds the PC version on your computer."
+        },
+        {
+          "title": "Play",
+          "text": "Import your save if you have one, choose keyboard or controller, and kick off."
+        }
+      ],
+      "faqH": "Questions",
+      "othersH": "The other games",
+      "follow": "Follow on Discord"
+    },
+    "ie1": {
+      "h1": "Inazuma Eleven on PC",
+      "lead": "Play your own Inazuma Eleven DS cartridge natively on Windows, Linux and macOS, in HD 3D and widescreen.",
+      "about": [
+        "The first Inazuma Eleven is a football role-playing game by LEVEL-5, released on Nintendo DS in 2008 in Japan and in 2011 in Europe. Mark Evans, goalkeeper and captain of the Raimon football club, has to find enough players to save it, then take the team to the Football Frontier tournament.",
+        "Between matches you explore the town, talk to people and recruit players. In matches you lead the team in real time and settle the duels with special moves."
+      ],
+      "points": [
+        {
+          "title": "The whole town in widescreen",
+          "text": "The 3D camera shows more on both sides, in 16:9, 16:10 or 21:9, instead of stretching the picture."
+        },
+        {
+          "title": "Sharp 3D",
+          "text": "From the original DS picture up to ×10, with 60 fps 3D as an option."
+        },
+        {
+          "title": "Your DS save",
+          "text": "Import a .sav or .dsv file and carry on where you were. A safety copy is made before each session."
+        },
+        {
+          "title": "Achievements and editors",
+          "text": "Achievements for the story and the team, a save editor and a game editor in the launcher."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I play the first Inazuma Eleven on PC?",
+          "a": "Yes, with a dump of your own DS cartridge. The launcher turns it into a PC program on your computer; it is not an emulator."
+        },
+        {
+          "q": "Can I finish the story?",
+          "a": "Yes. The French version has been played to the end credits and beyond. The other European versions run on the same engine and have been tested for shorter sessions."
+        },
+        {
+          "q": "Does the Japanese cartridge work?",
+          "a": "Yes, as a preview: it can be played but is still being tested, and its saves cannot be edited yet."
+        },
+        {
+          "q": "Can I keep my Nintendo DS save?",
+          "a": "Yes, if you have it as a .sav or .dsv file: import it from the Saves tab of the launcher."
+        }
+      ]
+    },
+    "ie2": {
+      "h1": "Inazuma Eleven 2 on PC",
+      "lead": "Firestorm or Blizzard: play your own DS cartridge natively on Windows, Linux and macOS, in HD 3D and widescreen.",
+      "about": [
+        "Inazuma Eleven 2 begins right after the first game. The mysterious Alius Academy destroys schools across Japan, and Raimon sets off in its caravan to find players strong enough to stop it.",
+        "Firestorm and Blizzard tell the same story. Each edition has its own players to recruit, its own special moves and its own opponents. The game came out in 2009 in Japan and in 2012 in Europe."
+      ],
+      "points": [
+        {
+          "title": "Both editions side by side",
+          "text": "Firestorm and Blizzard, in several languages if you own them, each with its own saves and mods."
+        },
+        {
+          "title": "Special moves in widescreen",
+          "text": "Matches and special moves fill the screen in 16:9 or 21:9, with 3D up to ×10."
+        },
+        {
+          "title": "HD text",
+          "text": "An optional mod redraws the game's text sharply."
+        },
+        {
+          "title": "Make it your own",
+          "text": "Edit players, moves, teams and shops in the launcher, and share your changes as mods."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I play Inazuma Eleven 2 on PC?",
+          "a": "Yes, with a dump of your own Firestorm or Blizzard cartridge. The launcher builds the PC version on your computer; it is not an emulator."
+        },
+        {
+          "q": "Firestorm or Blizzard: which one works?",
+          "a": "Both, in French, English, Italian and Spanish. The story is the same; the players to recruit, some moves and some opponents change."
+        },
+        {
+          "q": "Can I finish the story?",
+          "a": "Yes. The French versions have been played to the end credits and beyond. The other languages run on the same engine."
+        },
+        {
+          "q": "Can I keep my Nintendo DS save?",
+          "a": "Yes, if you have it as a .sav or .dsv file: import it from the Saves tab of the launcher."
+        }
+      ]
+    },
+    "ie3": {
+      "h1": "Inazuma Eleven 3 on PC",
+      "lead": "The Nintendo 3DS version is in development. It is not out yet: Team Ogre Attacks! will come first, as a preview.",
+      "about": [
+        "In Inazuma Eleven 3, Mark Evans and the best players in Japan form Inazuma Japan and take on the world at the Football Frontier International.",
+        "The game came out on Nintendo 3DS in Europe in three editions: Team Ogre Attacks!, Bomb Blast and Lightning Bolt. We are starting with Team Ogre Attacks!, on our own open-source 3DS engine."
+      ],
+      "points": [
+        {
+          "title": "Drawn by your graphics card",
+          "text": "Sharp 3D at ×2 or ×4, with Vulkan, Direct3D 11, OpenGL or Metal."
+        },
+        {
+          "title": "Widescreen",
+          "text": "16:9 or 21:9, special moves included."
+        },
+        {
+          "title": "Clean sound",
+          "text": "No clicks or crackles in the music and voices."
+        },
+        {
+          "title": "20 achievements",
+          "text": "Already in place, with Discord status and save summaries in the launcher."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I play Inazuma Eleven 3 on PC now?",
+          "a": "Not yet. The game already runs in our tests, but nothing can be downloaded. Release news is posted on Discord and on the What's new page."
+        },
+        {
+          "q": "Which edition comes first?",
+          "a": "Team Ogre Attacks!, then Bomb Blast and Lightning Bolt."
+        },
+        {
+          "q": "Which cartridge will I need?",
+          "a": "A European Nintendo 3DS cartridge that you own, dumped to a decrypted .3ds or .cci file. IE Recomp never provides games or keys."
+        },
+        {
+          "q": "And the Japanese Nintendo DS version?",
+          "a": "It is not supported. The work is on the European 3DS versions for now."
+        }
+      ]
+    },
+    "ie1Scenes": [
+      {
+        "tab": "Raimon",
+        "caption": "The Raimon club room, where the story begins.",
+        "beforeAlt": "Raimon club room on the original Nintendo DS screen, 4:3",
+        "afterAlt": "The same scene in IE Recomp, HD 3D and 16:9 widescreen"
+      },
+      {
+        "tab": "In town",
+        "caption": "The shopping street: same moment, wider view.",
+        "beforeAlt": "Shopping street on the original Nintendo DS screen, 4:3",
+        "afterAlt": "The same street in IE Recomp, HD 3D and 16:9 widescreen"
+      }
+    ]
   }
 };
 

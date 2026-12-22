@@ -16,6 +16,9 @@ const de: Dict = {
     "languagesH": "Sprachen"
   },
   "nav": {
+    "ie1": "Inazuma Eleven",
+    "ie2": "Inazuma Eleven 2",
+    "ie3": "Inazuma Eleven 3",
     "home": "Start",
     "games": "Spiele",
     "compat": "Kompatibilität",
@@ -39,6 +42,18 @@ const de: Dict = {
     "githubEngine3ds": "3DS-Engine (MIT)"
   },
   "seo": {
+    "ie1": {
+      "title": "Inazuma Eleven am PC (Nintendo DS) — IE Recomp",
+      "description": "Spiele das erste Inazuma Eleven am PC mit deinem DS-Modul: HD-3D, Breitbild, Import deines Spielstands. Windows, Linux und macOS. Kostenlos."
+    },
+    "ie2": {
+      "title": "Inazuma Eleven 2 am PC: Feuersturm & Eissturm — IE Recomp",
+      "description": "Spiele Inazuma Eleven 2 Feuersturm oder Eissturm am PC mit deinem DS-Modul: HD-3D, Breitbild, Mods. Windows, Linux und macOS. Kostenlos."
+    },
+    "ie3": {
+      "title": "Inazuma Eleven 3 am PC: Stand der Dinge — IE Recomp",
+      "description": "Inazuma Eleven 3 (3DS) am PC ist in Entwicklung und noch nicht erschienen (zuerst Team Oger greift an!). Was schon läuft und was danach kommt."
+    },
     "home": {
       "title": "IE Recomp — Inazuma Eleven & Inazuma Eleven 2 am PC",
       "description": "Inazuma Eleven Recomp: Spiele deine DS-Module von Inazuma Eleven und Inazuma Eleven 2 nativ unter Windows, Linux und macOS. HD-3D, Breitbild. Gratis."
@@ -895,6 +910,182 @@ const de: Dict = {
       "ds": "Nintendo DS",
       "3ds": "Nintendo 3DS"
     }
+  },
+  "gamePages": {
+    "common": {
+      "play": "IE Recomp herunterladen",
+      "carts": "Mein Modul prüfen",
+      "compareH": "Vorher und nachher",
+      "aboutH": "Das Spiel",
+      "pointsH": "Was die PC-Version bringt",
+      "cartsH": "Unterstützte Module",
+      "cartsSoonH": "Geplante Module",
+      "cartsP": "IE Recomp erkennt das Modul von selbst. Originaltitel, Region und Sprache bleiben immer gleich.",
+      "howH": "So spielst du es am PC",
+      "how": [
+        {
+          "title": "Modul auslesen",
+          "text": "Erstelle eine Kopie deines eigenen Moduls. IE Recomp enthält keine Spieldaten und verlinkt nie auf welche."
+        },
+        {
+          "title": "Zum Launcher hinzufügen",
+          "text": "Der Launcher erkennt Spiel, Region und Sprache und erstellt die PC-Version auf deinem Computer."
+        },
+        {
+          "title": "Spielen",
+          "text": "Importiere deinen Spielstand, wenn du einen hast, wähle Tastatur oder Controller, und Anstoß!"
+        }
+      ],
+      "faqH": "Fragen",
+      "othersH": "Die anderen Spiele",
+      "follow": "Auf Discord verfolgen"
+    },
+    "ie1": {
+      "h1": "Inazuma Eleven am PC",
+      "lead": "Spiele dein eigenes DS-Modul von Inazuma Eleven direkt unter Windows, Linux und macOS, mit HD-3D und Breitbild.",
+      "about": [
+        "Das erste Inazuma Eleven ist ein Fußball-Rollenspiel von LEVEL-5, erschienen für Nintendo DS 2008 in Japan und 2011 in Europa. Mark Evans, Torwart und Kapitän des Fußballclubs der Raimon, muss genug Spieler finden, um den Club zu retten, und führt das Team dann zum Turnier Football Frontier.",
+        "Zwischen den Spielen erkundest du die Stadt, sprichst mit Leuten und wirbst Spieler an. Auf dem Platz lenkst du das Team in Echtzeit und entscheidest Duelle mit Spezialtechniken."
+      ],
+      "points": [
+        {
+          "title": "Die ganze Stadt im Breitbild",
+          "text": "Die 3D-Kamera zeigt links und rechts mehr, in 16:9, 16:10 oder 21:9, statt das Bild zu strecken."
+        },
+        {
+          "title": "Scharfes 3D",
+          "text": "Vom originalen DS-Bild bis ×10, auf Wunsch mit 3D in 60 fps."
+        },
+        {
+          "title": "Dein DS-Spielstand",
+          "text": "Importiere eine .sav- oder .dsv-Datei und spiele dort weiter, wo du warst. Vor jeder Sitzung wird eine Sicherheitskopie erstellt."
+        },
+        {
+          "title": "Erfolge und Editoren",
+          "text": "Erfolge für Story und Team, ein Spielstand-Editor und ein Spiel-Editor im Launcher."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann ich das erste Inazuma Eleven am PC spielen?",
+          "a": "Ja, mit einer Kopie deines eigenen DS-Moduls. Der Launcher macht daraus auf deinem Computer ein PC-Programm; es ist kein Emulator."
+        },
+        {
+          "q": "Kann ich die Story beenden?",
+          "a": "Ja. Die französische Version wurde bis zum Abspann und darüber hinaus gespielt. Die anderen europäischen Versionen nutzen dieselbe Engine und wurden in kürzeren Sitzungen getestet."
+        },
+        {
+          "q": "Läuft das japanische Modul?",
+          "a": "Ja, als Vorschau: Es ist spielbar, wird aber noch getestet, und seine Spielstände lassen sich noch nicht bearbeiten."
+        },
+        {
+          "q": "Kann ich meinen Nintendo-DS-Spielstand behalten?",
+          "a": "Ja, wenn du ihn als .sav- oder .dsv-Datei hast: Importiere ihn im Launcher unter Spielstände."
+        }
+      ]
+    },
+    "ie2": {
+      "h1": "Inazuma Eleven 2 am PC",
+      "lead": "Feuersturm oder Eissturm: Spiele dein eigenes DS-Modul direkt unter Windows, Linux und macOS, mit HD-3D und Breitbild.",
+      "about": [
+        "Inazuma Eleven 2 beginnt direkt nach dem ersten Spiel. Die geheimnisvolle Alius Academy zerstört Schulen in ganz Japan, und die Raimon bricht mit ihrer Karawane auf, um Spieler zu finden, die stark genug sind, sie aufzuhalten.",
+        "Feuersturm und Eissturm erzählen dieselbe Geschichte. Jede Edition hat eigene Spieler zum Anwerben, eigene Spezialtechniken und eigene Gegner. Das Spiel erschien 2009 in Japan und 2012 in Europa."
+      ],
+      "points": [
+        {
+          "title": "Beide Editionen nebeneinander",
+          "text": "Feuersturm und Eissturm, auch in mehreren Sprachen, wenn du sie besitzt, jeweils mit eigenen Spielständen und Mods."
+        },
+        {
+          "title": "Spezialtechniken im Breitbild",
+          "text": "Spiele und Spezialtechniken füllen den Bildschirm in 16:9 oder 21:9, mit 3D bis ×10."
+        },
+        {
+          "title": "HD-Text",
+          "text": "Eine optionale Mod zeichnet die Texte des Spiels schärfer."
+        },
+        {
+          "title": "Ganz nach dir",
+          "text": "Bearbeite Spieler, Techniken, Teams und Läden im Launcher und teile deine Änderungen als Mods."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann ich Inazuma Eleven 2 am PC spielen?",
+          "a": "Ja, mit einer Kopie deines eigenen Moduls von Feuersturm oder Eissturm. Der Launcher erstellt die PC-Version auf deinem Computer; es ist kein Emulator."
+        },
+        {
+          "q": "Feuersturm oder Eissturm: Welche Edition läuft?",
+          "a": "Beide, und zwar die französischen, englischen, italienischen und spanischen Module. Die deutschen Module werden noch nicht unterstützt."
+        },
+        {
+          "q": "Kann ich die Story beenden?",
+          "a": "Ja. Die französischen Versionen wurden bis zum Abspann und darüber hinaus gespielt. Die anderen Sprachen nutzen dieselbe Engine."
+        },
+        {
+          "q": "Kann ich meinen Nintendo-DS-Spielstand behalten?",
+          "a": "Ja, wenn du ihn als .sav- oder .dsv-Datei hast: Importiere ihn im Launcher unter Spielstände."
+        }
+      ]
+    },
+    "ie3": {
+      "h1": "Inazuma Eleven 3 am PC",
+      "lead": "Die Nintendo-3DS-Version ist in Entwicklung. Sie ist noch nicht erschienen: Team Oger greift an! kommt zuerst, als Vorschau.",
+      "about": [
+        "In Inazuma Eleven 3 bilden Mark Evans und die besten Spieler Japans das Team Inazuma Japan und treten beim Football Frontier International gegen die ganze Welt an.",
+        "Das Spiel erschien in Europa für Nintendo 3DS in drei Editionen: Team Oger greift an!, Explosion und Kettenblitz. Wir beginnen mit Team Oger greift an!, auf unserer eigenen quelloffenen 3DS-Engine."
+      ],
+      "points": [
+        {
+          "title": "Von deiner Grafikkarte gezeichnet",
+          "text": "Scharfes 3D in ×2 oder ×4, mit Vulkan, Direct3D 11, OpenGL oder Metal."
+        },
+        {
+          "title": "Breitbild",
+          "text": "In 16:9 oder 21:9, Spezialtechniken inklusive."
+        },
+        {
+          "title": "Sauberer Ton",
+          "text": "Kein Knacken in Musik und Stimmen."
+        },
+        {
+          "title": "20 Erfolge",
+          "text": "Schon eingebaut, mit Discord-Status und Spielstand-Übersicht im Launcher."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kann ich Inazuma Eleven 3 schon am PC spielen?",
+          "a": "Noch nicht. Das Spiel läuft bereits in unseren Tests, aber es gibt nichts herunterzuladen. Neuigkeiten zur Veröffentlichung gibt es auf Discord und auf der Seite Neuigkeiten."
+        },
+        {
+          "q": "Welche Edition kommt zuerst?",
+          "a": "Team Oger greift an!, danach Explosion und Kettenblitz."
+        },
+        {
+          "q": "Welches Modul brauche ich?",
+          "a": "Ein europäisches Nintendo-3DS-Modul, das dir gehört, ausgelesen als entschlüsselte .3ds- oder .cci-Datei. IE Recomp stellt nie Spiele oder Schlüssel bereit."
+        },
+        {
+          "q": "Und die japanische Nintendo-DS-Version?",
+          "a": "Sie wird nicht unterstützt. Im Moment arbeiten wir an den europäischen 3DS-Versionen."
+        }
+      ]
+    },
+    "ie1Scenes": [
+      {
+        "tab": "Raimon",
+        "caption": "Das Clubhaus der Raimon, wo die Geschichte beginnt.",
+        "beforeAlt": "Das Clubhaus der Raimon auf dem originalen Nintendo-DS-Bildschirm in 4:3",
+        "afterAlt": "Dieselbe Szene in IE Recomp, mit HD-3D und 16:9-Breitbild"
+      },
+      {
+        "tab": "In der Stadt",
+        "caption": "Die Einkaufsstraße: derselbe Moment, mehr zu sehen.",
+        "beforeAlt": "Die Einkaufsstraße auf dem originalen Nintendo-DS-Bildschirm in 4:3",
+        "afterAlt": "Dieselbe Straße in IE Recomp, mit HD-3D und 16:9-Breitbild"
+      }
+    ]
   }
 };
 

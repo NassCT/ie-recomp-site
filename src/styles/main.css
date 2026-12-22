@@ -443,6 +443,9 @@ html:lang(ja) .sec-head h2, html:lang(ja) .split h2, html:lang(ja) .band h2 { fo
 .game { padding: clamp(20px, 3vw, 32px); }
 .game header h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .game > p { max-width: 90ch; }
+.game > .carts:first-child { margin-top: 0; border-top: 0; }
+.game-state { justify-content: flex-start; gap: 14px; margin-top: 18px; }
+.game-about { max-width: 76ch; font-size: 1.08rem; color: #c8d7f3; }
 .carts { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--line); }
 .cart {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) 64px minmax(150px, auto); gap: 6px 18px; align-items: center;

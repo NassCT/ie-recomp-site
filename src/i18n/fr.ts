@@ -16,6 +16,9 @@ const fr: Dict = {
     "languagesH": "Langues"
   },
   "nav": {
+    "ie1": "Inazuma Eleven",
+    "ie2": "Inazuma Eleven 2",
+    "ie3": "Inazuma Eleven 3",
     "home": "Accueil",
     "games": "Jeux",
     "compat": "Compatibilité",
@@ -39,6 +42,18 @@ const fr: Dict = {
     "githubEngine3ds": "Moteur 3DS (MIT)"
   },
   "seo": {
+    "ie1": {
+      "title": "Inazuma Eleven sur PC (Nintendo DS) — IE Recomp",
+      "description": "Joue au premier Inazuma Eleven sur PC avec ta cartouche DS : 3D HD, écran large, import de ta sauvegarde, succès. Windows, Linux, macOS. Gratuit."
+    },
+    "ie2": {
+      "title": "Inazuma Eleven 2 sur PC : Feu et Glace — IE Recomp",
+      "description": "Joue à Inazuma Eleven 2 Tempête de Feu ou de Glace sur PC avec ta cartouche DS : 3D HD, écran large, mods. Windows, Linux, macOS. Gratuit."
+    },
+    "ie3": {
+      "title": "Inazuma Eleven 3 sur PC : où en est-on ? — IE Recomp",
+      "description": "Inazuma Eleven 3 (3DS) sur PC est en développement, pas encore sorti : Les Ogres attaquent ! d'abord. Ce qui marche déjà et ce qui arrive ensuite."
+    },
     "home": {
       "title": "IE Recomp — Inazuma Eleven et Inazuma Eleven 2 sur PC",
       "description": "Inazuma Eleven Recomp : joue à tes cartouches DS Inazuma Eleven et Inazuma Eleven 2 en natif sur Windows, Linux et macOS. 3D HD, écran large. Gratuit."
@@ -895,6 +910,182 @@ const fr: Dict = {
       "ds": "Nintendo DS",
       "3ds": "Nintendo 3DS"
     }
+  },
+  "gamePages": {
+    "common": {
+      "play": "Télécharger IE Recomp",
+      "carts": "Vérifier ma cartouche",
+      "compareH": "Avant et après",
+      "aboutH": "Le jeu",
+      "pointsH": "Ce que la version PC apporte",
+      "cartsH": "Cartouches prises en charge",
+      "cartsSoonH": "Cartouches prévues",
+      "cartsP": "IE Recomp reconnaît la cartouche tout seul. Son titre d'origine, sa région et sa langue ne changent jamais.",
+      "howH": "Comment y jouer sur PC",
+      "how": [
+        {
+          "title": "Copie ta cartouche",
+          "text": "Fais une copie de ta propre cartouche. IE Recomp ne contient aucune donnée du jeu et ne donne jamais de lien vers un jeu."
+        },
+        {
+          "title": "Ajoute-la au launcher",
+          "text": "Le launcher reconnaît le jeu, sa région et sa langue, puis construit la version PC sur ton ordinateur."
+        },
+        {
+          "title": "Joue",
+          "text": "Importe ta sauvegarde si tu en as une, choisis clavier ou manette, et coup d'envoi !"
+        }
+      ],
+      "faqH": "Questions",
+      "othersH": "Les autres jeux",
+      "follow": "Suivre sur Discord"
+    },
+    "ie1": {
+      "h1": "Inazuma Eleven sur PC",
+      "lead": "Joue à ta propre cartouche DS d'Inazuma Eleven directement sur Windows, Linux et macOS, en 3D HD et en écran large.",
+      "about": [
+        "Le premier Inazuma Eleven est un jeu de rôle et de football de LEVEL-5, sorti sur Nintendo DS en 2008 au Japon et en 2011 en Europe. Mark Evans, gardien et capitaine du club de football de Raimon, doit trouver assez de joueurs pour le sauver, puis emmener l'équipe au tournoi Football Frontier.",
+        "Entre les matchs, tu explores la ville, tu parles aux habitants et tu recrutes des joueurs. Pendant les matchs, tu diriges l'équipe en temps réel et tu remportes les duels avec des supertechniques."
+      ],
+      "points": [
+        {
+          "title": "Toute la ville en écran large",
+          "text": "La caméra 3D montre plus de décor sur les côtés, en 16:9, 16:10 ou 21:9, au lieu d'étirer l'image."
+        },
+        {
+          "title": "Une 3D nette",
+          "text": "De l'image DS d'origine jusqu'à ×10, avec la 3D à 60 images par seconde en option."
+        },
+        {
+          "title": "Ta sauvegarde DS",
+          "text": "Importe un fichier .sav ou .dsv et reprends où tu en étais. Une copie de sécurité est faite avant chaque partie."
+        },
+        {
+          "title": "Succès et éditeurs",
+          "text": "Des succès pour l'histoire et l'équipe, un éditeur de sauvegarde et un éditeur de jeu dans le launcher."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Peut-on jouer au premier Inazuma Eleven sur PC ?",
+          "a": "Oui, avec une copie de ta propre cartouche DS. Le launcher la transforme en programme PC sur ton ordinateur ; ce n'est pas un émulateur."
+        },
+        {
+          "q": "Peut-on finir l'histoire ?",
+          "a": "Oui. La version française a été jouée jusqu'au générique et au-delà. Les autres versions européennes utilisent le même moteur et ont été testées sur des parties plus courtes."
+        },
+        {
+          "q": "La cartouche japonaise marche-t-elle ?",
+          "a": "Oui, en aperçu : elle se joue mais elle est encore en test, et ses sauvegardes ne se modifient pas encore."
+        },
+        {
+          "q": "Puis-je garder ma sauvegarde Nintendo DS ?",
+          "a": "Oui, si tu l'as en fichier .sav ou .dsv : importe-la dans l'onglet Sauvegardes du launcher."
+        }
+      ]
+    },
+    "ie2": {
+      "h1": "Inazuma Eleven 2 sur PC",
+      "lead": "Tempête de Feu ou Tempête de Glace : joue à ta propre cartouche DS directement sur Windows, Linux et macOS, en 3D HD et en écran large.",
+      "about": [
+        "Inazuma Eleven 2 commence juste après le premier jeu. La mystérieuse Académie Alius détruit des collèges partout au Japon, et Raimon part en caravane chercher des joueurs assez forts pour l'arrêter.",
+        "Tempête de Feu et Tempête de Glace racontent la même histoire. Chaque version a ses propres joueurs à recruter, ses supertechniques et ses adversaires. Le jeu est sorti en 2009 au Japon et en 2012 en Europe."
+      ],
+      "points": [
+        {
+          "title": "Les deux versions côte à côte",
+          "text": "Tempête de Feu et Tempête de Glace, dans plusieurs langues si tu les as, chacune avec ses sauvegardes et ses mods."
+        },
+        {
+          "title": "Les supertechniques en écran large",
+          "text": "Les matchs et les supertechniques remplissent l'écran en 16:9 ou en 21:9, avec une 3D jusqu'à ×10."
+        },
+        {
+          "title": "Texte HD",
+          "text": "Un mod en option redessine les textes du jeu en plus net."
+        },
+        {
+          "title": "À ta façon",
+          "text": "Modifie les joueurs, les techniques, les équipes et les boutiques dans le launcher, et partage tes changements en mods."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Peut-on jouer à Inazuma Eleven 2 sur PC ?",
+          "a": "Oui, avec une copie de ta propre cartouche Tempête de Feu ou Tempête de Glace. Le launcher construit la version PC sur ton ordinateur ; ce n'est pas un émulateur."
+        },
+        {
+          "q": "Tempête de Feu ou Tempête de Glace : laquelle marche ?",
+          "a": "Les deux, en français, en anglais, en italien et en espagnol. L'histoire est la même ; les joueurs à recruter, certaines techniques et certains adversaires changent."
+        },
+        {
+          "q": "Peut-on finir l'histoire ?",
+          "a": "Oui. Les versions françaises ont été jouées jusqu'au générique et au-delà. Les autres langues utilisent le même moteur."
+        },
+        {
+          "q": "Puis-je garder ma sauvegarde Nintendo DS ?",
+          "a": "Oui, si tu l'as en fichier .sav ou .dsv : importe-la dans l'onglet Sauvegardes du launcher."
+        }
+      ]
+    },
+    "ie3": {
+      "h1": "Inazuma Eleven 3 sur PC",
+      "lead": "La version Nintendo 3DS est en développement. Elle n'est pas encore sortie : Les Ogres attaquent ! arrivera en premier, en aperçu.",
+      "about": [
+        "Dans Inazuma Eleven 3, Mark Evans et les meilleurs joueurs du Japon forment l'équipe Inazuma Japan et affrontent le monde entier au Football Frontier International.",
+        "Le jeu est sorti sur Nintendo 3DS en Europe en trois versions : Les Ogres attaquent !, Feu Explosif et Foudre Céleste. Nous commençons par Les Ogres attaquent !, avec notre propre moteur 3DS open source."
+      ],
+      "points": [
+        {
+          "title": "Dessiné par ta carte graphique",
+          "text": "Une 3D nette en ×2 ou ×4, avec Vulkan, Direct3D 11, OpenGL ou Metal."
+        },
+        {
+          "title": "Écran large",
+          "text": "En 16:9 ou en 21:9, supertechniques comprises."
+        },
+        {
+          "title": "Un son propre",
+          "text": "Plus de clics ni de craquements dans la musique et les voix."
+        },
+        {
+          "title": "20 succès",
+          "text": "Déjà en place, avec la présence Discord et le résumé des sauvegardes dans le launcher."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Peut-on déjà jouer à Inazuma Eleven 3 sur PC ?",
+          "a": "Pas encore. Le jeu tourne déjà dans nos tests, mais rien n'est téléchargeable. Les nouvelles de la sortie sont sur Discord et sur la page Nouveautés."
+        },
+        {
+          "q": "Quelle version arrive en premier ?",
+          "a": "Les Ogres attaquent !, puis Feu Explosif et Foudre Céleste."
+        },
+        {
+          "q": "Quelle cartouche me faudra-t-il ?",
+          "a": "Une cartouche Nintendo 3DS européenne qui t'appartient, copiée en fichier .3ds ou .cci déchiffré. IE Recomp ne fournit jamais de jeu ni de clé."
+        },
+        {
+          "q": "Et la version japonaise sur Nintendo DS ?",
+          "a": "Elle n'est pas prise en charge. Le travail porte pour l'instant sur les versions 3DS européennes."
+        }
+      ]
+    },
+    "ie1Scenes": [
+      {
+        "tab": "Raimon",
+        "caption": "Le local du club de Raimon, là où l'histoire commence.",
+        "beforeAlt": "Le local du club de Raimon sur l'écran d'origine de la Nintendo DS, en 4:3",
+        "afterAlt": "La même scène dans IE Recomp, en 3D HD et en écran large 16:9"
+      },
+      {
+        "tab": "En ville",
+        "caption": "La rue des commerces : le même instant, avec une vue plus large.",
+        "beforeAlt": "La rue des commerces sur l'écran d'origine de la Nintendo DS, en 4:3",
+        "afterAlt": "La même rue dans IE Recomp, en 3D HD et en écran large 16:9"
+      }
+    ]
   }
 };
 

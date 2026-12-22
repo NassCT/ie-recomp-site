@@ -16,7 +16,7 @@ export const LANG_INFO: Record<Lang, { native: string; short: string; locale: st
   de: { native: 'Deutsch', short: 'DE', locale: 'de_DE' },
 };
 
-export const PAGES = ['home', 'games', 'compat', 'news', 'download', 'guide', 'mods', 'faq', 'discord', 'legal'] as const;
+export const PAGES = ['home', 'games', 'ie1', 'ie2', 'ie3', 'compat', 'news', 'download', 'guide', 'mods', 'faq', 'discord', 'legal'] as const;
 export type Page = (typeof PAGES)[number];
 export const NAV: readonly Page[] = ['games', 'compat', 'news', 'download', 'guide', 'mods', 'faq', 'discord'];
 
@@ -24,6 +24,9 @@ export const NAV: readonly Page[] = ['games', 'compat', 'news', 'download', 'gui
 export const PAGE_SLUG: Record<Page, string> = {
   home: '',
   games: 'games/',
+  ie1: 'games/inazuma-eleven/',
+  ie2: 'games/inazuma-eleven-2/',
+  ie3: 'games/inazuma-eleven-3/',
   compat: 'compatibility/',
   news: 'news/',
   download: 'download/',
@@ -68,6 +71,12 @@ export const SCENES = [
   { id: 'ie3-field', platform: '3ds', before: shot('compare-ie3-field-before'), after: shot('compare-ie3-field-after', true) },
 ] as const;
 
+/** Captures of the first game, shown on its own page (texts in gamePages.ie1Scenes). */
+export const IE1_SCENES = [
+  { id: 'ie1-field', platform: 'ds', before: shot('compare-ie1-field-before'), after: shot('compare-ie1-field-after', true) },
+  { id: 'ie1-town', platform: 'ds', before: shot('compare-ie1-town-before'), after: shot('compare-ie1-town-after', true) },
+] as const;
+
 export const GALLERY = [
   { platform: 'ds', shot: shot('compare-ds-field-after', true) },
   { platform: 'ds', shot: shot('compare-ds-match-after', true) },
@@ -95,8 +104,11 @@ export interface Cartridge {
   note: NoteId;
 }
 
+/** Each game has a page of the same name (PAGES). */
+export type GameId = 'ie1' | 'ie2' | 'ie3';
+
 export interface Game {
-  id: 'ie1' | 'ie2' | 'ie3';
+  id: GameId;
   name: string;
   platform: Platform;
   status: 'playable' | 'dev';

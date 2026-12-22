@@ -16,6 +16,9 @@ const es: Dict = {
     "languagesH": "Idiomas"
   },
   "nav": {
+    "ie1": "Inazuma Eleven",
+    "ie2": "Inazuma Eleven 2",
+    "ie3": "Inazuma Eleven 3",
     "home": "Inicio",
     "games": "Juegos",
     "compat": "Compatibilidad",
@@ -39,6 +42,18 @@ const es: Dict = {
     "githubEngine3ds": "Motor 3DS (MIT)"
   },
   "seo": {
+    "ie1": {
+      "title": "Inazuma Eleven en PC (Nintendo DS) — IE Recomp",
+      "description": "Juega al primer Inazuma Eleven en PC con tu cartucho de DS: 3D en HD, panorámico, importa tu partida, logros. Windows, Linux y macOS. Gratis."
+    },
+    "ie2": {
+      "title": "Inazuma Eleven 2 en PC: Fuego y Ventisca — IE Recomp",
+      "description": "Juega a Inazuma Eleven 2 Tormenta de Fuego o Ventisca Eterna en PC con tu cartucho de DS: 3D en HD, mods. Windows, Linux y macOS. Gratis."
+    },
+    "ie3": {
+      "title": "Inazuma Eleven 3 en PC: estado del proyecto — IE Recomp",
+      "description": "Inazuma Eleven 3 (3DS) en PC está en desarrollo y aún no ha salido (primero ¡La amenaza del Ogro!). Qué funciona ya y qué viene después."
+    },
     "home": {
       "title": "IE Recomp — Inazuma Eleven e Inazuma Eleven 2 en PC",
       "description": "Inazuma Eleven Recomp: juega a tus cartuchos DS de Inazuma Eleven e Inazuma Eleven 2 de forma nativa en Windows, Linux y macOS. 3D HD, 16:9. Gratis."
@@ -895,6 +910,182 @@ const es: Dict = {
       "ds": "Nintendo DS",
       "3ds": "Nintendo 3DS"
     }
+  },
+  "gamePages": {
+    "common": {
+      "play": "Descargar IE Recomp",
+      "carts": "Comprobar mi cartucho",
+      "compareH": "Antes y después",
+      "aboutH": "El juego",
+      "pointsH": "Lo que añade la versión para PC",
+      "cartsH": "Cartuchos compatibles",
+      "cartsSoonH": "Cartuchos previstos",
+      "cartsP": "IE Recomp reconoce el cartucho por sí solo. Su título original, su región y su idioma nunca cambian.",
+      "howH": "Cómo jugar en PC",
+      "how": [
+        {
+          "title": "Copia tu cartucho",
+          "text": "Haz una copia de tu propio cartucho. IE Recomp no contiene datos del juego y nunca enlaza a ellos."
+        },
+        {
+          "title": "Añádelo al lanzador",
+          "text": "El lanzador reconoce el juego, su región y su idioma, y crea la versión para PC en tu ordenador."
+        },
+        {
+          "title": "Juega",
+          "text": "Importa tu partida si tienes una, elige teclado o mando, ¡y saque inicial!"
+        }
+      ],
+      "faqH": "Preguntas",
+      "othersH": "Los otros juegos",
+      "follow": "Seguir en Discord"
+    },
+    "ie1": {
+      "h1": "Inazuma Eleven en PC",
+      "lead": "Juega a tu propio cartucho de DS de Inazuma Eleven directamente en Windows, Linux y macOS, con 3D en HD y pantalla panorámica.",
+      "about": [
+        "El primer Inazuma Eleven es un juego de rol y fútbol de LEVEL-5, publicado en Nintendo DS en 2008 en Japón y en 2011 en Europa. Mark Evans, portero y capitán del club de fútbol del Raimon, tiene que encontrar jugadores suficientes para salvarlo y llevar al equipo al torneo Fútbol Frontier.",
+        "Entre partido y partido exploras la ciudad, hablas con la gente y fichas jugadores. En los partidos diriges al equipo en tiempo real y ganas los duelos con supertécnicas."
+      ],
+      "points": [
+        {
+          "title": "Toda la ciudad en panorámico",
+          "text": "La cámara 3D muestra más a los lados, en 16:9, 16:10 o 21:9, en lugar de estirar la imagen."
+        },
+        {
+          "title": "3D nítido",
+          "text": "Desde la imagen original de la DS hasta ×10, con el 3D a 60 fps como opción."
+        },
+        {
+          "title": "Tu partida de DS",
+          "text": "Importa un archivo .sav o .dsv y sigue donde estabas. Antes de cada sesión se hace una copia de seguridad."
+        },
+        {
+          "title": "Logros y editores",
+          "text": "Logros de la historia y del equipo, un editor de partidas y un editor del juego en el lanzador."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Se puede jugar al primer Inazuma Eleven en PC?",
+          "a": "Sí, con una copia de tu propio cartucho de DS. El lanzador la convierte en un programa para PC en tu ordenador; no es un emulador."
+        },
+        {
+          "q": "¿Se puede terminar la historia?",
+          "a": "Sí. La versión francesa se ha jugado hasta los créditos y más allá. Las demás versiones europeas usan el mismo motor y se han probado en sesiones más cortas."
+        },
+        {
+          "q": "¿Funciona el cartucho japonés?",
+          "a": "Sí, como vista previa: se puede jugar, pero sigue en pruebas y sus partidas aún no se pueden editar."
+        },
+        {
+          "q": "¿Puedo conservar mi partida de Nintendo DS?",
+          "a": "Sí, si la tienes en un archivo .sav o .dsv: impórtala desde la pestaña Partidas del lanzador."
+        }
+      ]
+    },
+    "ie2": {
+      "h1": "Inazuma Eleven 2 en PC",
+      "lead": "Tormenta de Fuego o Ventisca Eterna: juega a tu propio cartucho de DS directamente en Windows, Linux y macOS, con 3D en HD y pantalla panorámica.",
+      "about": [
+        "Inazuma Eleven 2 empieza justo después del primer juego. La misteriosa Academia Alius destruye institutos por todo Japón, y el Raimon parte en su caravana en busca de jugadores capaces de detenerla.",
+        "Tormenta de Fuego y Ventisca Eterna cuentan la misma historia. Cada versión tiene sus propios jugadores para fichar, sus supertécnicas y sus rivales. El juego salió en 2009 en Japón y en 2012 en Europa."
+      ],
+      "points": [
+        {
+          "title": "Las dos versiones, lado a lado",
+          "text": "Tormenta de Fuego y Ventisca Eterna, en varios idiomas si los tienes, cada una con sus partidas y sus mods."
+        },
+        {
+          "title": "Supertécnicas en panorámico",
+          "text": "Los partidos y las supertécnicas llenan la pantalla en 16:9 o 21:9, con 3D hasta ×10."
+        },
+        {
+          "title": "Texto en HD",
+          "text": "Un mod opcional redibuja los textos del juego con más nitidez."
+        },
+        {
+          "title": "A tu manera",
+          "text": "Edita jugadores, técnicas, equipos y tiendas en el lanzador y comparte tus cambios como mods."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Se puede jugar a Inazuma Eleven 2 en PC?",
+          "a": "Sí, con una copia de tu propio cartucho de Tormenta de Fuego o Ventisca Eterna. El lanzador crea la versión para PC en tu ordenador; no es un emulador."
+        },
+        {
+          "q": "¿Tormenta de Fuego o Ventisca Eterna: cuál funciona?",
+          "a": "Las dos, en francés, inglés, italiano y español. La historia es la misma; cambian los jugadores para fichar, algunas técnicas y algunos rivales."
+        },
+        {
+          "q": "¿Se puede terminar la historia?",
+          "a": "Sí. Las versiones francesas se han jugado hasta los créditos y más allá. Los demás idiomas usan el mismo motor."
+        },
+        {
+          "q": "¿Puedo conservar mi partida de Nintendo DS?",
+          "a": "Sí, si la tienes en un archivo .sav o .dsv: impórtala desde la pestaña Partidas del lanzador."
+        }
+      ]
+    },
+    "ie3": {
+      "h1": "Inazuma Eleven 3 en PC",
+      "lead": "La versión de Nintendo 3DS está en desarrollo. Todavía no ha salido: ¡La amenaza del Ogro! llegará primero, como vista previa.",
+      "about": [
+        "En Inazuma Eleven 3, Mark Evans y los mejores jugadores de Japón forman el Inazuma Japón y se enfrentan al mundo en el Fútbol Frontier Internacional.",
+        "El juego salió en Nintendo 3DS en Europa en tres versiones: ¡La amenaza del Ogro!, Fuego Explosivo y Rayo Celeste. Empezamos por ¡La amenaza del Ogro!, con nuestro propio motor de 3DS de código abierto."
+      ],
+      "points": [
+        {
+          "title": "Dibujado por tu tarjeta gráfica",
+          "text": "3D nítido a ×2 o ×4, con Vulkan, Direct3D 11, OpenGL o Metal."
+        },
+        {
+          "title": "Pantalla panorámica",
+          "text": "En 16:9 o 21:9, supertécnicas incluidas."
+        },
+        {
+          "title": "Sonido limpio",
+          "text": "Sin chasquidos ni crujidos en la música y las voces."
+        },
+        {
+          "title": "20 logros",
+          "text": "Ya incluidos, con estado de Discord y resumen de partidas en el lanzador."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Ya se puede jugar a Inazuma Eleven 3 en PC?",
+          "a": "Todavía no. El juego ya funciona en nuestras pruebas, pero no hay nada que descargar. Las noticias del lanzamiento están en Discord y en la página Novedades."
+        },
+        {
+          "q": "¿Qué versión llega primero?",
+          "a": "¡La amenaza del Ogro!, y después Fuego Explosivo y Rayo Celeste."
+        },
+        {
+          "q": "¿Qué cartucho necesitaré?",
+          "a": "Un cartucho europeo de Nintendo 3DS que sea tuyo, copiado a un archivo .3ds o .cci descifrado. IE Recomp nunca proporciona juegos ni claves."
+        },
+        {
+          "q": "¿Y la versión japonesa de Nintendo DS?",
+          "a": "No es compatible. Por ahora trabajamos en las versiones europeas de 3DS."
+        }
+      ]
+    },
+    "ie1Scenes": [
+      {
+        "tab": "Raimon",
+        "caption": "La caseta del club del Raimon, donde empieza la historia.",
+        "beforeAlt": "La caseta del club del Raimon en la pantalla original de la Nintendo DS, en 4:3",
+        "afterAlt": "La misma escena en IE Recomp, con 3D en HD y panorámico 16:9"
+      },
+      {
+        "tab": "En la ciudad",
+        "caption": "La calle comercial: el mismo instante, con una vista más amplia.",
+        "beforeAlt": "La calle comercial en la pantalla original de la Nintendo DS, en 4:3",
+        "afterAlt": "La misma calle en IE Recomp, con 3D en HD y panorámico 16:9"
+      }
+    ]
   }
 };
 

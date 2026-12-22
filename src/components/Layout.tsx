@@ -3,7 +3,7 @@ import { Icon } from './Icon.tsx';
 import { Btn } from './ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { asset, href } from '../lib/site-url.ts';
-import { LANGS, LANG_INFO, LINKS, NAV, CONTACT_EMAIL, type Lang, type Page } from '../data/site.ts';
+import { GAMES, LANGS, LANG_INFO, LINKS, NAV, CONTACT_EMAIL, type Lang, type Page } from '../data/site.ts';
 
 /** Closes a <details> menu on Escape or on a click outside it (works without JS as a plain toggle). */
 function useDismiss(ref: React.RefObject<HTMLDetailsElement | null>) {
@@ -76,7 +76,7 @@ function NavLinks({ current }: { current: Page }) {
     <ul>
       {NAV.map((p) => (
         <li key={p}>
-          <a href={href(lang, p)} aria-current={p === current ? 'page' : undefined}>{t.nav[p]}</a>
+          <a href={href(lang, p)} aria-current={p === current ? 'page' : p === 'games' && GAMES.some((g) => g.id === current) ? 'true' : undefined}>{t.nav[p]}</a>
         </li>
       ))}
     </ul>
@@ -145,7 +145,7 @@ export function Footer() {
         </div>
         <nav aria-labelledby="f-project">
           <h2 id="f-project">{t.footer.colProject}</h2>
-          <ul>{(['home', 'games', 'compat', 'news', 'download', 'guide'] as Page[]).map(link)}</ul>
+          <ul>{(['home', 'games', 'ie1', 'ie2', 'ie3', 'compat', 'news', 'download', 'guide'] as Page[]).map(link)}</ul>
         </nav>
         <nav aria-labelledby="f-res">
           <h2 id="f-res">{t.footer.colResources}</h2>

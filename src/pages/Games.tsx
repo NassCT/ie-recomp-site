@@ -1,35 +1,15 @@
 import { useState } from 'react';
 import { Icon } from '../components/Icon.tsx';
-import { PageHero, Picture, PlatformBadge, Pill, SectionHead, regionLabel, stateKind } from '../components/ui.tsx';
+import { PageHero, Picture, PlatformBadge, Pill, SectionHead } from '../components/ui.tsx';
+import { Cartridges } from '../components/Cartridges.tsx';
 import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
-import { GALLERY, GAMES, LINKS, type Cartridge, type Game } from '../data/site.ts';
+import { GALLERY, GAMES, LINKS, type Game } from '../data/site.ts';
 
 type Filter = 'all' | 'ds' | '3ds' | 'playable' | 'dev';
 const FILTERS: Filter[] = ['all', 'ds', '3ds', 'playable', 'dev'];
 
 const keep = (g: Game, f: Filter) => f === 'all' || g.platform === f || g.status === f;
-
-const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-
-function CartridgeRow({ cart }: { cart: Cartridge }) {
-  const { t } = useSite();
-  const translated = t.names.editions[cart.edition];
-  // The cartridge keeps its own title; the edition's name in the page's language goes underneath,
-  // unless it is the same.
-  const sub = norm(translated) === norm(cart.title) ? null : translated;
-  return (
-    <li className="cart">
-      <div className="cart-title">
-        <strong lang={cart.langs.length === 1 ? cart.langs[0] : 'en'}>{cart.title}</strong>
-        {sub && <small>{sub}</small>}
-      </div>
-      <span className="cart-region" title={t.ui.regionLanguage}>{regionLabel(t, cart)}</span>
-      <code className="cart-code" title={t.ui.gameCode}>{cart.code}</code>
-      <Pill kind={stateKind(cart.state)}>{t.games.states[cart.state]}</Pill>
-    </li>
-  );
-}
 
 const MARKS: Record<string, string> = { '✓': 'ok', '◐': 'part', '○': 'no' };
 
@@ -79,9 +59,8 @@ export function Games() {
                   <ul className="tags">
                     {card.features.map((f) => <li key={f}>{f}</li>)}
                   </ul>
-                  <ul className="carts" aria-label={`${game.name} · ${t.ui.regionLanguage}`}>
-                    {game.cartridges.map((cart) => <CartridgeRow key={cart.code} cart={cart} />)}
-                  </ul>
+                  <Cartridges game={game} />
+                  <p className="more"><a href={href(lang, game.id)}>{t.gamePages[game.id].h1}<Icon name="arrow-right" /></a></p>
                 </article>
               );
             })}

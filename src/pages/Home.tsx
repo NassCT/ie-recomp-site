@@ -101,7 +101,7 @@ export function Home() {
                     <PlatformBadge platform={g.platform} />
                     <Pill kind={g.status === 'playable' ? 'ok' : 'dev'}>{p.status}</Pill>
                   </div>
-                  <h3 lang="en">{g.name}</h3>
+                  <h3 lang="en"><a href={href(lang, g.id)}>{g.name}</a></h3>
                   <p className="meta">{p.regions}</p>
                   <p>{p.desc}</p>
                 </li>

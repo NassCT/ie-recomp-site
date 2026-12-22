@@ -16,7 +16,7 @@ const dist = join(root, 'dist');
 const ssrDir = join(root, 'build-ssr');
 
 type Lang = 'en' | 'fr' | 'it' | 'ja' | 'es' | 'de';
-type Page = 'home' | 'games' | 'compat' | 'news' | 'download' | 'guide' | 'mods' | 'faq' | 'discord' | 'legal';
+type Page = 'home' | 'games' | 'ie1' | 'ie2' | 'ie3' | 'compat' | 'news' | 'download' | 'guide' | 'mods' | 'faq' | 'discord' | 'legal';
 
 interface Ssr {
   LANGS: readonly Lang[];
@@ -75,12 +75,15 @@ await write('404.html', document('en', 'notFound', ssr.renderNotFoundHead(), ssr
 // search engines only recrawl what changed. Today when git is missing or the files are not committed.
 const today = new Date().toISOString().slice(0, 10);
 const PAGE_FILE: Record<Page, string> = {
-  home: 'Home', games: 'Games', compat: 'Compat', news: 'News', download: 'Download',
+  home: 'Home', games: 'Games', ie1: 'Game', ie2: 'Game', ie3: 'Game', compat: 'Compat', news: 'News', download: 'Download',
   guide: 'Guide', mods: 'Mods', faq: 'Faq', discord: 'Discord', legal: 'Legal',
 };
 const PAGE_DATA: Partial<Record<Page, string[]>> = {
   home: ['src/data/site.ts', 'src/data/releases.ts'],
   games: ['src/data/site.ts'],
+  ie1: ['src/data/site.ts'],
+  ie2: ['src/data/site.ts'],
+  ie3: ['src/data/site.ts'],
   compat: ['src/data/site.ts', 'src/data/releases.ts'],
   news: ['src/data/releases.ts'],
   download: ['src/data/site.ts'],

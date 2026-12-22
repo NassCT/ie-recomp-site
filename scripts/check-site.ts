@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const LANGS = ['en', 'fr', 'it', 'ja', 'es', 'de'];
-const SLUGS = ['', 'games/', 'compatibility/', 'news/', 'download/', 'guide/', 'mods/', 'faq/', 'discord/', 'legal/'];
+const SLUGS = ['', 'games/', 'games/inazuma-eleven/', 'games/inazuma-eleven-2/', 'games/inazuma-eleven-3/', 'compatibility/', 'news/', 'download/', 'guide/', 'mods/', 'faq/', 'discord/', 'legal/'];
 
 // Hosts a page may link to. Downloads only through the release page, the repositories and the catalogs.
 const ALLOWED_HOSTS = new Set([
@@ -88,6 +88,7 @@ for (const lang of LANGS) {
       if (!Array.isArray(data['@graph'])) err(`${where}: JSON-LD has no @graph`);
       const types = (data['@graph'] as { '@type': string }[]).map((n) => n['@type']);
       for (const t of ['WebSite', 'Organization', 'WebPage']) if (!types.includes(t)) err(`${where}: JSON-LD has no ${t}`);
+      if (/^games\/./.test(slug) && !types.includes('FAQPage')) err(`${where}: JSON-LD has no FAQPage`);
       if (slug && !types.includes('BreadcrumbList')) err(`${where}: JSON-LD has no BreadcrumbList`);
     } catch {
       err(`${where}: JSON-LD missing or invalid`);

@@ -6,7 +6,7 @@ import { PUBLISHED_RELEASES } from '../src/data/releases.ts';
 import { DRAFT_NOTES, DRAFT_RELEASES } from '../src/data/drafts.ts';
 import { DRAFT_FEATURE_SUPPORT, DRAFT_PAGES } from '../src/data/drafts-pages.ts';
 import {
-  CATALOGS, DISCORD_CHANNEL_ICONS, FAQ_GROUPS, FEATURE_ICONS, GALLERY, GAMES, GUIDE_COMMANDS, HOME_FACT_ICONS,
+  CATALOGS, DISCORD_CHANNEL_ICONS, FAQ_GROUPS, FEATURE_ICONS, GALLERY, GAMES, GUIDE_COMMANDS, HOME_FACT_ICONS, IE1_SCENES,
   LANGS, LEGAL_SECTIONS, MOD_EDITOR_ICONS, MOD_PACK_ICONS, PAGES, PIPELINE_ICONS, PLATFORMS, SCENES, TRUST_ICONS,
 } from '../src/data/site.ts';
 
@@ -53,6 +53,7 @@ for (const lang of LANGS) {
   len('home.compare.scenes', t.home.compare.scenes, SCENES);
   len('home.gamesPreview', t.home.gamesPreview, GAMES);
   len('games.cards', t.games.cards, GAMES);
+  len('gamePages.ie1Scenes', t.gamePages.ie1Scenes, IE1_SCENES);
   len('games.gallery', t.games.gallery, GALLERY);
   len('download.platforms', t.download.platforms, PLATFORMS);
   len('download.catalogs', t.download.catalogs, CATALOGS);

@@ -6,6 +6,7 @@ import type { Lang, Page } from './data/site.ts';
 import type { ReleaseNotes } from './data/releases.ts';
 import { Home } from './pages/Home.tsx';
 import { Games } from './pages/Games.tsx';
+import { Ie1, Ie2, Ie3 } from './pages/Game.tsx';
 import { Compat } from './pages/Compat.tsx';
 import { News } from './pages/News.tsx';
 import { Download } from './pages/Download.tsx';
@@ -18,6 +19,9 @@ import { Legal } from './pages/Legal.tsx';
 const VIEWS: Record<Page, ComponentType> = {
   home: Home,
   games: Games,
+  ie1: Ie1,
+  ie2: Ie2,
+  ie3: Ie3,
   compat: Compat,
   news: News,
   download: Download,
