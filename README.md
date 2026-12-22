@@ -32,6 +32,18 @@ version shown on the download page.
   hydrates the page (language menu, mobile menu, before/after slider, filters, copy buttons).
   Everything is readable without JavaScript.
 
+## Search engines and link previews
+
+- Each page has its own title and description (under 160 characters), canonical link, hreflang
+  alternates with `x-default`, Open Graph / Twitter tags and JSON-LD (`WebSite`, `Organization`,
+  `WebPage`, `BreadcrumbList` on inner pages, `SoftwareApplication` on home / download / games,
+  `FAQPage` on the FAQ). `check:site` checks them.
+- `sitemap.xml` gives each page its language alternates and a `<lastmod>`: the day of the last commit
+  that changed that page's sources (the deploy workflow checks out the whole history for it).
+- The link preview image of each language, `public/og-<lang>.jpg`, is drawn from the project's logo
+  (`scripts/og/logo-512.png`) by `scripts/og-images.ts`, with no game art. Run it again after changing
+  the home title of a language: `PLAYWRIGHT_MODULE=<playwright>/index.mjs node scripts/og-images.ts`.
+
 ## Shared with the account server
 
 The account pages of `api.ierecomp.com` (sign-in, two-factor step, account creation, legal and
@@ -52,6 +64,10 @@ the header, footer, buttons, cards or design tokens, run that script in the serv
 - At each release, add it to `src/data/releases.ts` and its player-facing notes to the six
   `src/data/notes/<lang>.ts` files (What's new page; the home and compatibility pages take the version
   numbers from there); update cartridge states in `src/data/site.ts` if they changed.
+- Notes prepared before a release go in `src/data/drafts.ts` (`draft: true`, six languages, checked
+  like the others). A normal build leaves them out completely (`check:site` fails if one reaches
+  `dist/`); `SHOW_DRAFTS=1 npm run dev` (or `build`) previews them with a « Draft » mark. On release,
+  move the entry to `releases.ts` with its real date and the notes to `src/data/notes/<lang>.ts`.
   Cartridge titles are always the cartridge's own title; only the Region · Language label and the
   edition subtitle are translated.
 

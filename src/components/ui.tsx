@@ -65,7 +65,11 @@ export function Picture({ shot, alt, sizes = '(max-width: 760px) 100vw, 640px', 
     <img
       className={className}
       src={asset(`media/${shot.file}.webp`)}
-      srcSet={`${asset(`media/${shot.file}-640.webp`)} 640w, ${asset(`media/${shot.file}.webp`)} 1280w`}
+      srcSet={[
+        `${asset(`media/${shot.file}-640.webp`)} 640w`,
+        ...(shot.mid ? [`${asset(`media/${shot.file}-960.webp`)} 960w`] : []),
+        `${asset(`media/${shot.file}.webp`)} 1280w`,
+      ].join(', ')}
       sizes={sizes}
       width={shot.width}
       height={shot.height}

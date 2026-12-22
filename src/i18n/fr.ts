@@ -41,11 +41,11 @@ const fr: Dict = {
   "seo": {
     "home": {
       "title": "IE Recomp — Inazuma Eleven en natif sur PC",
-      "description": "Joue à tes propres cartouches Inazuma Eleven et Inazuma Eleven 2 en natif sur PC (Windows, Linux, macOS) : 3D HD jusqu'à ×10, écran large, 60 fps, mods. Gratuit et open source MIT."
+      "description": "Joue à tes cartouches Inazuma Eleven et Inazuma Eleven 2 en natif sur PC (Windows, Linux, macOS) : 3D HD, écran large, 60 fps, mods. Gratuit, open source MIT."
     },
     "games": {
       "title": "Jeux et cartouches pris en charge — IE Recomp",
-      "description": "Liste complète des cartouches Inazuma Eleven, Inazuma Eleven 2 (Tempête de Feu / Tempête de Glace) et Inazuma Eleven 3 (3DS Europe en développement), avec étiquettes Région · Langue."
+      "description": "Toutes les cartouches Inazuma Eleven, Inazuma Eleven 2 (Tempête de Feu / Tempête de Glace) et Inazuma Eleven 3 (3DS, en développement), par région et langue."
     },
     "compat": {
       "title": "Compatibilité des cartouches — IE Recomp",
@@ -73,7 +73,7 @@ const fr: Dict = {
     },
     "discord": {
       "title": "Communauté Discord et rapports de bug — IE Recomp",
-      "description": "Rejoins le serveur Discord officiel IE Recomp pour l'entraide, les annonces multilingues, les mods, les rapports de bug respectueux de la vie privée et les traductions."
+      "description": "Rejoins le Discord officiel d'IE Recomp : entraide, annonces en 6 langues, mods, rapports de bug respectueux de ta vie privée et traductions."
     },
     "legal": {
       "title": "Mentions légales et confidentialité — IE Recomp",

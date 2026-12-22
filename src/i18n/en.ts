@@ -40,7 +40,7 @@ const en = {
   "seo": {
     "home": {
       "title": "IE Recomp — Inazuma Eleven Native on PC",
-      "description": "Play your own Inazuma Eleven and Inazuma Eleven 2 DS cartridges natively on PC (Windows, Linux, macOS): HD 3D up to ×10, widescreen, 60 fps, mods. Free & MIT open source."
+      "description": "Play your own Inazuma Eleven and Inazuma Eleven 2 DS cartridges natively on PC (Windows, Linux, macOS): HD 3D, widescreen, 60 fps, mods. Free, MIT."
     },
     "games": {
       "title": "Supported Games & Cartridges — IE Recomp",

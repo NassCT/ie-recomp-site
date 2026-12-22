@@ -1,11 +1,13 @@
 // The <head> of every prerendered page: title, description, canonical, hreflang, Open Graph, JSON-LD.
 import { DICTS } from './i18n/all.ts';
 import { absUrl, asset, LAUNCHER_VERSION, SITE_URL } from './lib/site-url.ts';
+import { latestVersion } from './data/releases.ts';
 import { DEFAULT_LANG, FAQ_GROUPS, LANGS, LANG_INFO, LINKS, type Lang, type Page } from './data/site.ts';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export const OG_IMAGE = { path: 'og.jpg', width: 1200, height: 630 };
+/** Open Graph / Twitter card of a language, drawn from the project's logo by scripts/og-images.ts. */
+export const OG_IMAGE = { path: (lang: Lang) => `og-${lang}.jpg`, width: 1200, height: 630 };
 
 function jsonLd(lang: Lang, page: Page): object {
   const t = DICTS[lang];
@@ -26,7 +28,7 @@ function jsonLd(lang: Lang, page: Page): object {
       '@id': `${SITE_URL}#org`,
       name: 'IE Recomp',
       url: SITE_URL,
-      logo: `${SITE_URL}logo-256.png`,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}logo-256.png`, width: 256, height: 256 },
       email: 'contact@ierecomp.com',
       sameAs: [LINKS.repo, LINKS.engine, LINKS.engine3ds, LINKS.discord, LINKS.decompBuddy, LINKS.recompLauncher],
     },
@@ -38,12 +40,14 @@ function jsonLd(lang: Lang, page: Page): object {
       description: seo.description,
       inLanguage: lang,
       isPartOf: { '@id': `${SITE_URL}#website` },
-      primaryImageOfPage: `${SITE_URL}${OG_IMAGE.path}`,
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE_URL}${OG_IMAGE.path(lang)}`, width: OG_IMAGE.width, height: OG_IMAGE.height },
+      ...(page === 'home' ? {} : { breadcrumb: { '@id': `${url}#breadcrumb` } }),
     },
   ];
   if (page !== 'home') {
     graph.push({
       '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.nav.home, item: absUrl(lang, 'home') },
         { '@type': 'ListItem', position: 2, name: t.nav[page], item: url },
@@ -59,7 +63,7 @@ function jsonLd(lang: Lang, page: Page): object {
       url: absUrl(lang, 'home'),
       applicationCategory: 'GameApplication',
       operatingSystem: 'Windows 10, Windows 11, Linux, macOS',
-      softwareVersion: LAUNCHER_VERSION,
+      softwareVersion: latestVersion('launcher') ?? LAUNCHER_VERSION,
       downloadUrl: LINKS.releases,
       license: 'https://opensource.org/licenses/MIT',
       isAccessibleForFree: true,
@@ -111,7 +115,7 @@ export function renderHead(lang: Lang, page: Page, opts: HeadOptions = {}): stri
   const t = DICTS[lang];
   const seo = t.seo[page];
   const url = absUrl(lang, page);
-  const image = `${SITE_URL}${OG_IMAGE.path}`;
+  const image = `${SITE_URL}${OG_IMAGE.path(lang)}`;
   const tags = [
     `<title>${esc(seo.title)}</title>`,
     `<meta name="description" content="${esc(seo.description)}" />`,
@@ -126,6 +130,7 @@ export function renderHead(lang: Lang, page: Page, opts: HeadOptions = {}): stri
     `<meta property="og:description" content="${esc(seo.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
+    '<meta property="og:image:type" content="image/jpeg" />',
     `<meta property="og:image:width" content="${OG_IMAGE.width}" />`,
     `<meta property="og:image:height" content="${OG_IMAGE.height}" />`,
     `<meta property="og:image:alt" content="${esc(t.footer.tagline)}" />`,
@@ -135,6 +140,7 @@ export function renderHead(lang: Lang, page: Page, opts: HeadOptions = {}): stri
     `<meta name="twitter:title" content="${esc(seo.title)}" />`,
     `<meta name="twitter:description" content="${esc(seo.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    `<meta name="twitter:image:alt" content="${esc(t.footer.tagline)}" />`,
   ];
   if (opts.googleVerification) tags.push(`<meta name="google-site-verification" content="${esc(opts.googleVerification)}" />`);
   if (opts.bingVerification) tags.push(`<meta name="msvalidate.01" content="${esc(opts.bingVerification)}" />`);

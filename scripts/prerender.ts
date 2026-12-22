@@ -9,6 +9,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -69,13 +70,36 @@ for (const lang of ssr.LANGS) {
 }
 await write('404.html', document('en', 'notFound', ssr.renderNotFoundHead(), ssr.renderNotFound(), false));
 
-// sitemap.xml with the language alternates of every page
+// sitemap.xml with the language alternates of every page. <lastmod> is the day of the last commit
+// that changed the page's own sources (its component, its language's texts, the data it shows), so
+// search engines only recrawl what changed. Today when git is missing or the files are not committed.
 const today = new Date().toISOString().slice(0, 10);
+const PAGE_FILE: Record<Page, string> = {
+  home: 'Home', games: 'Games', compat: 'Compat', news: 'News', download: 'Download',
+  guide: 'Guide', mods: 'Mods', faq: 'Faq', discord: 'Discord', legal: 'Legal',
+};
+const PAGE_DATA: Partial<Record<Page, string[]>> = {
+  home: ['src/data/site.ts', 'src/data/releases.ts'],
+  games: ['src/data/site.ts'],
+  compat: ['src/data/site.ts', 'src/data/releases.ts'],
+  news: ['src/data/releases.ts'],
+  download: ['src/data/site.ts'],
+};
+function lastmod(lang: Lang, page: Page): string {
+  const files = [`src/pages/${PAGE_FILE[page]}.tsx`, `src/i18n/${lang}.ts`, ...(PAGE_DATA[page] ?? [])];
+  if (page === 'news') files.push(`src/data/notes/${lang}.ts`);
+  try {
+    const day = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8' }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : today;
+  } catch {
+    return today;
+  }
+}
 const urls = ssr.LANGS.flatMap((lang) =>
   ssr.PAGES.map((page) => {
     const alts = ssr.LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ssr.absUrl(l, page)}"/>`);
     alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ssr.absUrl('en', page)}"/>`);
-    return `  <url>\n    <loc>${ssr.absUrl(lang, page)}</loc>\n    <lastmod>${today}</lastmod>\n${alts.join('\n')}\n  </url>`;
+    return `  <url>\n    <loc>${ssr.absUrl(lang, page)}</loc>\n    <lastmod>${lastmod(lang, page)}</lastmod>\n${alts.join('\n')}\n  </url>`;
   }),
 );
 await write(

@@ -41,11 +41,11 @@ const it: Dict = {
   "seo": {
     "home": {
       "title": "IE Recomp — Inazuma Eleven nativo su PC",
-      "description": "Gioca alle tue cartucce di Inazuma Eleven e Inazuma Eleven 2 in modo nativo su PC (Windows, Linux, macOS): il 3D HD fino a ×10, schermo panoramico, 60 fps e mod. Gratis e MIT."
+      "description": "Gioca alle tue cartucce di Inazuma Eleven e Inazuma Eleven 2 in modo nativo su PC (Windows, Linux, macOS): 3D HD, schermo panoramico, 60 fps e mod. Gratis, MIT."
     },
     "games": {
       "title": "Giochi e cartucce supportati — IE Recomp",
-      "description": "Elenco completo delle cartucce di Inazuma Eleven, Inazuma Eleven 2 (Tempesta di Fuoco / Bufera di Neve) e Inazuma Eleven 3 (3DS Europa in sviluppo), con etichette Regione · Lingua."
+      "description": "Tutte le cartucce di Inazuma Eleven, Inazuma Eleven 2 (Tempesta di Fuoco / Bufera di Neve) e Inazuma Eleven 3 (3DS Europa, in sviluppo), per regione e lingua."
     },
     "compat": {
       "title": "Compatibilità delle cartucce — IE Recomp",
@@ -61,7 +61,7 @@ const it: Dict = {
     },
     "guide": {
       "title": "Guida introduttiva — IE Recomp",
-      "description": "Guida passo passo per estrarre la tua cartuccia, compilare il gioco nativo su PC, impostare controller, schermo panoramico, schermo piccolo e risolvere problemi."
+      "description": "Guida passo passo: estrai la tua cartuccia, compila il gioco nativo su PC, imposta controller, schermo panoramico e schermo piccolo, risolvi i problemi."
     },
     "faq": {
       "title": "Domande frequenti (FAQ) — IE Recomp",

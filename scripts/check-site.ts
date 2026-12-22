@@ -73,10 +73,15 @@ for (const lang of LANGS) {
     for (const p of ['og:title', 'og:description', 'og:url', 'og:image', 'og:locale']) {
       if (!doc.includes(`property="${p}"`)) err(`${where}: no ${p}`);
     }
+    if (!doc.includes(`property="og:image" content="${SITE_URL}og-${lang}.jpg"`)) err(`${where}: og:image is not og-${lang}.jpg`);
+    if (!/<meta name="description" content="[^"]{50,160}"/.test(doc) && lang !== 'ja') err(`${where}: meta description over 160 characters`);
     const ld = doc.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
     try {
       const data = JSON.parse(ld ?? '');
       if (!Array.isArray(data['@graph'])) err(`${where}: JSON-LD has no @graph`);
+      const types = (data['@graph'] as { '@type': string }[]).map((n) => n['@type']);
+      for (const t of ['WebSite', 'Organization', 'WebPage']) if (!types.includes(t)) err(`${where}: JSON-LD has no ${t}`);
+      if (slug && !types.includes('BreadcrumbList')) err(`${where}: JSON-LD has no BreadcrumbList`);
     } catch {
       err(`${where}: JSON-LD missing or invalid`);
     }
@@ -134,8 +139,18 @@ const locs = (sitemap.match(/<loc>/g) ?? []).length;
 if (locs !== LANGS.length * SLUGS.length) err(`sitemap.xml lists ${locs} pages, expected ${LANGS.length * SLUGS.length}`);
 const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${SITE_URL}sitemap.xml`)) err('robots.txt does not point to the sitemap');
-for (const f of ['404.html', 'llms.txt', 'og.jpg', 'favicon.svg', '.nojekyll']) {
+if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap)) err('sitemap.xml has no lastmod');
+for (const f of ['404.html', 'llms.txt', 'og.jpg', ...LANGS.map((l) => `og-${l}.jpg`), 'favicon.svg', '.nojekyll']) {
   if (!(await exists(join(dist, f)))) err(`missing ${f}`);
+}
+// Unreleased notes (src/data/drafts.ts) never reach a normal build.
+if (process.env.SHOW_DRAFTS !== '1') {
+  const { DRAFT_RELEASES } = await import('../src/data/drafts.ts');
+  const files = [...(await htmlFiles(dist)), ...(await readdir(join(dist, 'assets'))).map((f) => join(dist, 'assets', f))];
+  for (const file of files) {
+    const text = await readFile(file, 'utf8');
+    for (const r of DRAFT_RELEASES) if (text.includes(r.id)) err(`${file.slice(dist.length)}: contains the draft ${r.id}`);
+  }
 }
 const notFound = await readFile(join(dist, '404.html'), 'utf8');
 if (!notFound.includes('name="robots" content="noindex"')) err('404.html should not be indexed');

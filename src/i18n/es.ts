@@ -41,11 +41,11 @@ const es: Dict = {
   "seo": {
     "home": {
       "title": "IE Recomp — Inazuma Eleven nativo en PC",
-      "description": "Juega a tus propios cartuchos de Inazuma Eleven e Inazuma Eleven 2 de forma nativa en PC (Windows, Linux, macOS): 3D HD hasta ×10, pantalla panorámica, 60 fps y mods. Gratis y MIT."
+      "description": "Juega a tus cartuchos de Inazuma Eleven e Inazuma Eleven 2 nativamente en PC (Windows, Linux, macOS): 3D HD, pantalla panorámica, 60 fps y mods. Gratis, MIT."
     },
     "games": {
       "title": "Juegos y cartuchos compatibles — IE Recomp",
-      "description": "Lista completa de compatibilidad para Inazuma Eleven, Inazuma Eleven 2 (Tormenta de Fuego / Ventisca Eterna) e Inazuma Eleven 3 (3DS Europa en desarrollo), con etiquetas Región · Idioma."
+      "description": "Todos los cartuchos de Inazuma Eleven, Inazuma Eleven 2 (Tormenta de Fuego / Ventisca Eterna) e Inazuma Eleven 3 (3DS, en desarrollo), por región e idioma."
     },
     "compat": {
       "title": "Compatibilidad de cartuchos — IE Recomp",
@@ -57,11 +57,11 @@ const es: Dict = {
     },
     "download": {
       "title": "Descargar el lanzador IE Recomp — Windows, Linux y macOS",
-      "description": "Descarga el lanzador oficial de código abierto MIT de IE Recomp para Windows 10/11, Linux (Steam Deck) y macOS desde GitHub Releases, Decomp Buddy o RecompLauncher."
+      "description": "Descarga el lanzador oficial de IE Recomp (MIT) para Windows 10/11, Linux (Steam Deck) y macOS desde GitHub Releases, Decomp Buddy o RecompLauncher."
     },
     "guide": {
       "title": "Guía de inicio — IE Recomp",
-      "description": "Guía paso a paso para volcar tu propio cartucho, compilar el juego nativo en PC, configurar el mando, la pantalla panorámica, la pantalla pequeña y resolver dudas."
+      "description": "Guía paso a paso: vuelca tu cartucho, compila el juego nativo en PC, configura el mando, la pantalla panorámica y la pantalla pequeña, y resuelve dudas."
     },
     "faq": {
       "title": "Preguntas frecuentes (FAQ) — IE Recomp",

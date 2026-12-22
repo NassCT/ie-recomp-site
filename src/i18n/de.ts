@@ -41,11 +41,11 @@ const de: Dict = {
   "seo": {
     "home": {
       "title": "IE Recomp — Inazuma Eleven nativ am PC",
-      "description": "Spiele deine eigenen Module von Inazuma Eleven und Inazuma Eleven 2 nativ auf dem PC (Windows, Linux, macOS): HD-3D bis ×10, Breitbild, 60 fps und Mods. Kostenlos & MIT."
+      "description": "Spiele deine eigenen Module von Inazuma Eleven und Inazuma Eleven 2 nativ auf dem PC (Windows, Linux, macOS): HD-3D, Breitbild, 60 fps und Mods. Kostenlos, MIT."
     },
     "games": {
       "title": "Unterstützte Spiele und Module — IE Recomp",
-      "description": "Vollständige Kompatibilitätsliste für Inazuma Eleven, Inazuma Eleven 2 (Feuersturm / Eissturm) und Inazuma Eleven 3 (3DS Europa in Entwicklung) mit Region · Sprache."
+      "description": "Alle Module von Inazuma Eleven, Inazuma Eleven 2 (Feuersturm / Eissturm) und Inazuma Eleven 3 (3DS Europa, in Entwicklung), nach Region und Sprache."
     },
     "compat": {
       "title": "Kompatibilität der Module — IE Recomp",
@@ -57,7 +57,7 @@ const de: Dict = {
     },
     "download": {
       "title": "IE-Recomp-Launcher herunterladen — Windows, Linux & macOS",
-      "description": "Lade den offiziellen MIT-Open-Source-Launcher von IE Recomp für Windows 10/11, Linux (Steam Deck) und macOS über GitHub Releases, Decomp Buddy oder RecompLauncher herunter."
+      "description": "Lade den offiziellen Launcher von IE Recomp (MIT) für Windows 10/11, Linux (Steam Deck) und macOS über GitHub Releases, Decomp Buddy oder RecompLauncher."
     },
     "guide": {
       "title": "Einstiegsguide — IE Recomp",

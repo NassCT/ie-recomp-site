@@ -56,19 +56,22 @@ export interface Shot {
   file: string; // base name in public/media, without extension
   width: number;
   height: number;
+  /** A 960 px wide copy exists (`<file>-960.webp`). Left out for the pixel-art "before" captures,
+   *  which a 3:4 downscale would blur. */
+  mid?: boolean;
 }
-const shot = (file: string): Shot => ({ file, width: 1280, height: 720 });
+const shot = (file: string, mid = false): Shot => ({ file, width: 1280, height: 720, mid });
 
 export const SCENES = [
-  { id: 'ds-field', platform: 'ds', before: shot('compare-ds-field-before'), after: shot('compare-ds-field-after') },
-  { id: 'ds-match', platform: 'ds', before: shot('compare-ds-match-before'), after: shot('compare-ds-match-after') },
-  { id: 'ie3-field', platform: '3ds', before: shot('compare-ie3-field-before'), after: shot('compare-ie3-field-after') },
+  { id: 'ds-field', platform: 'ds', before: shot('compare-ds-field-before'), after: shot('compare-ds-field-after', true) },
+  { id: 'ds-match', platform: 'ds', before: shot('compare-ds-match-before'), after: shot('compare-ds-match-after', true) },
+  { id: 'ie3-field', platform: '3ds', before: shot('compare-ie3-field-before'), after: shot('compare-ie3-field-after', true) },
 ] as const;
 
 export const GALLERY = [
-  { platform: 'ds', shot: shot('compare-ds-field-after') },
-  { platform: 'ds', shot: shot('compare-ds-match-after') },
-  { platform: '3ds', shot: shot('compare-ie3-field-after') },
+  { platform: 'ds', shot: shot('compare-ds-field-after', true) },
+  { platform: 'ds', shot: shot('compare-ds-match-after', true) },
+  { platform: '3ds', shot: shot('compare-ie3-field-after', true) },
 ] as const;
 
 // ---------------------------------------------------------------- games
