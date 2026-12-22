@@ -3,7 +3,8 @@ import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
 import { fill } from '../i18n/index.ts';
 import { GAMES, LINKS, type Cartridge, type State } from '../data/site.ts';
-import { latestVersion } from '../data/releases.ts';
+import { SHOW_DRAFTS, latestVersion } from '../data/releases.ts';
+import { FeatureTableDraft } from '../components/Drafts.tsx';
 
 const STATES: State[] = ['playable', 'preview', 'soon'];
 const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
@@ -69,6 +70,8 @@ export function Compat() {
           <p className="note">{c.codeHelp}</p>
         </div>
       </section>
+
+      {SHOW_DRAFTS && <FeatureTableDraft />}
 
       <section className="sec" aria-labelledby="h-legend">
         <div className="wrap">

@@ -4,6 +4,7 @@ import { DICTS, RAW } from '../src/i18n/all.ts';
 import { PUBLISHED_NOTES } from '../src/data/notes/index.ts';
 import { PUBLISHED_RELEASES } from '../src/data/releases.ts';
 import { DRAFT_NOTES, DRAFT_RELEASES } from '../src/data/drafts.ts';
+import { DRAFT_FEATURE_SUPPORT, DRAFT_PAGES } from '../src/data/drafts-pages.ts';
 import {
   CATALOGS, DISCORD_CHANNEL_ICONS, FAQ_GROUPS, FEATURE_ICONS, GALLERY, GAMES, GUIDE_COMMANDS, HOME_FACT_ICONS,
   LANGS, LEGAL_SECTIONS, MOD_EDITOR_ICONS, MOD_PACK_ICONS, PAGES, PIPELINE_ICONS, PLATFORMS, SCENES, TRUST_ICONS,
@@ -98,6 +99,17 @@ for (const lang of LANGS) {
         if (/\.exe\b/i.test(line)) err(`${lang}: ${r.id} mentions an .exe file`);
       }
     }
+  }
+}
+
+// Draft page sections (src/data/drafts-pages.ts): same shape in every language, one row per feature.
+for (const lang of LANGS) {
+  if (lang !== 'en') compare(DRAFT_PAGES.en, DRAFT_PAGES[lang], 'drafts-pages', lang);
+  const rows = DRAFT_PAGES[lang].features.rows.length;
+  if (rows !== DRAFT_FEATURE_SUPPORT.length) err(`${lang}: drafts-pages features.rows has ${rows} rows, DRAFT_FEATURE_SUPPORT has ${DRAFT_FEATURE_SUPPORT.length}`);
+  for (const [path, s] of strings(DRAFT_PAGES[lang])) {
+    if (/\s$|^\s/.test(s) || / {2}/.test(s)) err(`${lang}: drafts-pages ${path} has stray spaces`);
+    if (/\.exe\b/i.test(s)) err(`${lang}: drafts-pages ${path} mentions an .exe file`);
   }
 }
 

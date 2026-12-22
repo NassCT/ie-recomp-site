@@ -146,10 +146,14 @@ for (const f of ['404.html', 'llms.txt', 'og.jpg', ...LANGS.map((l) => `og-${l}.
 // Unreleased notes (src/data/drafts.ts) never reach a normal build.
 if (process.env.SHOW_DRAFTS !== '1') {
   const { DRAFT_RELEASES } = await import('../src/data/drafts.ts');
+  const { DRAFT_PAGES, NATIVE_MODS_EXAMPLES } = await import('../src/data/drafts-pages.ts');
+  // Texts only the draft page sections have: none may reach a normal build.
+  const draftMarkers = [NATIVE_MODS_EXAMPLES, DRAFT_PAGES.en.codeMods.warnP, DRAFT_PAGES.en.features.lead];
   const files = [...(await htmlFiles(dist)), ...(await readdir(join(dist, 'assets'))).map((f) => join(dist, 'assets', f))];
   for (const file of files) {
     const text = await readFile(file, 'utf8');
     for (const r of DRAFT_RELEASES) if (text.includes(r.id)) err(`${file.slice(dist.length)}: contains the draft ${r.id}`);
+    for (const marker of draftMarkers) if (text.includes(marker)) err(`${file.slice(dist.length)}: contains a draft page text (${marker})`);
   }
 }
 const notFound = await readFile(join(dist, '404.html'), 'utf8');
