@@ -355,7 +355,24 @@ const de: Dict = {
       ]
     ],
     "roadmapH": "Am Horizont (in Entwicklung, noch nicht veröffentlicht)",
-    "roadmapP": "Über DS und 3DS am PC hinaus arbeiten wir an optionalen verschlüsselten Cloud-Spielständen (3 pro Spiel) und einer einheitlichen Android-App für Spielmodule. Beides ist noch nicht veröffentlicht: Verfolge Updates auf Discord und GitHub.",
+    "roadmapP": "Neben den DS- und 3DS-Spielen am PC arbeiten wir an Folgendem. Nichts davon ist schon geöffnet: Verfolge die Neuigkeiten auf Discord und GitHub.",
+    "roadmap": [
+      {
+        "h": "Verschlüsselte Cloud-Spielstände",
+        "p": "Bewahre bis zu 3 Spielstände pro Spiel online auf und spiele deine Geschichte auf einem anderen Computer weiter. Freiwillig.",
+        "state": "In Entwicklung: noch nicht geöffnet."
+      },
+      {
+        "h": "Online-Mehrspieler",
+        "p": "Triff andere Spieler online, zuerst in Inazuma Eleven 1.",
+        "state": "In Entwicklung: noch nicht geöffnet."
+      },
+      {
+        "h": "Eine einzige Android-App",
+        "p": "Spiele auf deinem Handy oder Tablet mit einer einzigen App, die für jedes Spiel ein Spielpaket lädt, erstellt aus deinem eigenen Modul.",
+        "state": "In Entwicklung: Die App ist noch nicht veröffentlicht."
+      }
+    ],
     "states": {
       "playable": "Spielbar",
       "preview": "Vorschau",
@@ -649,7 +666,7 @@ const de: Dict = {
           },
           {
             "q": "Ist es kostenlos? Brauche ich ein Konto?",
-            "a": "Ja — 100 % kostenlos und Open Source unter MIT-Lizenz, ohne Werbung, ohne Shop und ohne Konto zum Spielen. Optionale verschlüsselte Cloud-Spielstände folgen später als getrennter Dienst."
+            "a": "Ja — 100 % kostenlos und Open Source unter MIT-Lizenz, ohne Werbung, ohne Shop und ohne Konto für den Einzelspieler. Optionale verschlüsselte Cloud-Spielstände und Online-Mehrspieler folgen später als getrennte Dienste."
           },
           {
             "q": "Ist das Inazuma Eleven Re oder Victory Road?",
@@ -865,7 +882,7 @@ const de: Dict = {
           "Diese statische Website setzt keine Tracking-Cookies, lädt keine Analyse- oder Werbeskripte und ruft keine externen Schriftarten oder CDNs ab.",
           "Der Offline-Launcher und die Spiel-Engines enthalten keinerlei Telemetrie. Bei aktivierter Update-Prüfung (abschaltbar unter Einstellungen › Launcher) wird die öffentliche GitHub-Releases-API abgefragt. Discord Rich Presence kommuniziert ausschließlich lokal mit der geöffneten Discord-App.",
           "Freiwillige Fehlerberichte: Beim Senden über den Launcher werden Titel, Beschreibung, gewählte Screenshots und das aktuelle Protokoll (mit automatisch geschwärzten lokalen Benutzerpfaden) an unseren Bot übermittelt und im öffentlichen #bugs-Forum veröffentlicht. Vermeide persönliche Daten auf Screenshots. Die Bot-Logs kürzen IP-Adressen.",
-          "Künftige optionale Online-Dienste (noch nicht geöffnet): DSGVO-Datensparsamkeit, AES-256-GCM-Verschlüsselung, gekürzte IPs, Datenexport und Löschung innerhalb von 30 Tagen gemäß eigener Datenschutzerklärung. Kontakt: contact@ierecomp.com."
+          "Künftige optionale Online-Dienste (Cloud-Spielstände / Mehrspieler, noch nicht geöffnet): DSGVO-Datensparsamkeit, AES-256-GCM-Verschlüsselung, gekürzte IPs, Datenexport und Löschung innerhalb von 30 Tagen gemäß eigener Datenschutzerklärung. Kontakt: contact@ierecomp.com."
         ]
       },
       {

@@ -354,7 +354,24 @@ const en = {
       ]
     ],
     "roadmapH": "On the horizon (in development, not released yet)",
-    "roadmapP": "Beyond desktop DS & 3DS support, we are working on optional encrypted cloud saves (3 saves per game) and a unified Android app loading modular game kits. Neither is published yet: follow updates on Discord and GitHub.",
+    "roadmapP": "Beyond the DS and 3DS games on PC, here is what we are working on. None of it is open yet: follow updates on Discord and GitHub.",
+    "roadmap": [
+      {
+        "h": "Encrypted cloud saves",
+        "p": "Keep up to 3 saves per game online and pick your story up on another computer. Optional.",
+        "state": "In development: not open yet."
+      },
+      {
+        "h": "Online multiplayer",
+        "p": "Meet other players online, starting with Inazuma Eleven 1.",
+        "state": "In development: not open yet."
+      },
+      {
+        "h": "One Android app",
+        "p": "Play on your phone or tablet with a single app that loads a module for each game, made from your own cartridge.",
+        "state": "In development: the app is not published yet."
+      }
+    ],
     "states": {
       "playable": "Playable",
       "preview": "Preview",
@@ -648,7 +665,7 @@ const en = {
           },
           {
             "q": "Is it free? Do I need an account?",
-            "a": "Yes: 100% free and open source under the MIT License, with no ads, no store, and no account required to play. Optional encrypted cloud saves are planned later as a separate opt-in service."
+            "a": "Yes — 100% free and open source under the MIT License, with no ads, no store, and no account required to play solo. Optional encrypted cloud saves and online multiplayer are planned later as separate opt-in services."
           },
           {
             "q": "Is this Inazuma Eleven Re or Victory Road?",
@@ -864,7 +881,7 @@ const en = {
           "This static website sets zero tracking cookies, loads zero external analytics or ad scripts, and makes zero third-party font/CDN requests.",
           "The offline launcher and game engines contain zero telemetry. If automatic update checking is enabled (toggleable in Settings › Launcher), the launcher queries the public GitHub Releases API. Discord Rich Presence communicates strictly locally with your installed Discord app when it is open.",
           "Voluntary bug reports: when you choose to send a report from the launcher, your title, description, optional screenshots, and recent game log (with local OS user paths automatically redacted) are sent to our Discord bot and published in the public #bugs forum. Avoid placing sensitive personal information in screenshots. Bot logs truncate IP addresses.",
-          "Future optional online services (not open yet): will apply GDPR data minimization, AES-256-GCM save encryption, truncated audit IPs, full data export, and 30-day deletion under a dedicated Privacy Policy and Terms of Use. Contact: contact@ierecomp.com."
+          "Future optional online services (cloud saves / multiplayer, not yet open): will apply GDPR data minimization, AES-256-GCM save encryption, truncated audit IPs, full data export, and 30-day deletion under a dedicated Privacy Policy and Terms of Use. Contact: contact@ierecomp.com."
         ]
       },
       {

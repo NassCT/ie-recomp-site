@@ -355,7 +355,24 @@ const it: Dict = {
       ]
     ],
     "roadmapH": "All'orizzonte (in sviluppo, non ancora pubblicato)",
-    "roadmapP": "Oltre a DS e 3DS su PC, stiamo sviluppando salvataggi cloud cifrati opzionali (3 salvataggi per gioco) e un'app Android unificata che carica moduli di gioco. Nessuno dei due è ancora pubblicato: segui gli aggiornamenti su Discord e GitHub.",
+    "roadmapP": "Oltre ai giochi DS e 3DS su PC, ecco a cosa stiamo lavorando. Niente di tutto questo è ancora aperto: segui gli aggiornamenti su Discord e GitHub.",
+    "roadmap": [
+      {
+        "h": "Salvataggi cloud cifrati",
+        "p": "Tieni online fino a 3 salvataggi per gioco e riprendi la tua storia su un altro computer. Facoltativo.",
+        "state": "In sviluppo: non ancora aperti."
+      },
+      {
+        "h": "Multigiocatore online",
+        "p": "Ritrova altri giocatori online, cominciando da Inazuma Eleven 1.",
+        "state": "In sviluppo: non ancora aperto."
+      },
+      {
+        "h": "Un'unica app Android",
+        "p": "Gioca su telefono o tablet con una sola app, che carica un modulo per ogni gioco, preparato dalla tua cartuccia.",
+        "state": "In sviluppo: l'app non è ancora pubblicata."
+      }
+    ],
     "states": {
       "playable": "Giocabile",
       "preview": "Anteprima",
@@ -649,7 +666,7 @@ const it: Dict = {
           },
           {
             "q": "È gratis? Serve un account?",
-            "a": "Sì, 100% gratuito e open source con licenza MIT, senza pubblicità, senza negozio e senza account per giocare. Salvataggi cloud cifrati arriveranno più avanti come servizio facoltativo separato."
+            "a": "Sì, 100% gratuito e open source con licenza MIT, senza pubblicità, senza negozio e senza account per giocare in singolo. Salvataggi cloud cifrati e multigiocatore online arriveranno più avanti come servizi facoltativi separati."
           },
           {
             "q": "È Inazuma Eleven Re o Victory Road?",
@@ -865,7 +882,7 @@ const it: Dict = {
           "Questo sito statico non imposta cookie di tracciamento, non carica script di analisi né pubblicità e non effettua richieste verso font o CDN esterni.",
           "Il launcher offline e i motori di gioco non contengono telemetria. Se il controllo aggiornamenti è attivo (disattivabile in Impostazioni › Launcher), interroga l'API pubblica GitHub Releases. Discord Rich Presence comunica solo in locale con l'app Discord quando è aperta.",
           "Segnalazioni bug volontarie: inviando una segnalazione dal launcher, titolo, descrizione, screenshot scelti e log recente (con oscuramento automatico dei percorsi locali col nome utente di sistema) vengono inviati al bot e pubblicati nel forum pubblico #bugs. Evita dati personali negli screenshot. I log del bot troncano gli indirizzi IP.",
-          "Futuri servizi online facoltativi (non ancora aperti): applicheranno minimizzazione GDPR, cifratura AES-256-GCM dei salvataggi, IP troncati, esportazione completa e cancellazione entro 30 giorni con informativa dedicata. Contatto: contact@ierecomp.com."
+          "Futuri servizi online facoltativi (salvataggi cloud / multigiocatore, non ancora aperti): applicheranno minimizzazione GDPR, cifratura AES-256-GCM dei salvataggi, IP troncati, esportazione completa e cancellazione entro 30 giorni con informativa dedicata. Contatto: contact@ierecomp.com."
         ]
       },
       {

@@ -355,7 +355,24 @@ const fr: Dict = {
       ]
     ],
     "roadmapH": "À l'horizon (en développement, non publié)",
-    "roadmapP": "Au-delà des versions PC DS et 3DS, nous préparons des sauvegardes cloud chiffrées en option (3 sauvegardes par jeu) et une appli Android unique chargeant des modules de jeu. Rien de tout cela n'est encore ouvert : suis l'avancement sur Discord et GitHub.",
+    "roadmapP": "Au-delà des jeux DS et 3DS sur PC, voici ce que nous préparons. Rien de tout cela n'est encore ouvert : suis l'avancement sur Discord et GitHub.",
+    "roadmap": [
+      {
+        "h": "Sauvegardes cloud chiffrées",
+        "p": "Garde jusqu'à 3 sauvegardes par jeu en ligne et reprends ton histoire sur un autre ordinateur. C'est facultatif.",
+        "state": "En développement : pas encore ouvertes."
+      },
+      {
+        "h": "Multijoueur en ligne",
+        "p": "Retrouve d'autres joueurs en ligne, en commençant par Inazuma Eleven 1.",
+        "state": "En développement : pas encore ouvert."
+      },
+      {
+        "h": "Une seule appli Android",
+        "p": "Joue sur ton téléphone ou ta tablette avec une appli unique, qui charge un module pour chaque jeu, préparé à partir de ta cartouche.",
+        "state": "En développement : l'appli n'est pas encore publiée."
+      }
+    ],
     "states": {
       "playable": "Jouable",
       "preview": "Aperçu",
@@ -649,7 +666,7 @@ const fr: Dict = {
           },
           {
             "q": "Est-ce gratuit ? Faut-il un compte ?",
-            "a": "Oui : 100 % gratuit et open source sous licence MIT, sans publicité, sans boutique et sans compte pour jouer. Des sauvegardes cloud chiffrées viendront plus tard, en service facultatif séparé."
+            "a": "Oui : 100 % gratuit et open source sous licence MIT, sans publicité, sans boutique et sans compte pour jouer en solo. Les sauvegardes cloud chiffrées et le multijoueur en ligne viendront plus tard en services facultatifs séparés."
           },
           {
             "q": "Est-ce Inazuma Eleven Re ou Victory Road ?",
@@ -865,7 +882,7 @@ const fr: Dict = {
           "Ce site statique ne dépose aucun cookie de suivi, ne charge aucun script de mesure d'audience ni aucune publicité, et n'effectue aucune requête vers des CDN externes.",
           "Le launcher hors-ligne et les moteurs de jeu ne contiennent aucune télémétrie. Si la vérification des mises à jour est active (désactivable dans Paramètres › Launcher), le launcher consulte l'API publique GitHub Releases. La présence Discord fonctionne uniquement en local avec l'application Discord lorsqu'elle est ouverte.",
           "Rapports de bug volontaires : lors d'un envoi depuis le launcher, le titre, la description, les captures choisies et le journal récent (avec masquage automatique des chemins contenant ton nom d'utilisateur système) sont transmis à notre bot Discord puis publiés dans le forum public #bugs. Évite d'inclure toute donnée personnelle dans tes captures. Les journaux du bot tronquent les adresses IP.",
-          "Futurs services en ligne facultatifs (pas encore ouverts) : minimisation RGPD, chiffrement AES-256-GCM des sauvegardes, IP tronquées, export complet et suppression sous 30 jours encadrés par une politique dédiée. Contact : contact@ierecomp.com."
+          "Futurs services en ligne facultatifs (sauvegardes cloud / multijoueur, pas encore ouverts) : minimisation RGPD, chiffrement AES-256-GCM des sauvegardes, IP tronquées, export complet et suppression sous 30 jours encadrés par une politique dédiée. Contact : contact@ierecomp.com."
         ]
       },
       {

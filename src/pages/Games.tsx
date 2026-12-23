@@ -11,6 +11,9 @@ const FILTERS: Filter[] = ['all', 'ds', '3ds', 'playable', 'dev'];
 
 const keep = (g: Game, f: Filter) => f === 'all' || g.platform === f || g.status === f;
 
+// Cloud saves, online play, Android app: the order of games.roadmap in the dictionaries.
+const HORIZON_ICONS = [['lock', 'cyan'], ['globe', 'amber'], ['smartphone', 'green']] as const;
+
 const MARKS: Record<string, string> = { '✓': 'ok', '◐': 'part', '○': 'no' };
 
 /** Matrix cell: the leading ✓ ◐ ○ sign becomes a coloured mark (the sign stays for screen readers). */
@@ -110,17 +113,26 @@ export function Games() {
         </div>
       </section>
 
-      <section className="sec">
+      {/* Work in progress, not the next release: always shown, with no date and no promise. */}
+      <section className="sec" aria-labelledby="h-horizon">
         <div className="wrap">
-          <div className="band">
-            <div>
-              <h2>{g.roadmapH}</h2>
-              <p>{g.roadmapP}</p>
-            </div>
-            <div className="cta-row">
-              <a className="btn btn-glass" href={LINKS.discord}><span className="btn-box"><Icon name="discord" /></span><span className="btn-tx">Discord</span></a>
-              <a className="btn btn-glass" href={LINKS.repo}><span className="btn-box"><Icon name="github" /></span><span className="btn-tx">GitHub</span></a>
-            </div>
+          <SectionHead id="h-horizon" title={g.roadmapH} sub={g.roadmapP} />
+          <ul className="grid grid-3 features">
+            {g.roadmap.map((item, i) => {
+              const [icon, accent] = HORIZON_ICONS[i];
+              return (
+                <li key={item.h} className="card">
+                  <span className={`tile tile-${accent}`}><Icon name={icon} /></span>
+                  <h3>{item.h}</h3>
+                  <p>{item.p}</p>
+                  <p className="small">{item.state}</p>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="cta-row">
+            <a className="btn btn-glass" href={LINKS.discord}><span className="btn-box"><Icon name="discord" /></span><span className="btn-tx">Discord</span></a>
+            <a className="btn btn-glass" href={LINKS.repo}><span className="btn-box"><Icon name="github" /></span><span className="btn-tx">GitHub</span></a>
           </div>
         </div>
       </section>

@@ -16,7 +16,7 @@ const ALLOWED_HOSTS = new Set([
 ]);
 const FORBIDDEN_WORDS = /\b(claude|anthropic|chatgpt|openai|copilot|gemini)\b/i;
 
-const UNANNOUNCED = /multiplayer|multijoueur|multigioc|multijugador|mehrspieler|マルチプレイ|\bROMs?\b|free download/i;
+const NEVER_SAID = /\bROMs?\b|free download/i;
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
@@ -101,8 +101,8 @@ for (const lang of LANGS) {
     if (!body.includes('id="main"')) err(`${where}: no <main id="main">`);
     if (!body.includes('class="skip"')) err(`${where}: no skip link`);
     if (FORBIDDEN_WORDS.test(doc)) err(`${where}: names an assistant or tool`);
-    // Online play is private until it is announced; game files are never named as something to get.
-    const word = doc.match(UNANNOUNCED)?.[0];
+    // Game files are never named as something to get.
+    const word = doc.match(NEVER_SAID)?.[0];
     if (word) err(`${where}: says "${word}"`);
   }
 }

@@ -355,7 +355,24 @@ const es: Dict = {
       ]
     ],
     "roadmapH": "En el horizonte (en desarrollo, aún no publicado)",
-    "roadmapP": "Además del soporte de DS y 3DS en PC, trabajamos en guardado en la nube cifrado opcional (3 partidas por juego) y en una aplicación Android unificada que carga módulos de juego. Ninguno está publicado todavía: sigue las novedades en Discord y GitHub.",
+    "roadmapP": "Además de los juegos de DS y 3DS en PC, esto es lo que estamos preparando. Nada de ello está abierto todavía: sigue las novedades en Discord y GitHub.",
+    "roadmap": [
+      {
+        "h": "Guardado en la nube cifrado",
+        "p": "Guarda en línea hasta 3 partidas por juego y sigue tu historia en otro ordenador. Es opcional.",
+        "state": "En desarrollo: aún no está abierto."
+      },
+      {
+        "h": "Multijugador en línea",
+        "p": "Encuentra a otros jugadores en línea, empezando por Inazuma Eleven 1.",
+        "state": "En desarrollo: aún no está abierto."
+      },
+      {
+        "h": "Una sola aplicación Android",
+        "p": "Juega en tu móvil o tableta con una única aplicación que carga un módulo por juego, preparado a partir de tu cartucho.",
+        "state": "En desarrollo: la aplicación aún no está publicada."
+      }
+    ],
     "states": {
       "playable": "Jugable",
       "preview": "Vista previa",
@@ -649,7 +666,7 @@ const es: Dict = {
           },
           {
             "q": "¿Es gratis? ¿Necesito una cuenta?",
-            "a": "Sí, 100 % gratuito y de código abierto (licencia MIT), sin anuncios, sin tienda y sin cuenta para jugar. El guardado en la nube cifrado será más adelante un servicio opcional aparte."
+            "a": "Sí, 100 % gratuito y de código abierto (licencia MIT), sin anuncios, sin tienda y sin cuenta para jugar en solitario. El guardado en la nube cifrado y el multijugador en línea serán servicios opcionales separados más adelante."
           },
           {
             "q": "¿Es Inazuma Eleven Re o Victory Road?",
@@ -865,7 +882,7 @@ const es: Dict = {
           "Este sitio web estático no utiliza cookies de rastreo, no carga analíticas ni publicidad y no realiza peticiones a fuentes o CDN externos.",
           "El lanzador sin conexión y los motores no contienen telemetría. Si la comprobación de actualizaciones está activada (desactivable en Ajustes › Lanzador), consulta la API pública de GitHub Releases. Discord Rich Presence se comunica únicamente de forma local con la aplicación Discord cuando está abierta.",
           "Informes de error voluntarios: al enviar un informe desde el lanzador, el título, la descripción, las capturas elegidas y el registro reciente (ocultando automáticamente las rutas locales del usuario del sistema) se envían a nuestro bot y se publican en el foro público #bugs. Evita incluir datos personales en las capturas. Los registros del bot truncan las direcciones IP.",
-          "Futuros servicios en línea opcionales (aún cerrados): aplicarán minimización RGPD, cifrado AES-256-GCM de partidas, IP truncadas, exportación completa y borrado en 30 días bajo una política dedicada. Contacto: contact@ierecomp.com."
+          "Futuros servicios en línea opcionales (guardado en la nube / multijugador, aún cerrados): aplicarán minimización RGPD, cifrado AES-256-GCM de partidas, IP truncadas, exportación completa y borrado en 30 días bajo una política dedicada. Contacto: contact@ierecomp.com."
         ]
       },
       {
