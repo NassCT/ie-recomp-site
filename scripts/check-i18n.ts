@@ -1,6 +1,9 @@
 // Checks the six dictionaries: same keys and list lengths as English, no empty text, lists that
 // match the data in src/data/site.ts, and French typography. Lists strings left identical to English.
 import { DICTS, RAW } from '../src/i18n/all.ts';
+import { prepare } from '../src/i18n/index.ts';
+import { applyNext } from '../src/i18n/next.ts';
+import { NEXT_TEXTS } from '../src/i18n/next/all.ts';
 import { PUBLISHED_NOTES } from '../src/data/notes/index.ts';
 import { PUBLISHED_RELEASES } from '../src/data/releases.ts';
 import { DRAFT_NOTES, DRAFT_RELEASES } from '../src/data/drafts.ts';
@@ -41,39 +44,45 @@ function strings(value: unknown, path = ''): [string, string][] {
   return [];
 }
 
+// Each dictionary as it is today and as it will be once the next release is switched on.
+const AFTER = Object.fromEntries(LANGS.map((l) => [l, prepare(l, applyNext(RAW[l], NEXT_TEXTS[l], { desktop: true, ie3: true }))])) as typeof DICTS;
 for (const lang of LANGS) {
-  if (lang !== 'en') compare(RAW.en, RAW[lang], '', lang);
-  const t = DICTS[lang];
-  const len = (path: string, list: readonly unknown[], data: readonly unknown[]) => {
-    if (list.length !== data.length) err(`${lang}: ${path} has ${list.length} items, src/data/site.ts has ${data.length}`);
-  };
-  len('home.facts', t.home.facts, HOME_FACT_ICONS);
-  len('home.features', t.home.features, FEATURE_ICONS);
-  len('home.pipeline', t.home.pipeline, PIPELINE_ICONS);
-  len('home.compare.scenes', t.home.compare.scenes, SCENES);
-  len('home.gamesPreview', t.home.gamesPreview, GAMES);
-  len('games.cards', t.games.cards, GAMES);
-  len('gamePages.ie1Scenes', t.gamePages.ie1Scenes, IE1_SCENES);
-  len('games.gallery', t.games.gallery, GALLERY);
-  len('download.platforms', t.download.platforms, PLATFORMS);
-  len('download.catalogs', t.download.catalogs, CATALOGS);
-  len('download.trust', t.download.trust, TRUST_ICONS);
-  len('guide.steps', t.guide.steps, GUIDE_COMMANDS);
-  len('faq.groups', t.faq.groups, FAQ_GROUPS);
-  t.faq.groups.forEach((g, i) => len(`faq.groups[${i}].items`, g.items, FAQ_GROUPS[i]?.ids ?? []));
-  len('mods.editors', t.mods.editors, MOD_EDITOR_ICONS);
-  len('mods.packs', t.mods.packs, MOD_PACK_ICONS);
-  len('discord.channels', t.discord.channels, DISCORD_CHANNEL_ICONS);
-  len('legal.sections', t.legal.sections, LEGAL_SECTIONS);
-  for (const p of PAGES) if (!t.seo[p]) err(`${lang}: no seo.${p}`);
-  for (const [path, s] of strings(t)) {
-    if (/\s$|^\s/.test(s)) err(`${lang}: ${path} starts or ends with a space`);
-    if (/ {2}/.test(s)) err(`${lang}: ${path} has a double space`);
-    if (/\.exe\b/i.test(s)) err(`${lang}: ${path} mentions an .exe file`);
+  if (lang !== 'en') {
+    compare(RAW.en, RAW[lang], '', lang);
+    compare(NEXT_TEXTS.en, NEXT_TEXTS[lang], 'next', lang);
   }
-  for (const p of PAGES) {
-    const d = t.seo[p].description.length;
-    if (d > 200) err(`${lang}: seo.${p}.description is ${d} characters (keep it under 200)`);
+  for (const t of [DICTS[lang], AFTER[lang]]) {
+    const len = (path: string, list: readonly unknown[], data: readonly unknown[]) => {
+      if (list.length !== data.length) err(`${lang}: ${path} has ${list.length} items, src/data/site.ts has ${data.length}`);
+    };
+    len('home.facts', t.home.facts, HOME_FACT_ICONS);
+    len('home.features', t.home.features, FEATURE_ICONS);
+    len('home.pipeline', t.home.pipeline, PIPELINE_ICONS);
+    len('home.compare.scenes', t.home.compare.scenes, SCENES);
+    len('home.gamesPreview', t.home.gamesPreview, GAMES);
+    len('games.cards', t.games.cards, GAMES);
+    len('gamePages.ie1Scenes', t.gamePages.ie1Scenes, IE1_SCENES);
+    len('games.gallery', t.games.gallery, GALLERY);
+    len('download.platforms', t.download.platforms, PLATFORMS);
+    len('download.catalogs', t.download.catalogs, CATALOGS);
+    len('download.trust', t.download.trust, TRUST_ICONS);
+    len('guide.steps', t.guide.steps, GUIDE_COMMANDS);
+    len('faq.groups', t.faq.groups, FAQ_GROUPS);
+    t.faq.groups.forEach((g, i) => len(`faq.groups[${i}].items`, g.items, FAQ_GROUPS[i]?.ids ?? []));
+    len('mods.editors', t.mods.editors, MOD_EDITOR_ICONS);
+    len('mods.packs', t.mods.packs, MOD_PACK_ICONS);
+    len('discord.channels', t.discord.channels, DISCORD_CHANNEL_ICONS);
+    len('legal.sections', t.legal.sections, LEGAL_SECTIONS);
+    for (const p of PAGES) if (!t.seo[p]) err(`${lang}: no seo.${p}`);
+    for (const [path, s] of strings(t)) {
+      if (/\s$|^\s/.test(s)) err(`${lang}: ${path} starts or ends with a space`);
+      if (/ {2}/.test(s)) err(`${lang}: ${path} has a double space`);
+      if (/\.exe\b/i.test(s)) err(`${lang}: ${path} mentions an .exe file`);
+    }
+    for (const p of PAGES) {
+      const d = t.seo[p].description.length;
+      if (d > 200) err(`${lang}: seo.${p}.description is ${d} characters (keep it under 200)`);
+    }
   }
 }
 
@@ -81,7 +90,6 @@ for (const lang of LANGS) {
 // Drafts (src/data/drafts.ts) are checked the same way, so they are ready the day they come out.
 const RELEASES = [...DRAFT_RELEASES, ...PUBLISHED_RELEASES];
 const NOTES = Object.fromEntries(LANGS.map((l) => [l, { ...DRAFT_NOTES[l], ...PUBLISHED_NOTES[l] }])) as typeof PUBLISHED_NOTES;
-for (const r of DRAFT_RELEASES) if (!r.draft) err(`drafts.ts: ${r.id} has no draft: true`);
 for (const r of PUBLISHED_RELEASES) if (r.draft) err(`releases.ts: ${r.id} is marked draft`);
 for (const lang of LANGS) {
   for (const id of Object.keys(DRAFT_NOTES[lang])) if (id in PUBLISHED_NOTES[lang]) err(`${lang}: ${id} is both a draft and published`);
@@ -115,7 +123,7 @@ for (const lang of LANGS) {
 }
 
 // French: narrow no-break space before ? ! : ; » and after «, never a plain or wide one.
-for (const [path, s] of strings(DICTS.fr)) {
+for (const [path, s] of [...strings(DICTS.fr), ...strings(AFTER.fr)]) {
   if (/[ \u00a0][?!:;»]/.test(s)) err(`fr: ${path} has a plain space before a high sign: ${s}`);
   if (/«(?!\u202f)/.test(s) || /[^\u202f]»/.test(s)) err(`fr: ${path} has « » without a narrow no-break space: ${s}`);
 }

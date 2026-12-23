@@ -26,7 +26,7 @@ export function Guide() {
                       {GUIDE_COMMANDS[i].map((c) => (
                         <li key={c.cmd}>
                           <span className="cmd-label">{c.label}</span>
-                          <code translate="no">{c.cmd}</code>
+                          <code translate="no" tabIndex={0}>{c.cmd}</code>
                           <CopyButton text={c.cmd} />
                         </li>
                       ))}
@@ -40,7 +40,7 @@ export function Guide() {
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="h-controls">
+      <section className="sec">
         <div className="wrap">
           <SectionHead id="h-controls" title={g.controlsH} sub={g.controlsSub} />
           <div className="table-wrap" role="region" aria-labelledby="h-controls" tabIndex={0}>

@@ -2,8 +2,8 @@ import { Icon } from '../components/Icon.tsx';
 import { PageHero, SectionHead } from '../components/ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { LINKS, MOD_EDITOR_ICONS, MOD_PACK_ICONS } from '../data/site.ts';
-import { SHOW_DRAFTS } from '../data/releases.ts';
-import { CodeModsDraft } from '../components/Drafts.tsx';
+import { DESKTOP_SHOWN } from '../data/next-release.ts';
+import { CodeMods } from '../components/NextRelease.tsx';
 
 export function Mods() {
   const { t } = useSite();
@@ -71,7 +71,7 @@ export function Mods() {
         </div>
       </section>
 
-      {SHOW_DRAFTS && <CodeModsDraft />}
+      {DESKTOP_SHOWN && <CodeMods />}
 
       <section className="sec" aria-labelledby="h-rules">
         <div className="wrap">

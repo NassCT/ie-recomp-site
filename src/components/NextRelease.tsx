@@ -1,14 +1,18 @@
-// Page sections of the next release (src/data/drafts-pages.ts). The pages only render them when
-// SHOW_DRAFTS is on, so a normal build drops this file and its texts (scripts/check-site.ts checks it).
-// The « Draft » mark is only seen in a preview, so it is not translated.
-import { Icon } from './Icon.tsx';
+// Page sections of the next release (src/data/drafts-pages.ts). The pages only render them once its
+// switch is on (src/data/next-release.ts), so a normal build drops this file and its texts
+// (scripts/check-site.ts checks it). The « Draft » mark is only seen in a preview.
+import { Icon, type IconName } from './Icon.tsx';
 import { Btn, Pill, SectionHead, type PillKind } from './ui.tsx';
 import { useSite } from '../lib/context.tsx';
-import { frenchTypography } from '../i18n/index.ts';
-import { GAMES } from '../data/site.ts';
+import { fill, frenchTypography } from '../i18n/index.ts';
+import { href } from '../lib/site-url.ts';
+import { GAMES, type Accent } from '../data/site.ts';
+import { DESKTOP_DRAFT, IE3_SHOWN, NEXT_RELEASE } from '../data/next-release.ts';
 import {
   DRAFT_FEATURE_SUPPORT, DRAFT_PAGES, NATIVE_MODS_DOC, NATIVE_MODS_EXAMPLES, type Support,
 } from '../data/drafts-pages.ts';
+
+const DraftMark = () => (DESKTOP_DRAFT ? <div className="row"><Pill kind="dev">Draft</Pill></div> : null);
 
 const KIND: Record<Support, PillKind> = { yes: 'ok', part: 'dev', no: 'muted' };
 
@@ -20,13 +24,13 @@ function useDraftTexts() {
 }
 
 /** Compatibility page: which feature each game has. */
-export function FeatureTableDraft() {
+export function FeatureTable() {
   const { d, typo } = useDraftTexts();
   const f = d.features;
   return (
-    <section className="sec" aria-labelledby="h-features">
+    <section className="sec">
       <div className="wrap">
-        <div className="row"><Pill kind="dev">Draft</Pill></div>
+        <DraftMark />
         <SectionHead id="h-features" title={typo(f.h)} sub={typo(f.lead)} />
         <div className="table-wrap" role="region" aria-labelledby="h-features" tabIndex={0}>
           <table className="table">
@@ -44,7 +48,12 @@ export function FeatureTableDraft() {
                     {row.note && <small className="compat-sub">{typo(row.note)}</small>}
                   </th>
                   {DRAFT_FEATURE_SUPPORT[i].map((s, j) => (
-                    <td key={GAMES[j].id}><Pill kind={KIND[s]}>{f.support[s]}</Pill></td>
+                    // Inazuma Eleven 3 has nothing to offer before it is out itself.
+                    <td key={GAMES[j].id}>
+                      {GAMES[j].id === 'ie3' && !IE3_SHOWN
+                        ? <Pill kind="muted">{f.unreleased}</Pill>
+                        : <Pill kind={KIND[s]}>{f.support[s]}</Pill>}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -57,13 +66,13 @@ export function FeatureTableDraft() {
 }
 
 /** Mods page: what code mods are, the trust warning, the examples and the guide. */
-export function CodeModsDraft() {
+export function CodeMods() {
   const { lang, d, typo } = useDraftTexts();
   const c = d.codeMods;
   return (
     <section className="sec" aria-labelledby="h-code-mods">
       <div className="wrap">
-        <div className="row"><Pill kind="dev">Draft</Pill></div>
+        <DraftMark />
         <div className="split">
           <div>
             <h2 id="h-code-mods">{typo(c.h)}</h2>
@@ -93,6 +102,36 @@ export function CodeModsDraft() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+const NEW_ICONS: readonly [IconName, Accent][] = [
+  ['gamepad', 'cyan'], ['book', 'cyan'], ['widescreen', 'cyan'], ['bolt', 'amber'], ['trophy', 'amber'],
+  ['monitor', 'amber'], ['sliders', 'green'], ['shield', 'green'], ['globe', 'green'],
+];
+
+/** Home page: what a player gets with this version. */
+export function WhatsNew() {
+  const { lang, d, typo } = useDraftTexts();
+  const n = d.whatsNew;
+  const versions = { launcher: NEXT_RELEASE.desktop.launcher, kit: NEXT_RELEASE.desktop.kitDs };
+  return (
+    <section className="sec" aria-labelledby="h-new">
+      <div className="wrap">
+        <DraftMark />
+        <SectionHead id="h-new" title={typo(n.h)} sub={typo(fill(n.lead, versions))} />
+        <ul className="grid grid-3">
+          {n.items.map((x, i) => (
+            <li key={x.title} className="card">
+              <span className={`tile tile-${NEW_ICONS[i][1]}`}><Icon name={NEW_ICONS[i][0]} /></span>
+              <h3>{typo(x.title)}</h3>
+              <p>{typo(x.text)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="more"><a href={href(lang, 'news')}>{typo(n.more)}<Icon name="arrow-right" /></a></p>
       </div>
     </section>
   );

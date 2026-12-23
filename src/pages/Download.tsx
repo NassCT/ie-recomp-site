@@ -2,7 +2,8 @@ import { Icon } from '../components/Icon.tsx';
 import { Btn, PageHero, Pill, SectionHead } from '../components/ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { fill } from '../i18n/index.ts';
-import { href, LAUNCHER_VERSION } from '../lib/site-url.ts';
+import { href } from '../lib/site-url.ts';
+import { latestVersion } from '../data/releases.ts';
 import { CATALOGS, LINKS, PLATFORMS, TRUST_ICONS } from '../data/site.ts';
 
 export function Download() {
@@ -17,7 +18,7 @@ export function Download() {
           <Btn href={LINKS.releases} kind="act" icon="download">{d.platforms[0].cta}</Btn>
           <Btn href={LINKS.repo} icon="github">{t.footer.githubLauncher}</Btn>
         </div>
-        <p className="note">{fill(d.currentNote, { version: LAUNCHER_VERSION })}</p>
+        <p className="note">{fill(d.currentNote, { version: latestVersion('launcher') ?? '' })}</p>
       </PageHero>
 
       <section className="sec sec-tight">

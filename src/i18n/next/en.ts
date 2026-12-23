@@ -1,0 +1,186 @@
+// Texts the next release changes (see ../next.ts); only used once their switch is on.
+import type { NextTexts } from '../next.ts';
+
+// A build with a switch off leaves that part out altogether (the flags are defined by Vite).
+declare const __NEXT_DESKTOP__: boolean;
+declare const __NEXT_IE3__: boolean;
+
+const next: NextTexts = {
+  desktop: typeof __NEXT_DESKTOP__ !== 'undefined' && !__NEXT_DESKTOP__ ? {} : {
+    "home": {
+      "features": {
+        "6": {
+          "text": "Six languages (English, French, Spanish, Italian, German, Japanese) in the launcher, pause menu, guides and website, plus Portuguese (Brazil) and Polish menus translated by players."
+        }
+      }
+    },
+    "guide": {
+      "controlsRows": {
+        "9": [
+          "Photo mode",
+          "F10",
+          "Set in Settings › Controls"
+        ],
+        "10": [
+          "Watch the last goal again",
+          "G",
+          "Set in Settings › Controls"
+        ]
+      }
+    }
+  },
+  ie3: typeof __NEXT_IE3__ !== 'undefined' && !__NEXT_IE3__ ? {} : {
+    "seo": {
+      "ie3": {
+        "title": "Inazuma Eleven 3 on PC (3DS, Preview) — IE Recomp",
+        "description": "Inazuma Eleven 3 on PC in Preview, with your own European 3DS cartridge: HD 3D, widescreen, quick saves, achievements. Free and open source."
+      },
+      "compat": {
+        "description": "Is your cartridge playable on PC? Inazuma Eleven and Inazuma Eleven 2 (DS) are playable with IE Recomp; Inazuma Eleven 3 (3DS) is in preview."
+      }
+    },
+    "home": {
+      "compare": {
+        "scenes": {
+          "2": {
+            "caption": "Inazuma Eleven 3: Team Ogre Attacks! in the Preview: native HD 3D and 16:9 widescreen."
+          }
+        }
+      },
+      "ie3": {
+        "h": "Inazuma Eleven 3 is here, in Preview",
+        "p": "Our own open-source 3DS engine runs Inazuma Eleven 3 natively on PC, with the pause menu and comfort of the DS games. It is a preview: the story has been played furthest on Team Ogre Attacks!",
+        "points": [
+          "Preview",
+          "Six European cartridges",
+          "Decrypted .3ds / .cci dump of your own cartridge"
+        ]
+      },
+      "gamesPreview": {
+        "2": {
+          "status": "Preview",
+          "desc": "Sharp HD 3D, widescreen, quick saves, rewind, matches without a mouse and 32 achievements."
+        }
+      }
+    },
+    "games": {
+      "cards": {
+        "2": {
+          "status": "Preview",
+          "summary": "Runs on ie-recomp-engine-3ds, our own MIT engine for Nintendo 3DS. You need a decrypted .3ds / .cci dump of your own European cartridge. The preview brings sharp HD 3D (×2 to ×4), widescreen, quick saves and rewind, 32 achievements, Discord status and save summaries in the launcher."
+        }
+      },
+      "gallery": {
+        "2": {
+          "title": "IE3 3DS (Preview)"
+        }
+      },
+      "matrixRows": {
+        "2": [
+          "Inazuma Eleven 3 (6 EU cartridges)",
+          "Nintendo 3DS",
+          "✓ Auto / 16:9 / 21:9",
+          "✓ Up to ×4",
+          "✓ Built-in",
+          "✓ Built-in",
+          "✓ 32 (585 pts)",
+          "Preview"
+        ]
+      }
+    },
+    "compat": {
+      "notes": {
+        "ie3First": "Preview: play it from your own cartridge; the story has been played furthest here.",
+        "ie3Next": "Preview: tested up to the start of the story only."
+      },
+      "needP": "Your own cartridge and a computer running Windows 10/11, Linux (Steam Deck included) or macOS. The launcher builds the game from a dump of your cartridge; IE Recomp never includes game data. Inazuma Eleven 3 needs a decrypted dump of your own European cartridge."
+    },
+    "download": {
+      "platforms": {
+        "3": {
+          "note": "Not publicly released yet."
+        }
+      },
+      "cartridgeText": "IE Recomp never includes, hosts, or downloads any Nintendo DS or 3DS game files. You must provide a .nds file (or a decrypted .3ds / .cci for Inazuma Eleven 3) dumped from a cartridge you own."
+    },
+    "guide": {
+      "steps": {
+        "0": {
+          "bullets": {
+            "1": "For Inazuma Eleven 3 (3DS): a decrypted .3ds or .cci dump made from your own European cartridge — IE Recomp never includes decryption keys."
+          }
+        }
+      }
+    },
+    "faq": {
+      "groups": {
+        "0": {
+          "items": {
+            "2": {
+              "a": "Never. IE Recomp contains zero game data, zero copyrighted artwork, and zero encryption keys, and it never downloads any game files. You must dump your own physical cartridge (.nds, or a decrypted .3ds / .cci for Inazuma Eleven 3) and provide it locally to the launcher."
+            },
+            "4": {
+              "a": "No. Inazuma Eleven: Victory Road is LEVEL-5's new game and Inazuma Eleven Re is LEVEL-5's official remake. IE Recomp is an independent, unofficial fan project that recompiles the original Nintendo DS and Nintendo 3DS games from your own cartridges."
+            },
+            "5": {
+              "a": "19 verified cartridges (13 Nintendo DS + 6 Nintendo 3DS Europe) are detected automatically with Region · Language badges: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES, and the Japanese 2008 YEEJ as a Preview), Inazuma Eleven 2 Firestorm & Blizzard (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES), and Inazuma Eleven 3 on Nintendo 3DS Europe (6 editions in preview: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). The Compatibility page lists them all."
+            }
+          }
+        },
+        "1": {
+          "items": {
+            "0": {
+              "a": "Yes. Open the Saves tab (or click Import on the home screen) to import a standard .sav or .dsv file for DS — and validated ina3{O,B,S}_save.dat saves (with real save summary reading) for Inazuma Eleven 3 (3DS). Before every play session, the launcher automatically keeps safety backups (up to 250 MB, including quick saves) so you never lose progress."
+            }
+          }
+        },
+        "3": {
+          "items": {
+            "1": {
+              "a": "On Nintendo DS, 3D rasterization runs on the CPU: lower 3D resolution to ×2 (512 × 384) or choose Auto in Pause menu › Display, and turn off 3D at 60 fps (since launcher 0.1.33, 3D is drawn on up to four CPU cores, and the Performance test in the Display page recommends a resolution). For Inazuma Eleven 3 (3DS), rendering runs on the GPU via Vulkan, or Metal on Mac, at crisp ×2 or ×4."
+            },
+            "2": {
+              "a": "Yes! IE Recomp is listed on both Decomp Buddy and RecompLauncher. Since launcher 0.1.33 the game sends its achievements to RecompLauncher, and 32 achievements (585 pts) are ready in the Inazuma Eleven 3 (3DS) preview."
+            }
+          }
+        }
+      }
+    },
+    "mods": {
+      "howP": "Open the Mods tab, click \"Install a mod\" or drag a folder / .zip onto the window. IE Recomp supports DS override packs, BPS patches, HD textures, and translation mods, as well as Inazuma Eleven 3 (3DS) HD texture packs (hd/textures/ and textures/, with automatic .zip unpacking in the launcher). Every enabled mod is numbered in load order: if two mods touch the same file, the launcher highlights the conflict and lets you move mods Earlier or Later.",
+      "packs": {
+        "0": {
+          "text": "Replace low-resolution textures with crisp community packs above Original DS (×1), or load Inazuma Eleven 3 (3DS) packs from hd/textures/ and textures/ — .zip archives unpack automatically in the launcher."
+        }
+      }
+    },
+    "discord": {
+      "channels": {
+        "0": {
+          "text": "Verified release notes for the launcher, DS engine and 3DS engine."
+        }
+      }
+    },
+    "gamePages": {
+      "ie3": {
+        "lead": "Play Inazuma Eleven 3 from your own European 3DS cartridge on Windows, Linux and macOS, in HD 3D and widescreen. It is a preview.",
+        "points": {
+          "3": {
+            "text": "With Discord status and save summaries in the launcher."
+          }
+        },
+        "faq": {
+          "0": {
+            "a": "Yes, as a preview: add your own European cartridge to the launcher. Some things are still being tested."
+          },
+          "1": {
+            "q": "Which edition works best?",
+            "a": "All three editions are recognised. Team Ogre Attacks! is the one whose story has been played furthest."
+          }
+        }
+      }
+    }
+  },
+};
+
+export default next;

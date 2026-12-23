@@ -51,7 +51,7 @@ function LangMenu() {
   useDismiss(ref);
   return (
     <details className="lang-menu" ref={ref}>
-      <summary aria-label={`${t.ui.langLabel}: ${LANG_INFO[lang].native}`}>
+      <summary aria-label={`${LANG_INFO[lang].short} · ${t.ui.langLabel}: ${LANG_INFO[lang].native}`}>
         <Icon name="globe" />
         <span>{LANG_INFO[lang].short}</span>
         <Icon name="chevron" className="ic chev" />

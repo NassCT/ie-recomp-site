@@ -90,6 +90,8 @@ const PAGE_DATA: Partial<Record<Page, string[]>> = {
 };
 function lastmod(lang: Lang, page: Page): string {
   const files = [`src/pages/${PAGE_FILE[page]}.tsx`, `src/i18n/${lang}.ts`, ...(PAGE_DATA[page] ?? [])];
+  // Turning a release switch on changes texts on many pages.
+  files.push('src/data/next-release.ts');
   if (page === 'news') files.push(`src/data/notes/${lang}.ts`);
   try {
     const day = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8' }).trim();

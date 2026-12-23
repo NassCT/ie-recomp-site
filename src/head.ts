@@ -1,6 +1,6 @@
 // The <head> of every prerendered page: title, description, canonical, hreflang, Open Graph, JSON-LD.
 import { DICTS } from './i18n/all.ts';
-import { absUrl, asset, LAUNCHER_VERSION, SITE_URL } from './lib/site-url.ts';
+import { absUrl, asset, SITE_URL } from './lib/site-url.ts';
 import { latestVersion } from './data/releases.ts';
 import { DEFAULT_LANG, FAQ_GROUPS, GAMES, LANGS, LANG_INFO, LINKS, type Lang, type Page } from './data/site.ts';
 
@@ -77,7 +77,7 @@ function jsonLd(lang: Lang, page: Page): object {
       url: absUrl(lang, 'home'),
       applicationCategory: 'GameApplication',
       operatingSystem: 'Windows 10, Windows 11, Linux, macOS',
-      softwareVersion: latestVersion('launcher') ?? LAUNCHER_VERSION,
+      softwareVersion: latestVersion('launcher'),
       downloadUrl: LINKS.releases,
       license: 'https://opensource.org/licenses/MIT',
       isAccessibleForFree: true,

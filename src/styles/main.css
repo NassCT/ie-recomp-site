@@ -398,6 +398,8 @@ html:lang(ja) .sec-head h2, html:lang(ja) .split h2, html:lang(ja) .band h2 { fo
 .cmp-tabs button:focus-visible { outline: none; }
 .cmp-tabs button:focus-visible::before { outline: 3px solid var(--yellow); outline-offset: 3px; }
 .cmp-fig { margin: 0; }
+/* Japanese headings have no spaces: let a long one break on a narrow phone. */
+html:lang(ja) h2 { overflow-wrap: anywhere; }
 .cmp-stage {
   position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000;
   border: 1px solid rgba(159, 211, 255, 0.45); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);

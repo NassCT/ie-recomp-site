@@ -7,7 +7,7 @@ import { NOTES } from './data/notes/index.ts';
 
 export { renderHead, renderNotFoundHead } from './head.ts';
 export { LANGS, PAGES, LANG_INFO, LINKS, GAMES } from './data/site.ts';
-export { absUrl, pagePath, SITE_URL, BASE, LAUNCHER_VERSION } from './lib/site-url.ts';
+export { absUrl, pagePath, SITE_URL, BASE } from './lib/site-url.ts';
 export { DICTS };
 
 import type { Lang, Page } from './data/site.ts';

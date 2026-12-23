@@ -5,8 +5,10 @@ import { Btn, Picture, PlatformBadge, Pill, SectionHead } from '../components/ui
 import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
 import { fill } from '../i18n/index.ts';
-import { FEATURE_ICONS, GAMES, HOME_FACT_ICONS, LINKS, PIPELINE_ICONS, SCENES } from '../data/site.ts';
+import { FEATURE_ICONS, GAMES, HOME_FACT_ICONS, gameKind, LINKS, PIPELINE_ICONS, SCENES } from '../data/site.ts';
 import { latestVersion } from '../data/releases.ts';
+import { DESKTOP_SHOWN } from '../data/next-release.ts';
+import { WhatsNew } from '../components/NextRelease.tsx';
 
 export function Home() {
   const { lang, t } = useSite();
@@ -54,6 +56,8 @@ export function Home() {
         </div>
       </section>
 
+      {DESKTOP_SHOWN && <WhatsNew />}
+
       <section className="sec" aria-labelledby="h-features">
         <div className="wrap">
           <SectionHead id="h-features" title={h.featuresH} sub={h.featuresSub} />
@@ -99,7 +103,7 @@ export function Home() {
                 <li key={g.id} className={`card game-mini game-${g.id}`}>
                   <div className="row">
                     <PlatformBadge platform={g.platform} />
-                    <Pill kind={g.status === 'playable' ? 'ok' : 'dev'}>{p.status}</Pill>
+                    <Pill kind={gameKind(g)}>{p.status}</Pill>
                   </div>
                   <h3 lang="en"><a href={href(lang, g.id)}>{g.name}</a></h3>
                   <p className="meta">{p.regions}</p>

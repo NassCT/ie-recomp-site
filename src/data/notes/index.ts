@@ -6,14 +6,15 @@ import ja from './ja.ts';
 import es from './es.ts';
 import de from './de.ts';
 import type { Lang } from '../site.ts';
-import { SHOW_DRAFTS, type ReleaseNotes } from '../releases.ts';
+import type { ReleaseNotes } from '../releases.ts';
+import { DESKTOP_SHOWN, IE3_SHOWN } from '../next-release.ts';
 import { DRAFT_NOTES } from '../drafts.ts';
 
 const PUBLISHED: Record<Lang, ReleaseNotes> = { en, fr, it, ja, es, de };
 const withDrafts = (lang: Lang): ReleaseNotes => ({ ...DRAFT_NOTES[lang], ...PUBLISHED[lang] });
 
-/** Notes of the shown releases (drafts only in a SHOW_DRAFTS=1 preview). */
-export const NOTES: Record<Lang, ReleaseNotes> = SHOW_DRAFTS
+/** Notes of the shown releases (those of the next one only once its switch is on). */
+export const NOTES: Record<Lang, ReleaseNotes> = DESKTOP_SHOWN || IE3_SHOWN
   ? { en: withDrafts('en'), fr: withDrafts('fr'), it: withDrafts('it'), ja: withDrafts('ja'), es: withDrafts('es'), de: withDrafts('de') }
   : PUBLISHED;
 /** Notes of the published releases only, for the checks. */

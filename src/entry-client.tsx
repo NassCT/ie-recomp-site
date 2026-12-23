@@ -5,8 +5,9 @@ import { App } from './App.tsx';
 import { prepare, type Dict } from './i18n/index.ts';
 import { BASE } from './lib/site-url.ts';
 import { DEFAULT_LANG, LANGS, PAGES, PAGE_SLUG, type Lang, type Page } from './data/site.ts';
-import { SHOW_DRAFTS, type ReleaseNotes } from './data/releases.ts';
-import { DRAFT_NOTES } from './data/drafts.ts'; // dropped from the bundle unless SHOW_DRAFTS=1
+import type { ReleaseNotes } from './data/releases.ts';
+import { DRAFT_NOTES } from './data/drafts.ts'; // dropped from the bundle while the switches are off
+import { applyNext, type NextTexts } from './i18n/next.ts';
 import './styles/main.css';
 
 // Only the page's language is downloaded.
@@ -28,9 +29,30 @@ const noteLoaders: Record<Lang, () => Promise<{ default: ReleaseNotes }>> = {
   de: () => import('./data/notes/de.ts'),
 };
 
+// Texts that change with the next release, only downloaded once its switch is on.
+// The defines are used directly: a build with both switches off then has no chunk for them at all.
+declare const __NEXT_DESKTOP__: boolean;
+declare const __NEXT_IE3__: boolean;
+const nextLoaders: Record<Lang, () => Promise<{ default: NextTexts }>> | null = __NEXT_DESKTOP__ || __NEXT_IE3__
+  ? {
+      en: () => import('./i18n/next/en.ts'),
+      fr: () => import('./i18n/next/fr.ts'),
+      it: () => import('./i18n/next/it.ts'),
+      ja: () => import('./i18n/next/ja.ts'),
+      es: () => import('./i18n/next/es.ts'),
+      de: () => import('./i18n/next/de.ts'),
+    }
+  : null;
+
+async function loadDict(lang: Lang): Promise<Dict> {
+  const dict = (await loaders[lang]()).default;
+  if (!nextLoaders) return dict;
+  return applyNext(dict, (await nextLoaders[lang]()).default, { desktop: __NEXT_DESKTOP__, ie3: __NEXT_IE3__ });
+}
+
 async function loadNotes(lang: Lang): Promise<ReleaseNotes> {
   const notes = (await noteLoaders[lang]()).default;
-  if (!SHOW_DRAFTS) return notes; // a normal build has no draft at all
+  if (!(__NEXT_DESKTOP__ || __NEXT_IE3__)) return notes; // nothing of the next release is built
   return { ...DRAFT_NOTES[lang], ...notes };
 }
 
@@ -65,10 +87,10 @@ async function start() {
     : fromAddress();
   if (!PAGES.includes(page)) return; // the 404 page has nothing to hydrate
   const [dict, notes] = await Promise.all([
-    loaders[lang](),
+    loadDict(lang),
     page === 'news' ? loadNotes(lang) : Promise.resolve({}),
   ]);
-  const t = prepare(lang, dict.default);
+  const t = prepare(lang, dict);
   const app = <App lang={lang} page={page} t={t} notes={notes} />;
   if (prerendered) hydrateRoot(root, app);
   else {

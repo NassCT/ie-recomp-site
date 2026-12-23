@@ -5,7 +5,7 @@ import { Icon } from '../components/Icon.tsx';
 import { Btn, PageHero, PlatformBadge, Pill, SectionHead } from '../components/ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
-import { GAMES, IE1_SCENES, LINKS, SCENES, type Game, type GameId } from '../data/site.ts';
+import { GAMES, gameKind, IE1_SCENES, LINKS, SCENES, type Game, type GameId } from '../data/site.ts';
 
 /** Captures of the game: the home page's for Inazuma Eleven 2 and 3, its own for the first one. */
 function useScenes(id: GameId): CompareItem[] {
@@ -31,7 +31,7 @@ function GameView({ id }: { id: GameId }) {
       <PageHero title={g.h1} lead={g.lead}>
         <div className="row game-state">
           <PlatformBadge platform={game.platform} />
-          <Pill kind={playable ? 'ok' : 'dev'}>{t.games.cards[index].status}</Pill>
+          <Pill kind={gameKind(game)}>{t.games.cards[index].status}</Pill>
         </div>
         <div className="cta-row">
           {playable
@@ -117,7 +117,7 @@ function GameView({ id }: { id: GameId }) {
               <li key={o.id} className={`card game-mini game-${o.id}`}>
                 <div className="row">
                   <PlatformBadge platform={o.platform} />
-                  <Pill kind={o.status === 'playable' ? 'ok' : 'dev'}>{t.games.cards[i].status}</Pill>
+                  <Pill kind={gameKind(o)}>{t.games.cards[i].status}</Pill>
                 </div>
                 <h3><a href={href(lang, o.id)}>{t.gamePages[o.id].h1}</a></h3>
                 <p>{t.home.gamesPreview[i].desc}</p>

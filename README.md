@@ -19,8 +19,7 @@ npm run build:shared  # build, then export the look shared with the account serv
 
 `SITE_URL` sets the address used by canonical links, hreflang, the sitemap and Open Graph
 (default `https://ierecomp.com/`); its path is also the base path of every link
-(`SITE_URL=https://nassct.github.io/ie-recomp-site/ npm run build`). `LAUNCHER_VERSION` sets the
-version shown on the download page.
+(`SITE_URL=https://nassct.github.io/ie-recomp-site/ npm run build`).
 
 ## How it works
 
@@ -61,15 +60,24 @@ the header, footer, buttons, cards or design tokens, run that script in the serv
 - `npm run check:i18n` also checks list lengths, empty texts, French typography (a narrow no-break
   space before `? ! : ;` and inside `« »` is added automatically) and lists texts left in English.
 - Language-independent data (cartridges, links, icons, screenshots) is in `src/data/site.ts`.
-- At each release, add it to `src/data/releases.ts` and its player-facing notes to the six
-  `src/data/notes/<lang>.ts` files (What's new page; the home and compatibility pages take the version
-  numbers from there); update cartridge states in `src/data/site.ts` if they changed.
-- Notes prepared before a release go in `src/data/drafts.ts` (`draft: true`, six languages, checked
-  like the others). A normal build leaves them out completely (`check:site` fails if one reaches
-  `dist/`); `SHOW_DRAFTS=1 npm run dev` (or `build`) previews them with a « Draft » mark. On release,
-  move the entry to `releases.ts` with its real date and the notes to `src/data/notes/<lang>.ts`.
+- Older releases live in `src/data/releases.ts` and the six `src/data/notes/<lang>.ts` files (What's
+  new page; the home, compatibility and download pages take the version numbers from there).
   Cartridge titles are always the cartridge's own title; only the Region · Language label and the
   edition subtitle are translated.
+
+## The next release
+
+Everything about the next release is written in advance and stays out of the built site behind the
+switches of `src/data/next-release.ts`: its notes (`src/data/drafts.ts`), the « New in this version »
+section, the feature table and the code mods part (`src/data/drafts-pages.ts`), and the texts that
+change with it (`src/i18n/next/<lang>.ts`, a patch over the dictionaries).
+
+**On release day**: in `src/data/next-release.ts`, set `out: true`, check the version numbers and the
+date, run `npm run check`, publish. Inazuma Eleven 3 has its own switch.
+
+- `SHOW_DRAFTS=1 npm run dev` (or `build`) previews everything, with a « Draft » mark.
+- `SITE_RELEASE=desktop,ie3 npm run check` builds the site exactly as it will be with the switches on
+  (CI does it too); `check:site` fails if a text of the next release reaches a build where it is off.
 
 ## Rules
 

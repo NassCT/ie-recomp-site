@@ -50,31 +50,33 @@ export function Compare({ items }: { items?: readonly CompareItem[] }) {
           </button>
         ))}
       </div>}
-      <figure className="cmp-fig" id="cmp-panel" {...(single ? {} : { role: 'tabpanel', 'aria-labelledby': `cmp-tab-${s.id}` })}>
-        <div className="cmp-stage" style={style}>
-          <Picture key={`b-${s.id}`} shot={s.before} alt={text.beforeAlt} sizes="(max-width: 1200px) 100vw, 1140px" className="cmp-before" />
-          <div className="cmp-after">
-            <Picture key={`a-${s.id}`} shot={s.after} alt={text.afterAlt} sizes="(max-width: 1200px) 100vw, 1140px" />
+      <div id="cmp-panel" {...(single ? {} : { role: 'tabpanel', 'aria-labelledby': `cmp-tab-${s.id}` })}>
+      <figure className="cmp-fig">
+          <div className="cmp-stage" style={style}>
+            <Picture key={`b-${s.id}`} shot={s.before} alt={text.beforeAlt} sizes="(max-width: 1200px) 100vw, 1140px" className="cmp-before" />
+            <div className="cmp-after">
+              <Picture key={`a-${s.id}`} shot={s.after} alt={text.afterAlt} sizes="(max-width: 1200px) 100vw, 1140px" />
+            </div>
+            <span className="cmp-label left">{text.beforeLabel}</span>
+            <span className="cmp-label right">{text.afterLabel}</span>
+            <span className="cmp-handle" aria-hidden="true"><i /></span>
+            <input
+              className="cmp-range"
+              type="range"
+              min={0}
+              max={100}
+              value={pos}
+              aria-label={c.rangeAria}
+              aria-valuetext={`${pos}%`}
+              onChange={(e) => setPos(Number(e.target.value))}
+            />
           </div>
-          <span className="cmp-label left">{text.beforeLabel}</span>
-          <span className="cmp-label right">{text.afterLabel}</span>
-          <span className="cmp-handle" aria-hidden="true"><i /></span>
-          <input
-            className="cmp-range"
-            type="range"
-            min={0}
-            max={100}
-            value={pos}
-            aria-label={c.rangeAria}
-            aria-valuetext={`${pos}%`}
-            onChange={(e) => setPos(Number(e.target.value))}
-          />
-        </div>
-        <figcaption>
-          <PlatformBadge platform={s.platform} />
-          <span>{text.caption}</span>
-        </figcaption>
-      </figure>
+          <figcaption>
+            <PlatformBadge platform={s.platform} />
+            <span>{text.caption}</span>
+          </figcaption>
+        </figure>
+      </div>
       <p className="cmp-note"><span className="hint js-only">{c.hint} · </span>{c.captionRight}</p>
     </div>
   );

@@ -3,12 +3,9 @@
 import { DEFAULT_LANG, PAGE_SLUG, type Lang, type Page } from '../data/site.ts';
 
 declare const __SITE_URL__: string;
-declare const __LAUNCHER_VERSION__: string;
 
 /** Absolute site URL, always ending with '/'. */
 export const SITE_URL: string = __SITE_URL__;
-/** Version of the launcher shown on the download page. */
-export const LAUNCHER_VERSION: string = __LAUNCHER_VERSION__;
 /** Base path of the site ('/' on a custom domain, '/repo/' on a GitHub project page). */
 export const BASE: string = new URL(SITE_URL).pathname;
 

@@ -6,16 +6,11 @@
 // The home page and the compatibility page take the current version numbers from here.
 // Never link to a file: the page only links to the releases page.
 //
-// Drafts: the notes of a release that is not out yet go in src/data/drafts.ts (entry with
-// `draft: true`, notes in the six languages). They are left out of every build, so nothing of them
-// reaches dist/ or the browser bundle, unless SHOW_DRAFTS=1 is set (`SHOW_DRAFTS=1 npm run dev`
-// to preview them). When the release is out, move its entry here (without `draft`, with its real
-// date) and its notes into the six src/data/notes/<lang>.ts files.
+// The next release: its notes are in src/data/drafts.ts, its versions and its switch in
+// src/data/next-release.ts. While the switch is off, nothing of it reaches dist/ or the browser bundle
+// (`SHOW_DRAFTS=1 npm run dev` previews it).
 import { DRAFT_RELEASES } from './drafts.ts';
-
-declare const __SHOW_DRAFTS__: boolean;
-/** True only in a preview build (SHOW_DRAFTS=1); scripts run by Node see no drafts. */
-export const SHOW_DRAFTS: boolean = typeof __SHOW_DRAFTS__ !== 'undefined' && __SHOW_DRAFTS__;
+import { DESKTOP_SHOWN, IE3_SHOWN } from './next-release.ts';
 
 export type Product = 'launcher' | 'kitDs' | 'kit3ds';
 export type NoteKind = 'added' | 'changed' | 'fixed';
@@ -26,7 +21,7 @@ export interface Release {
   version: string;
   /** Publication day, YYYY-MM-DD (UTC); for a draft, the expected day. */
   date: string;
-  /** Not released yet: only shown in a SHOW_DRAFTS=1 preview. */
+  /** Still behind its switch: only shown in a preview. */
   draft?: true;
 }
 
@@ -39,8 +34,14 @@ export const PUBLISHED_RELEASES: readonly Release[] = [
   { id: 'kitDs-0.1.64', product: 'kitDs', version: '0.1.64', date: '2026-12-20' },
 ];
 
-/** Releases shown on the site: the published ones, plus the drafts in a preview build. */
-export const RELEASES: readonly Release[] = SHOW_DRAFTS ? [...DRAFT_RELEASES, ...PUBLISHED_RELEASES] : PUBLISHED_RELEASES;
+/** Releases shown on the site, newest first. */
+export const RELEASES: readonly Release[] = [
+  // The condition first: while both switches are off, the bundler drops the whole list.
+  ...(DESKTOP_SHOWN || IE3_SHOWN
+    ? DRAFT_RELEASES.filter((r) => (r.product === 'kit3ds' ? IE3_SHOWN : DESKTOP_SHOWN))
+    : []),
+  ...PUBLISHED_RELEASES,
+].sort((a, b) => b.date.localeCompare(a.date));
 
 /** Newest shown version of a product, or undefined if it has none yet. */
 export function latestVersion(product: Product): string | undefined {

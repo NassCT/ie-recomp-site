@@ -22,6 +22,10 @@ jobs:
         run: npm run check:i18n
       - name: Build for the custom domain and check the pages
         run: npm run build && npm run check:site
+      - name: Build with the next release switched on and check again
+        run: npm run build && npm run check:site
+        env:
+          SITE_RELEASE: desktop,ie3
       - name: Build for a GitHub project page (base path) and check again
         run: npm run build && npm run check:site
         env:

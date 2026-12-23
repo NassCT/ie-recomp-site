@@ -4,7 +4,7 @@ import { PageHero, Picture, PlatformBadge, Pill, SectionHead } from '../componen
 import { Cartridges } from '../components/Cartridges.tsx';
 import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
-import { GALLERY, GAMES, LINKS, type Game } from '../data/site.ts';
+import { GALLERY, GAMES, gameKind, LINKS, type Game } from '../data/site.ts';
 
 type Filter = 'all' | 'ds' | '3ds' | 'playable' | 'dev';
 const FILTERS: Filter[] = ['all', 'ds', '3ds', 'playable', 'dev'];
@@ -36,7 +36,7 @@ export function Games() {
       <section className="sec sec-tight">
         <div className="wrap">
           <div className="chips js-only" role="group" aria-label={g.h1}>
-            {FILTERS.map((f) => (
+            {FILTERS.filter((f) => GAMES.some((game) => keep(game, f))).map((f) => (
               <button key={f} type="button" className={filter === f ? 'on' : undefined} aria-pressed={filter === f} onClick={() => setFilter(f)}>
                 {g.filters[f]}
               </button>
@@ -50,7 +50,7 @@ export function Games() {
                   <header>
                     <div className="row">
                       <PlatformBadge platform={game.platform} />
-                      <Pill kind={game.status === 'playable' ? 'ok' : 'dev'}>{card.status}</Pill>
+                      <Pill kind={gameKind(game)}>{card.status}</Pill>
                     </div>
                     <h2 lang="en">{game.name}</h2>
                     <p className="meta">{card.subtitle}</p>
@@ -90,7 +90,7 @@ export function Games() {
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="h-matrix">
+      <section className="sec">
         <div className="wrap">
           <SectionHead id="h-matrix" title={g.matrixH} sub={g.matrixSub} />
           <div className="table-wrap" role="region" aria-labelledby="h-matrix" tabIndex={0}>

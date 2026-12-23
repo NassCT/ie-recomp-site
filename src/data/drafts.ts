@@ -1,19 +1,25 @@
-// Release notes prepared before a release is out (see the top of releases.ts). Nothing in this file
-// is built into the site unless SHOW_DRAFTS=1 is set, so it can sit on dev and on main safely.
-// Player-facing only: never announce what is not public yet (online play, accounts…).
+// Release notes of the next release, written before it is out. Versions, date and switch are in
+// src/data/next-release.ts: nothing here is built into the site until the switch is on.
+// Player-facing only: never announce what is not public yet.
 import type { Lang } from './site.ts';
-import type { Release, ReleaseNotes } from './releases.ts';
+import type { Product, Release, ReleaseNotes } from './releases.ts';
+import { DESKTOP_DRAFT, IE3_DRAFT, NEXT_RELEASE } from './next-release.ts';
 
-/** Releases being prepared, newest first. The dates are the expected ones: set the real day on release. */
+const { desktop, ie3 } = NEXT_RELEASE;
+// Marked « Draft » only in a SHOW_DRAFTS preview: with SITE_RELEASE the pages are those of release day.
+const release = (product: Product, version: string, date: string, draft: boolean): Release =>
+  ({ id: `${product}-${version}`, product, version, date, ...(draft ? { draft: true as const } : {}) });
+
 export const DRAFT_RELEASES: readonly Release[] = [
-  { id: 'launcher-0.1.34', product: 'launcher', version: '0.1.34', date: '2026-12-28', draft: true },
-  { id: 'kitDs-0.1.65', product: 'kitDs', version: '0.1.65', date: '2026-12-28', draft: true },
-  { id: 'kit3ds-0.1.0', product: 'kit3ds', version: '0.1.0', date: '2026-12-28', draft: true },
+  release('launcher', desktop.launcher, desktop.date, DESKTOP_DRAFT),
+  release('kitDs', desktop.kitDs, desktop.date, DESKTOP_DRAFT),
+  release('kit3ds', ie3.kit3ds, ie3.date, IE3_DRAFT),
 ];
 
-export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
+/** Notes by product; DRAFT_NOTES files them under the release ids. */
+const NOTES: Record<Lang, Record<Product, ReleaseNotes[string]>> = {
   en: {
-    'launcher-0.1.34': {
+    launcher: {
       added: [
         "**Inazuma Eleven 3 in the Editor**: the Editor tab opens the tables of an Inazuma Eleven 3 cartridge: players, special techniques, items and experience curves. Players can be renamed and given another growth curve, position, element or \"Girl\" mark. The changes are saved as a mod made on your PC from your own cartridge: keep it, don't share it.",
         "**Inazuma Eleven 3 Editor: stats, special techniques and teams**: change a player's FP, TP and seven stats at level 1 and level 99, and their four special techniques with the level each one is learnt at. A Special techniques page changes a technique's type, element, power, TP and name, and a Teams page a team's name, formation, kits, captain and shirt numbers.",
@@ -26,6 +32,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Settings › Accessibility**: interface size from 90 to 150 %, Reduce motion and High contrast for the launcher, and the game's own options next to them: colour filters for colour blindness, pause menu size, high contrast, fewer flashes and \"Press instead of hold\".",
         "**A new \"In game\" page in Settings**: match difficulty (Normal, Hard, Expert), match statistics, the goal replay, the photo size and the speedrun timer, for each game. Settings › Controls gets the Photo mode (F10) and \"Watch the last goal again\" (G) shortcuts.",
         "**Code mods on the Mods page**: a mod that brings code gets a \"</> code\" badge and shows what it changes and what it needs. A mod that cannot run on your PC says why and stays off. The first time you turn one on, the launcher reminds you that it runs code on your PC: only install mods from sources you trust.",
+        "**Menus in Portuguese (Brazil) and Polish**: translated by players and credited in Settings › About; a text not yet translated shows in English.",
       ],
       changed: [
         "**A redesigned launcher**: Home shows the cartridge's original title in large type with a single region · language line, Esc or B goes back as its hint says, each page only shows the keys that work, and the help texts are shorter and clearer.",
@@ -34,11 +41,18 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Checked for accessibility**: every page now passes an accessibility audit: clear landmarks for screen readers, every switch named after its row, real tabs and clearer focus outlines.",
       ],
       fixed: [
+        "**A save changed in the launcher is the one the game loads**: the editor, an import or a restored copy now also set aside the game's own save file, so an older one never comes back.",
         "**Inazuma Eleven 3 after a kit update**: a new 3DS kit is used right away, instead of the game prepared with the previous one.",
       ],
     },
-    'kitDs-0.1.65': {
+    kitDs: {
       added: [
+        "**Matches without a mouse**: on the European cartridges, the keyboard or a controller now runs, passes, shoots, wins duels, places your players and goes through the screens that asked for the stylus. The mouse still works.",
+        "**Your keys in the game's texts**: dialogues, tutorials and menus name your own keys or controller buttons instead of the stylus, on the French and English cartridges and the Italian Inazuma Eleven.",
+        "**The small screen hides nothing**: in widescreen it moves to the top during dialogues and duels, fades when it has nothing to show, and stays where you put it with the mouse.",
+        "**Text speed** (pause menu › General): as in the game, fast or instant.",
+        "**A save file of its own**: your game is also kept in a readable .iesave file, checked and written safely, with the last 3 saves. The DS .sav is still written next to it.",
+        "**Menus in Portuguese (Brazil) and Polish**: community translations in the pause menu; what is not translated yet shows in English.",
         "**Photo mode (F10)**: the game freezes and you move a free camera around the 3D scene with the mouse, the keyboard or a controller. Contrast, saturation, brightness, vignette and tints (black and white, sepia, warm, cold); the photo is saved as a PNG up to 4 times the 3D resolution.",
         "**Watch the last goal again (G)**: right after a goal, replay the last 10 seconds in slow motion (100, 50 or 25 %), pause it and turn the camera, then the match goes on exactly where it was.",
         "**Match difficulty: Normal, Hard, Expert** (pause menu › General): in Hard and Expert the other team plays smarter without cheating. It presses your ball carrier, marks your forwards, chases loose balls and runs into space, and its players are 10 or 20 % stronger. Normal is the original game. Measured on the French cartridges.",
@@ -61,8 +75,13 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Quick saves**: a quick save that is loaded then saved again is now exactly the same, which makes rewind and replays more reliable.",
       ],
     },
-    'kit3ds-0.1.0': {
+    kit3ds: {
       added: [
+        "**Matches without the touch screen**: run, pass, shoot, time-outs and duels with the keyboard or a controller, with a line that says what each key does.",
+        "**Your keys in the game's texts**: on the English, French and German texts, dialogues and menus show your own keys instead of the stylus.",
+        "**Match difficulty and text speed, as on DS**: Normal, Hard or Expert in 11-on-11 matches, and text at the game's pace, fast or instant.",
+        "**Your save, safer**: the game is also kept in a readable .iesave file; the console's save file stays next to it for the launcher and the editors.",
+        "**Speedrun timer and match statistics, as on DS**.",
         "**Inazuma Eleven 3 on PC, in Preview**: the six European cartridges of Bomb Blast, Lightning Bolt and Team Ogre Attacks! are prepared by the launcher from your own cartridge and play with the same comfort as the DS games.",
         "**The pause menu of the DS games**: the same pages, words and shortcuts as Inazuma Eleven and Inazuma Eleven 2, in six languages: quick saves, rewind, fast-forward up to ×10, auto A, the 3DS controls diagram and the game language (Auto by default).",
         "**A sharper picture**: 3D resolution up to ×4 (with an Auto choice), widescreen with one screen large and the other small on top, edge smoothing, FSR 1, crisp 2D sprites and text, and a second window for the other screen. The game tells you when your PC can't keep up with the chosen resolution.",
@@ -75,7 +94,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
     },
   },
   fr: {
-    'launcher-0.1.34': {
+    launcher: {
       added: [
         "**Inazuma Eleven 3 dans l'Éditeur** : l'onglet Éditeur ouvre les tables d'une cartouche Inazuma Eleven 3 : joueurs, supertechniques, objets et courbes d'expérience. Tu peux renommer un joueur et changer sa courbe de progression, son poste, son élément ou la mention « Fille ». Les changements sont enregistrés dans un mod fait sur ton PC à partir de ta propre cartouche : garde-le, ne le partage pas.",
         "**Éditeur d'Inazuma Eleven 3 : statistiques, supertechniques et équipes** : change les PF, les PT et les sept statistiques d'un joueur au niveau 1 et au niveau 99, et ses quatre supertechniques avec le niveau où il les apprend. Une page Supertechniques change le type, l'élément, la puissance, les PT et le nom d'une technique, et une page Équipes le nom, la formation, les tenues, le capitaine et les numéros d'une équipe.",
@@ -88,6 +107,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Paramètres › Accessibilité** : taille de l'interface de 90 à 150 %, Réduire les animations et Contraste élevé pour le launcher, et à côté les options du jeu : filtres de couleurs pour le daltonisme, taille du menu pause, contraste élevé, moins d'éclairs et « Appuyer au lieu de maintenir ».",
         "**Une nouvelle page « En jeu » dans les Paramètres** : difficulté des matchs (Normal, Difficile, Expert), statistiques de match, ralenti des buts, taille des photos et chrono de speedrun, pour chaque jeu. Paramètres › Commandes reçoit les raccourcis Mode photo (F10) et « Revoir le dernier but » (G).",
         "**Mods de code dans la page Mods** : un mod qui apporte du code porte un badge « </> code » et montre ce qu'il change et ce qu'il demande. Un mod qui ne peut pas tourner sur ton PC dit pourquoi et reste coupé. La première fois que tu en actives un, le launcher te rappelle qu'il fait tourner du code sur ton PC : n'installe que des mods de sources de confiance.",
+        "**Menus en portugais (Brésil) et en polonais** : traduits par des joueurs, crédités dans Paramètres › À propos ; un texte pas encore traduit s'affiche en anglais.",
       ],
       changed: [
         "**Un launcher refait** : l'Accueil montre en grand le titre d'origine de la cartouche avec une seule ligne région · langue, Échap ou B revient en arrière comme l'indique l'aide, chaque page ne montre que les touches qui marchent, et les textes d'aide sont plus courts et plus clairs.",
@@ -96,11 +116,18 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Accessibilité vérifiée** : chaque page passe maintenant un audit d'accessibilité : repères clairs pour les lecteurs d'écran, chaque interrupteur nommé d'après sa ligne, de vrais onglets et un contour de sélection plus net.",
       ],
       fixed: [
+        "**Une sauvegarde changée dans le launcher est bien celle que le jeu charge** : l'éditeur, un import ou une copie remise en place écartent aussi le fichier de sauvegarde du jeu, pour qu'un plus ancien ne revienne jamais.",
         "**Inazuma Eleven 3 après une mise à jour du kit** : un nouveau kit 3DS sert tout de suite, au lieu du jeu préparé avec l'ancien.",
       ],
     },
-    'kitDs-0.1.65': {
+    kitDs: {
       added: [
+        "**Des matchs sans souris** : sur les cartouches européennes, le clavier ou la manette permettent de courir, passer, tirer, gagner les duels, placer tes joueurs et passer les écrans qui demandaient le stylet. La souris marche toujours.",
+        "**Tes touches dans les textes du jeu** : les dialogues, tutoriels et menus nomment tes touches ou tes boutons au lieu du stylet, sur les cartouches françaises et anglaises et sur Inazuma Eleven en italien.",
+        "**Le petit écran ne cache plus rien** : en écran large il monte en haut pendant les dialogues et les duels, s'efface quand il n'a rien à montrer et reste là où tu le places à la souris.",
+        "**Vitesse du texte** (menu pause › Général) : comme dans le jeu, rapide ou instantanée.",
+        "**Une sauvegarde à part entière** : ta partie est aussi gardée dans un fichier .iesave lisible, vérifié et écrit en sécurité, avec les 3 dernières sauvegardes. Le .sav DS est toujours écrit à côté.",
+        "**Menus en portugais (Brésil) et en polonais** : traductions de la communauté dans le menu pause ; ce qui n'est pas encore traduit s'affiche en anglais.",
         "**Mode photo (F10)** : le jeu se fige et tu déplaces une caméra libre autour de la scène 3D, à la souris, au clavier ou à la manette. Contraste, saturation, luminosité, vignettage et teintes (noir et blanc, sépia, chaud, froid) ; la photo est enregistrée en PNG jusqu'à 4 fois la résolution 3D.",
         "**Revoir le dernier but (G)** : juste après un but, revois les 10 dernières secondes au ralenti (100, 50 ou 25 %), mets en pause et tourne la caméra, puis le match reprend exactement où il en était.",
         "**Difficulté des matchs : Normal, Difficile, Expert** (menu pause › Général) : en Difficile et en Expert, l'équipe adverse joue plus intelligemment sans tricher. Elle presse ton porteur du ballon, marque tes attaquants, va chercher les ballons libres et fait des appels dans l'espace, et ses joueurs sont 10 ou 20 % plus forts. Normal est le jeu d'origine. Mesuré sur les cartouches françaises.",
@@ -123,8 +150,13 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Sauvegardes rapides** : une sauvegarde rapide chargée puis sauvegardée de nouveau est maintenant exactement la même, ce qui rend le retour en arrière et les ralentis plus fiables.",
       ],
     },
-    'kit3ds-0.1.0': {
+    kit3ds: {
       added: [
+        "**Des matchs sans écran tactile** : courir, passer, tirer, temps morts et duels au clavier ou à la manette, avec une ligne qui dit ce que fait chaque touche.",
+        "**Tes touches dans les textes du jeu** : sur les textes anglais, français et allemands, les dialogues et menus montrent tes touches au lieu du stylet.",
+        "**Difficulté des matchs et vitesse du texte, comme sur DS** : Normal, Difficile ou Expert dans les matchs à 11, et un texte au rythme du jeu, rapide ou instantané.",
+        "**Ta sauvegarde, plus sûre** : la partie est aussi gardée dans un fichier .iesave lisible ; le fichier de la console reste à côté pour le launcher et les éditeurs.",
+        "**Chrono de speedrun et statistiques de match, comme sur DS**.",
         "**Inazuma Eleven 3 sur PC, en Aperçu** : les six cartouches européennes de Bomb Blast, Lightning Bolt et Team Ogre Attacks! sont préparées par le launcher à partir de ta propre cartouche et se jouent avec le même confort que les jeux DS.",
         "**Le menu pause des jeux DS** : les mêmes pages, les mêmes mots et les mêmes raccourcis qu'Inazuma Eleven et Inazuma Eleven 2, dans les six langues : sauvegardes rapides, retour en arrière, accélération jusqu'à ×10, A automatique, schéma des commandes de la 3DS et langue du jeu (Auto par défaut).",
         "**Une image plus nette** : résolution 3D jusqu'à ×4 (avec un choix Auto), écran large avec un écran en grand et l'autre en petit par-dessus, lissage des contours, FSR 1, sprites 2D et texte nets, et une deuxième fenêtre pour l'autre écran. Le jeu te prévient quand ton PC ne suit pas la résolution choisie.",
@@ -137,7 +169,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
     },
   },
   it: {
-    'launcher-0.1.34': {
+    launcher: {
       added: [
         "**Inazuma Eleven 3 nell'Editor**: la scheda Editor apre le tabelle di una cartuccia di Inazuma Eleven 3: giocatori, supertecniche, oggetti e curve di esperienza. Puoi rinominare un giocatore e cambiarne curva di crescita, ruolo, elemento o il segno \"Ragazza\". Le modifiche vengono salvate in una mod creata sul tuo PC dalla tua cartuccia: tienila, non condividerla.",
         "**Editor di Inazuma Eleven 3: statistiche, supertecniche e squadre**: cambia i PF, i PT e le sette statistiche di un giocatore al livello 1 e al livello 99, e le sue quattro supertecniche con il livello in cui le impara. Una pagina Supertecniche cambia tipo, elemento, potenza, PT e nome di una tecnica, e una pagina Squadre nome, modulo, divise, capitano e numeri di maglia di una squadra.",
@@ -150,6 +182,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Impostazioni › Accessibilità**: dimensione dell'interfaccia dal 90 al 150 %, Riduci animazioni e Contrasto elevato per il launcher, e accanto le opzioni del gioco: filtri colore per il daltonismo, dimensione del menu di pausa, contrasto elevato, meno lampi e \"Premi invece di tenere premuto\".",
         "**Una nuova pagina \"In gioco\" nelle Impostazioni**: difficoltà delle partite (Normale, Difficile, Esperto), statistiche della partita, replay dei gol, dimensione delle foto e timer per speedrun, per ogni gioco. Impostazioni › Comandi riceve le scorciatoie Modalità foto (F10) e \"Rivedi l'ultimo gol\" (G).",
         "**Mod di codice nella pagina Mod**: una mod che porta codice ha un badge \"</> codice\" e mostra cosa cambia e cosa le serve. Una mod che non può funzionare sul tuo PC dice perché e resta disattivata. La prima volta che ne attivi una, il launcher ti ricorda che esegue codice sul tuo PC: installa solo mod da fonti di cui ti fidi.",
+        "**Menu in portoghese (Brasile) e polacco**: tradotti dai giocatori, citati in Impostazioni › Informazioni; un testo non ancora tradotto appare in inglese.",
       ],
       changed: [
         "**Un launcher rifatto**: la Home mostra in grande il titolo originale della cartuccia con una sola riga regione · lingua, Esc o B tornano indietro come dice l'aiuto, ogni pagina mostra solo i tasti che funzionano e i testi d'aiuto sono più brevi e chiari.",
@@ -158,11 +191,18 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Accessibilità verificata**: ogni pagina ora supera un controllo di accessibilità: punti di riferimento chiari per i lettori di schermo, ogni interruttore chiamato come la sua riga, vere schede e un contorno di selezione più netto.",
       ],
       fixed: [
+        "**Un salvataggio cambiato nel launcher è quello che il gioco carica**: l'editor, un'importazione o una copia ripristinata mettono da parte anche il file di salvataggio del gioco, così uno più vecchio non torna più.",
         "**Inazuma Eleven 3 dopo un aggiornamento del kit**: un nuovo kit 3DS viene usato subito, invece del gioco preparato con quello precedente.",
       ],
     },
-    'kitDs-0.1.65': {
+    kitDs: {
       added: [
+        "**Partite senza mouse**: sulle cartucce europee, con tastiera o controller si corre, si passa, si tira, si vincono i duelli, si schierano i giocatori e si superano le schermate che chiedevano lo stilo. Il mouse funziona ancora.",
+        "**I tuoi tasti nei testi del gioco**: dialoghi, tutorial e menu indicano i tuoi tasti o pulsanti al posto dello stilo, sulle cartucce francesi e inglesi e su Inazuma Eleven in italiano.",
+        "**Lo schermo piccolo non copre nulla**: in schermo largo sale in alto durante dialoghi e duelli, svanisce quando non ha niente da mostrare e resta dove lo metti con il mouse.",
+        "**Velocità del testo** (menu di pausa › Generale): come nel gioco, veloce o istantanea.",
+        "**Un file di salvataggio tutto suo**: la partita è salvata anche in un file .iesave leggibile, controllato e scritto in sicurezza, con gli ultimi 3 salvataggi. Il .sav del DS viene ancora scritto accanto.",
+        "**Menu in portoghese (Brasile) e polacco**: traduzioni della comunità nel menu di pausa; ciò che non è ancora tradotto appare in inglese.",
         "**Modalità foto (F10)**: il gioco si ferma e muovi una telecamera libera intorno alla scena 3D con il mouse, la tastiera o il controller. Contrasto, saturazione, luminosità, vignettatura e tinte (bianco e nero, seppia, calda, fredda); la foto viene salvata in PNG fino a 4 volte la risoluzione 3D.",
         "**Rivedi l'ultimo gol (G)**: subito dopo un gol, rivedi gli ultimi 10 secondi al rallentatore (100, 50 o 25 %), metti in pausa e gira la telecamera, poi la partita riprende esattamente da dove era.",
         "**Difficoltà delle partite: Normale, Difficile, Esperto** (menu di pausa › Generale): in Difficile ed Esperto la squadra avversaria gioca in modo più intelligente senza barare. Pressa il tuo portatore di palla, marca i tuoi attaccanti, va a prendere i palloni liberi e si smarca nello spazio, e i suoi giocatori sono più forti del 10 o del 20 %. Normale è il gioco originale. Misurato sulle cartucce francesi.",
@@ -185,8 +225,13 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Salvataggi rapidi**: un salvataggio rapido caricato e poi salvato di nuovo ora è esattamente lo stesso, il che rende più affidabili il riavvolgimento e i replay.",
       ],
     },
-    'kit3ds-0.1.0': {
+    kit3ds: {
       added: [
+        "**Partite senza touch screen**: corsa, passaggi, tiri, time-out e duelli con tastiera o controller, con una riga che dice cosa fa ogni tasto.",
+        "**I tuoi tasti nei testi del gioco**: nei testi inglesi, francesi e tedeschi, dialoghi e menu mostrano i tuoi tasti al posto dello stilo.",
+        "**Difficoltà delle partite e velocità del testo, come su DS**: Normale, Difficile o Esperto nelle partite a 11, e testo al ritmo del gioco, veloce o istantaneo.",
+        "**Il tuo salvataggio, più sicuro**: la partita è salvata anche in un file .iesave leggibile; il file della console resta accanto per il launcher e gli editor.",
+        "**Timer per speedrun e statistiche della partita, come su DS**.",
         "**Inazuma Eleven 3 su PC, in Anteprima**: le sei cartucce europee di Bomb Blast, Lightning Bolt e Team Ogre Attacks! vengono preparate dal launcher a partire dalla tua cartuccia e si giocano con la stessa comodità dei giochi DS.",
         "**Il menu di pausa dei giochi DS**: le stesse pagine, le stesse parole e le stesse scorciatoie di Inazuma Eleven e Inazuma Eleven 2, in sei lingue: salvataggi rapidi, riavvolgimento, avanzamento rapido fino a ×10, A automatica, schema dei comandi del 3DS e lingua del gioco (Auto di base).",
         "**Un'immagine più nitida**: risoluzione 3D fino a ×4 (con una scelta Auto), schermo largo con uno schermo grande e l'altro piccolo sopra, smussatura dei bordi, FSR 1, sprite 2D e testo nitidi, e una seconda finestra per l'altro schermo. Il gioco ti avvisa quando il tuo PC non regge la risoluzione scelta.",
@@ -199,7 +244,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
     },
   },
   ja: {
-    'launcher-0.1.34': {
+    launcher: {
       added: [
         "**イナズマイレブン3がエディターに対応**：エディタータブでイナズマイレブン3のカートリッジのテーブル（選手、必殺技、アイテム、経験値曲線）を開けます。選手の名前、成長タイプ、ポジション、属性、「女子」の印を変更できます。変更はあなたのカートリッジからPC上で作られるModとして保存されます。保管し、共有しないでください。",
         "**イナズマイレブン3のエディター：能力値、必殺技、チーム**：選手のFP、TP、7つの能力値（レベル1とレベル99）と、4つの必殺技および習得レベルを変更できます。「必殺技」ページでは技のタイプ、属性、威力、TP、名前を、「チーム」ページではチーム名、フォーメーション、ユニフォーム、キャプテン、背番号を変更できます。",
@@ -212,6 +257,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**設定 › アクセシビリティ**：ランチャーの表示サイズ（90〜150 %）、「動きを減らす」と「ハイコントラスト」に加え、ゲーム側のオプション（色覚サポートのカラーフィルター、ポーズメニューのサイズ、ハイコントラスト、フラッシュの軽減、「長押しの代わりに押す」）も並びました。",
         "**設定に新しい「ゲーム内」ページ**：試合の難易度（ノーマル、ハード、エキスパート）、試合の統計、ゴールのリプレイ、写真のサイズ、スピードランタイマーをゲームごとに設定できます。設定 › 操作には「フォトモード」（F10）と「最後のゴールをもう一度見る」（G）のショートカットが加わりました。",
         "**ModページでコードModに対応**：コードを含むModには「</> コード」バッジが付き、何を変更し何が必要かが表示されます。お使いのPCで動かせないModは理由を表示し、オフのままになります。初めて有効にするときは、PC上でコードを実行することが表示されます。信頼できる入手元のModだけをインストールしてください。",
+        "**ポルトガル語（ブラジル）とポーランド語のメニュー**：プレイヤーによる翻訳で、設定›このアプリについてにクレジットがあります。未翻訳の文は英語で表示されます。",
       ],
       changed: [
         "**新しくなったランチャー**：ホームにカートリッジの元のタイトルを大きく、地域 · 言語を1行で表示し、EscまたはBはヒントどおりに戻り、各ページには使えるキーだけを表示し、ヘルプの文章は短くわかりやすくなりました。",
@@ -220,11 +266,18 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**アクセシビリティを確認済み**：すべてのページがアクセシビリティ監査に合格しました。スクリーンリーダー向けのわかりやすい構造、行の名前が付いたスイッチ、本物のタブ、見やすいフォーカス枠。",
       ],
       fixed: [
+        "**ランチャーで変えたセーブがそのまま読み込まれる**：エディターでの編集、インポート、バックアップの復元では、ゲーム独自のセーブファイルもよけるので、古い内容が戻ることはありません。",
         "**キット更新後のイナズマイレブン3**：新しい3DSキットがすぐに使われ、前のキットで準備したゲームが残らなくなりました。",
       ],
     },
-    'kitDs-0.1.65': {
+    kitDs: {
       added: [
+        "**マウスなしで試合**：欧州版カートリッジでは、キーボードやコントローラーで走る、パス、シュート、勝負、配置、タッチペンが必要だった画面の操作ができます。マウスも使えます。",
+        "**ゲーム内の文章が自分のキー表示に**：フランス版と英語版、イタリア版の初代イナズマイレブンでは、会話、チュートリアル、メニューがタッチペンの代わりに自分のキーやボタンを示します。",
+        "**小画面が何も隠さない**：ワイド画面では会話や勝負の間は上に移り、映すものがないときは消え、マウスで置いた場所はそのまま保たれます。",
+        "**テキスト速度**（ポーズメニュー›全般）：ゲーム本来、速い、一括。",
+        "**専用のセーブファイル**：進行は読みやすい.iesaveファイルにも安全に保存され、直近3回分が残ります。DSの.savも今までどおり隣に書き出されます。",
+        "**ポルトガル語（ブラジル）とポーランド語のメニュー**：ポーズメニューのコミュニティ翻訳。未翻訳の部分は英語で表示されます。",
         "**フォトモード（F10）**：ゲームが止まり、マウス、キーボード、コントローラーで3Dシーンの周りを自由カメラで動けます。コントラスト、彩度、明るさ、周辺減光、色調（白黒、セピア、暖色、寒色）を調整でき、写真は3D解像度の最大4倍のPNGで保存されます。",
         "**最後のゴールをもう一度見る（G）**：ゴールの直後に、直前の10秒間をスローモーション（100、50、25 %）で再生し、一時停止やカメラの回転もできます。その後、試合はそのままの状態から続きます。",
         "**試合の難易度：ノーマル、ハード、エキスパート**（ポーズメニュー › 全般）：ハードとエキスパートでは、相手チームがズルをせずに賢くプレーします。ボールを持つ選手にプレスをかけ、フォワードをマークし、こぼれ球を追い、スペースへ走り込みます。選手の能力も10 %または20 %上がります。ノーマルは元のゲームのままです。フランス版カートリッジで計測しました。",
@@ -247,8 +300,13 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**クイックセーブ**：読み込んでからもう一度保存したクイックセーブが、元とまったく同じになりました。巻き戻しとリプレイがより確実になります。",
       ],
     },
-    'kit3ds-0.1.0': {
+    kit3ds: {
       added: [
+        "**タッチ画面なしで試合**：走る、パス、シュート、タイム、勝負をキーボードやコントローラーで。各キーの働きは画面の一行で分かります。",
+        "**ゲーム内の文章が自分のキー表示に**：英語・フランス語・ドイツ語のテキストで、会話やメニューがタッチペンの代わりに自分のキーを示します。",
+        "**試合の難易度とテキスト速度もDS版と同じ**：11人の試合でノーマル、ハード、エキスパート。テキストはゲーム本来、速い、一括。",
+        "**より安全なセーブ**：進行は読みやすい.iesaveファイルにも保存され、本体のセーブファイルはランチャーとエディター用に隣に残ります。",
+        "**スピードランタイマーと試合の統計もDS版と同じ**。",
         "**イナズマイレブン3がPCで、プレビュー版**：Bomb Blast、Lightning Bolt、Team Ogre Attacks!のヨーロッパ版カートリッジ6本を、ランチャーがあなたのカートリッジから準備します。DSのゲームと同じ快適さで遊べます。",
         "**DSのゲームと同じポーズメニュー**：イナズマイレブン、イナズマイレブン2と同じページ、用語、ショートカットを6言語で。クイックセーブ、巻き戻し、最大×10の早送り、自動A、3DSの操作図、ゲームの言語（初期設定は自動）。",
         "**よりくっきりした映像**：3D解像度は最大×4（自動も選べます）、片方の画面を大きく、もう片方を小さく重ねるワイド画面、エッジのスムージング、FSR 1、くっきりした2Dスプライトと文字、もう一方の画面用の2つ目のウィンドウ。選んだ解像度にPCが追いつかないときはゲームがお知らせします。",
@@ -261,7 +319,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
     },
   },
   es: {
-    'launcher-0.1.34': {
+    launcher: {
       added: [
         "**Inazuma Eleven 3 en el Editor**: la pestaña Editor abre las tablas de un cartucho de Inazuma Eleven 3: jugadores, supertécnicas, objetos y curvas de experiencia. Puedes cambiar el nombre de un jugador y su curva de crecimiento, posición, elemento o la marca \"Chica\". Los cambios se guardan en un mod creado en tu PC a partir de tu propio cartucho: guárdalo, no lo compartas.",
         "**Editor de Inazuma Eleven 3: estadísticas, supertécnicas y equipos**: cambia los PE, los PT y las siete estadísticas de un jugador en el nivel 1 y el nivel 99, y sus cuatro supertécnicas con el nivel en que las aprende. Una página Supertécnicas cambia el tipo, el elemento, la potencia, los PT y el nombre de una técnica, y una página Equipos el nombre, la formación, las equipaciones, el capitán y los dorsales de un equipo.",
@@ -274,6 +332,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Ajustes › Accesibilidad**: tamaño de la interfaz del 90 al 150 %, Reducir movimiento y Alto contraste para el lanzador, y al lado las opciones del juego: filtros de color para el daltonismo, tamaño del menú de pausa, alto contraste, menos destellos y \"Pulsar en vez de mantener\".",
         "**Una nueva página \"En el juego\" en Ajustes**: dificultad de los partidos (Normal, Difícil, Experto), estadísticas del partido, repetición de goles, tamaño de las fotos y cronómetro de speedrun, para cada juego. Ajustes › Controles recibe los atajos Modo foto (F10) y \"Ver de nuevo el último gol\" (G).",
         "**Mods de código en la página Mods**: un mod que trae código lleva una insignia \"</> código\" y muestra qué cambia y qué necesita. Un mod que no puede funcionar en tu PC dice por qué y se queda desactivado. La primera vez que activas uno, el lanzador te recuerda que ejecuta código en tu PC: instala solo mods de fuentes de confianza.",
+        "**Menús en portugués (Brasil) y polaco**: traducidos por jugadores, que aparecen en Ajustes › Acerca de; un texto aún sin traducir se ve en inglés.",
       ],
       changed: [
         "**Un lanzador renovado**: el Inicio muestra en grande el título original del cartucho con una sola línea región · idioma, Esc o B vuelven atrás como indica la ayuda, cada página solo muestra las teclas que funcionan y los textos de ayuda son más cortos y claros.",
@@ -282,11 +341,18 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Accesibilidad comprobada**: cada página supera ahora una auditoría de accesibilidad: puntos de referencia claros para los lectores de pantalla, cada interruptor con el nombre de su fila, pestañas de verdad y un contorno de selección más claro.",
       ],
       fixed: [
+        "**Una partida cambiada en el lanzador es la que carga el juego**: el editor, una importación o una copia restaurada apartan también el archivo de guardado del juego, para que nunca vuelva uno antiguo.",
         "**Inazuma Eleven 3 tras actualizar el kit**: un kit de 3DS nuevo se usa enseguida, en lugar del juego preparado con el anterior.",
       ],
     },
-    'kitDs-0.1.65': {
+    kitDs: {
       added: [
+        "**Partidos sin ratón**: en los cartuchos europeos, con el teclado o el mando se corre, se pasa, se chuta, se ganan duelos, se coloca a los jugadores y se avanza en las pantallas que pedían el lápiz táctil. El ratón sigue funcionando.",
+        "**Tus teclas en los textos del juego**: diálogos, tutoriales y menús nombran tus teclas o botones en lugar del lápiz táctil, en los cartuchos franceses e ingleses y en Inazuma Eleven en italiano.",
+        "**La pantalla pequeña no tapa nada**: en panorámico sube arriba durante diálogos y duelos, se desvanece cuando no tiene nada que mostrar y se queda donde la pongas con el ratón.",
+        "**Velocidad del texto** (menú de pausa › General): como en el juego, rápida o instantánea.",
+        "**Un archivo de guardado propio**: la partida también se guarda en un archivo .iesave legible, verificado y escrito con seguridad, con las 3 últimas partidas. El .sav de DS se sigue escribiendo al lado.",
+        "**Menús en portugués (Brasil) y polaco**: traducciones de la comunidad en el menú de pausa; lo que aún no está traducido se ve en inglés.",
         "**Modo foto (F10)**: el juego se congela y mueves una cámara libre alrededor de la escena 3D con el ratón, el teclado o el mando. Contraste, saturación, brillo, viñeta y tonos (blanco y negro, sepia, cálido, frío); la foto se guarda en PNG hasta 4 veces la resolución 3D.",
         "**Ver de nuevo el último gol (G)**: justo después de un gol, repite los últimos 10 segundos a cámara lenta (100, 50 o 25 %), pausa y gira la cámara, y luego el partido sigue exactamente donde estaba.",
         "**Dificultad de los partidos: Normal, Difícil, Experto** (menú de pausa › General): en Difícil y Experto el equipo rival juega con más cabeza sin hacer trampas. Presiona a tu jugador con el balón, marca a tus delanteros, va a por los balones sueltos y se desmarca al espacio, y sus jugadores son un 10 o un 20 % más fuertes. Normal es el juego original. Medido en los cartuchos franceses.",
@@ -309,8 +375,13 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Guardados rápidos**: un guardado rápido cargado y vuelto a guardar es ahora exactamente igual, lo que hace más fiables el rebobinado y las repeticiones.",
       ],
     },
-    'kit3ds-0.1.0': {
+    kit3ds: {
       added: [
+        "**Partidos sin pantalla táctil**: correr, pasar, chutar, tiempos muertos y duelos con el teclado o el mando, con una línea que dice qué hace cada tecla.",
+        "**Tus teclas en los textos del juego**: en los textos en inglés, francés y alemán, diálogos y menús muestran tus teclas en lugar del lápiz táctil.",
+        "**Dificultad de los partidos y velocidad del texto, como en DS**: Normal, Difícil o Experto en los partidos de 11, y texto al ritmo del juego, rápido o instantáneo.",
+        "**Tu partida, más segura**: también se guarda en un archivo .iesave legible; el archivo de la consola queda al lado para el lanzador y los editores.",
+        "**Cronómetro de speedrun y estadísticas del partido, como en DS**.",
         "**Inazuma Eleven 3 en PC, en Vista previa**: el lanzador prepara los seis cartuchos europeos de Bomb Blast, Lightning Bolt y Team Ogre Attacks! a partir de tu propio cartucho, y se juegan con la misma comodidad que los juegos de DS.",
         "**El menú de pausa de los juegos de DS**: las mismas páginas, palabras y atajos que Inazuma Eleven e Inazuma Eleven 2, en seis idiomas: guardados rápidos, rebobinado, avance rápido hasta ×10, A automática, esquema de los controles de la 3DS e idioma del juego (Auto por defecto).",
         "**Una imagen más nítida**: resolución 3D hasta ×4 (con una opción Auto), pantalla panorámica con una pantalla grande y la otra pequeña encima, suavizado de bordes, FSR 1, sprites 2D y texto nítidos, y una segunda ventana para la otra pantalla. El juego te avisa cuando tu PC no puede con la resolución elegida.",
@@ -323,7 +394,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
     },
   },
   de: {
-    'launcher-0.1.34': {
+    launcher: {
       added: [
         "**Inazuma Eleven 3 im Editor**: Der Editor-Tab öffnet die Tabellen eines Inazuma-Eleven-3-Moduls: Spieler, Spezialtechniken, Gegenstände und Erfahrungskurven. Du kannst Spieler umbenennen und ihre Wachstumskurve, Position, ihr Element oder die Markierung „Mädchen“ ändern. Die Änderungen werden als Mod gespeichert, die auf deinem PC aus deinem eigenen Modul entsteht: Behalte sie, teile sie nicht.",
         "**Editor von Inazuma Eleven 3: Werte, Spezialtechniken und Teams**: Ändere die FP, die TP und die sieben Werte eines Spielers auf Stufe 1 und Stufe 99 sowie seine vier Spezialtechniken mit der Stufe, auf der er sie lernt. Eine Seite „Spezialtechniken“ ändert Typ, Element, Stärke, TP und Namen einer Technik, eine Seite „Teams“ Namen, Formation, Trikots, Kapitän und Rückennummern eines Teams.",
@@ -336,6 +407,7 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Einstellungen › Barrierefreiheit**: Oberflächengröße von 90 bis 150 %, „Bewegung reduzieren“ und „Hoher Kontrast“ für den Launcher, daneben die Optionen des Spiels: Farbfilter bei Farbenblindheit, Größe des Pausenmenüs, hoher Kontrast, weniger Blitze und „Drücken statt halten“.",
         "**Eine neue Seite „Im Spiel“ in den Einstellungen**: Spielschwierigkeit (Normal, Schwer, Experte), Spielstatistiken, die Torwiederholung, die Fotogröße und der Speedrun-Timer, für jedes Spiel. Einstellungen › Steuerung erhält die Kurzbefehle Fotomodus (F10) und „Letztes Tor nochmal ansehen“ (G).",
         "**Code-Mods auf der Mods-Seite**: Eine Mod, die Code mitbringt, trägt ein Abzeichen „</> Code“ und zeigt, was sie ändert und was sie braucht. Eine Mod, die auf deinem PC nicht laufen kann, sagt warum und bleibt aus. Wenn du zum ersten Mal eine einschaltest, erinnert dich der Launcher daran, dass sie Code auf deinem PC ausführt: Installiere nur Mods aus Quellen, denen du vertraust.",
+        "**Menüs auf Portugiesisch (Brasilien) und Polnisch**: von Spielern übersetzt und unter Einstellungen › Über genannt; noch nicht Übersetztes erscheint auf Englisch.",
       ],
       changed: [
         "**Ein überarbeiteter Launcher**: Die Seite „Start“ zeigt groß den Originaltitel des Moduls mit einer einzigen Zeile Region · Sprache, Esc oder B geht wie angezeigt zurück, jede Seite zeigt nur die Tasten, die funktionieren, und die Hilfetexte sind kürzer und klarer.",
@@ -344,11 +416,18 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Auf Barrierefreiheit geprüft**: Jede Seite besteht jetzt eine Barrierefreiheitsprüfung: klare Orientierungspunkte für Screenreader, jeder Schalter nach seiner Zeile benannt, echte Tabs und deutlichere Fokusrahmen.",
       ],
       fixed: [
+        "**Ein im Launcher geänderter Spielstand ist der, den das Spiel lädt**: Editor, Import oder wiederhergestellte Kopie legen auch die eigene Speicherdatei des Spiels beiseite, sodass nie ein älterer Stand zurückkommt.",
         "**Inazuma Eleven 3 nach einem Kit-Update**: Ein neues 3DS-Kit wird sofort benutzt, statt des mit dem alten vorbereiteten Spiels.",
       ],
     },
-    'kitDs-0.1.65': {
+    kitDs: {
       added: [
+        "**Spiele ohne Maus**: Auf den europäischen Modulen läufst, passt und schießt du mit Tastatur oder Controller, gewinnst Duelle, stellst deine Spieler auf und kommst durch die Bildschirme, die den Stylus verlangten. Die Maus geht weiterhin.",
+        "**Deine Tasten in den Spieltexten**: Dialoge, Tutorials und Menüs nennen auf den französischen und englischen Modulen und im italienischen Inazuma Eleven deine Tasten statt des Stylus.",
+        "**Der kleine Bildschirm verdeckt nichts**: Im Breitbild rückt er bei Dialogen und Duellen nach oben, blendet sich aus, wenn er nichts zu zeigen hat, und bleibt, wo du ihn mit der Maus hinsetzt.",
+        "**Textgeschwindigkeit** (Pausenmenü › Allgemein): wie im Spiel, schnell oder sofort.",
+        "**Eine eigene Speicherdatei**: Dein Spielstand liegt zusätzlich in einer lesbaren, geprüften und sicher geschriebenen .iesave-Datei mit den letzten 3 Ständen. Die DS-.sav wird weiterhin daneben geschrieben.",
+        "**Menüs auf Portugiesisch (Brasilien) und Polnisch**: Übersetzungen der Community im Pausenmenü; noch nicht Übersetztes erscheint auf Englisch.",
         "**Fotomodus (F10)**: Das Spiel hält an, und du bewegst eine freie Kamera mit Maus, Tastatur oder Controller um die 3D-Szene. Kontrast, Sättigung, Helligkeit, Vignette und Farbtöne (Schwarzweiß, Sepia, warm, kalt); das Foto wird als PNG mit bis zur 4-fachen 3D-Auflösung gespeichert.",
         "**Letztes Tor nochmal ansehen (G)**: Direkt nach einem Tor siehst du die letzten 10 Sekunden in Zeitlupe (100, 50 oder 25 %), kannst pausieren und die Kamera drehen, dann geht das Spiel genau dort weiter, wo es war.",
         "**Spielschwierigkeit: Normal, Schwer, Experte** (Pausenmenü › Allgemein): Auf Schwer und Experte spielt das gegnerische Team klüger, ohne zu schummeln. Es setzt deinen Ballführer unter Druck, deckt deine Stürmer, holt sich freie Bälle und läuft sich frei, und seine Spieler sind 10 oder 20 % stärker. Normal ist das Originalspiel. Gemessen mit den französischen Modulen.",
@@ -371,8 +450,13 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
         "**Schnellspeicherungen**: Eine geladene und erneut gespeicherte Schnellspeicherung ist jetzt genau gleich, was Zurückspulen und Wiederholungen zuverlässiger macht.",
       ],
     },
-    'kit3ds-0.1.0': {
+    kit3ds: {
       added: [
+        "**Spiele ohne Touchscreen**: Laufen, Passen, Schießen, Auszeiten und Duelle mit Tastatur oder Controller, mit einer Zeile, die jede Taste erklärt.",
+        "**Deine Tasten in den Spieltexten**: In den englischen, französischen und deutschen Texten zeigen Dialoge und Menüs deine Tasten statt des Stylus.",
+        "**Spielschwierigkeit und Textgeschwindigkeit wie auf DS**: Normal, Schwer oder Experte in 11-gegen-11-Spielen, Text im Spieltempo, schnell oder sofort.",
+        "**Dein Spielstand, sicherer**: Er liegt zusätzlich in einer lesbaren .iesave-Datei; die Datei der Konsole bleibt für Launcher und Editoren daneben.",
+        "**Speedrun-Timer und Spielstatistiken wie auf DS**.",
         "**Inazuma Eleven 3 auf dem PC, als Vorschau**: Der Launcher bereitet die sechs europäischen Module von Bomb Blast, Lightning Bolt und Team Ogre Attacks! aus deinem eigenen Modul vor, und sie spielen sich so bequem wie die DS-Spiele.",
         "**Das Pausenmenü der DS-Spiele**: dieselben Seiten, Wörter und Kurzbefehle wie Inazuma Eleven und Inazuma Eleven 2, in sechs Sprachen: Schnellspeicherungen, Zurückspulen, Vorspulen bis ×10, Auto-A, das Steuerungsschema des 3DS und die Spielsprache (standardmäßig Auto).",
         "**Ein schärferes Bild**: 3D-Auflösung bis ×4 (mit einer Auto-Wahl), Breitbild mit einem großen Bildschirm und dem anderen klein darüber, Kantenglättung, FSR 1, scharfe 2D-Sprites und Texte und ein zweites Fenster für den anderen Bildschirm. Das Spiel sagt dir, wenn dein PC mit der gewählten Auflösung nicht mitkommt.",
@@ -384,4 +468,12 @@ export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
       ],
     },
   },
+};
+
+// Marked pure, so that a build without the next release drops all of these notes.
+const byId = (lang: Lang): ReleaseNotes =>
+  Object.fromEntries(DRAFT_RELEASES.map((r) => [r.id, NOTES[lang][r.product]]));
+
+export const DRAFT_NOTES: Record<Lang, ReleaseNotes> = {
+  en: /* @__PURE__ */ byId('en'), fr: /* @__PURE__ */ byId('fr'), it: /* @__PURE__ */ byId('it'), ja: /* @__PURE__ */ byId('ja'), es: /* @__PURE__ */ byId('es'), de: /* @__PURE__ */ byId('de'),
 };

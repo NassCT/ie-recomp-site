@@ -1,6 +1,7 @@
 // Language-independent data: languages, pages, links, cartridges and the icons of each list.
 // The texts live in src/i18n; lists here and there are matched by position.
 import type { IconName } from '../components/Icon.tsx';
+import { IE3_SHOWN } from './next-release.ts';
 
 export const LANGS = ['en', 'fr', 'it', 'ja', 'es', 'de'] as const;
 export type Lang = (typeof LANGS)[number];
@@ -144,17 +145,20 @@ export const GAMES: readonly Game[] = [
     ],
   },
   {
-    id: 'ie3', name: 'Inazuma Eleven 3', platform: '3ds', status: 'dev',
+    id: 'ie3', name: 'Inazuma Eleven 3', platform: '3ds', status: IE3_SHOWN ? 'playable' : 'dev',
     cartridges: [
-      c('AXGP', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'fr', 'de'], 'soon', 'ie3First'),
-      c('AXGZ', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'es', 'it'], 'soon', 'ie3First'),
-      c('AXBP', 'Bomb Blast', 'bomb', 'EU', ['en', 'fr', 'de'], 'soon', 'ie3Next'),
-      c('AXBZ', 'Bomb Blast', 'bomb', 'EU', ['en', 'es', 'it'], 'soon', 'ie3Next'),
-      c('AXSP', 'Lightning Bolt', 'spark', 'EU', ['en', 'fr', 'de'], 'soon', 'ie3Next'),
-      c('AXSZ', 'Lightning Bolt', 'spark', 'EU', ['en', 'es', 'it'], 'soon', 'ie3Next'),
+      c('AXGP', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'preview' : 'soon', 'ie3First'),
+      c('AXGZ', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'preview' : 'soon', 'ie3First'),
+      c('AXBP', 'Bomb Blast', 'bomb', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'preview' : 'soon', 'ie3Next'),
+      c('AXBZ', 'Bomb Blast', 'bomb', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'preview' : 'soon', 'ie3Next'),
+      c('AXSP', 'Lightning Bolt', 'spark', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'preview' : 'soon', 'ie3Next'),
+      c('AXSZ', 'Lightning Bolt', 'spark', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'preview' : 'soon', 'ie3Next'),
     ],
   },
 ];
+
+/** Colour of a game's status: green only once one of its cartridges is fully playable. */
+export const gameKind = (g: Game): 'ok' | 'dev' => (g.cartridges.some((x) => x.state === 'playable') ? 'ok' : 'dev');
 
 // ---------------------------------------------------------------- icons of the text lists
 

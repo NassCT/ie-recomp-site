@@ -3,12 +3,15 @@ import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
 import { fill } from '../i18n/index.ts';
 import { GAMES, LINKS, type Cartridge, type State } from '../data/site.ts';
-import { SHOW_DRAFTS, latestVersion } from '../data/releases.ts';
-import { FeatureTableDraft } from '../components/Drafts.tsx';
+import { latestVersion } from '../data/releases.ts';
+import { FeatureTable } from '../components/NextRelease.tsx';
+import { DESKTOP_SHOWN } from '../data/next-release.ts';
 
 const STATES: State[] = ['playable', 'preview', 'soon'];
 const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 const ALL: Cartridge[] = GAMES.flatMap((g) => g.cartridges);
+// Only the statuses some cartridge has.
+const USED = STATES.filter((s) => ALL.some((x) => x.state === s));
 
 function Row({ cart }: { cart: Cartridge }) {
   const { t } = useSite();
@@ -41,7 +44,7 @@ export function Compat() {
       <section className="sec sec-tight">
         <div className="wrap">
           <ul className="compat-sum" aria-label={c.legendH}>
-            {STATES.map((s) => (
+            {USED.map((s) => (
               <li key={s}>
                 <Pill kind={stateKind(s)}>{t.games.states[s]}</Pill>
                 <b>{ALL.filter((x) => x.state === s).length}</b>
@@ -71,13 +74,13 @@ export function Compat() {
         </div>
       </section>
 
-      {SHOW_DRAFTS && <FeatureTableDraft />}
+      {DESKTOP_SHOWN && <FeatureTable />}
 
       <section className="sec" aria-labelledby="h-legend">
         <div className="wrap">
           <div className="sec-head"><h2 id="h-legend">{c.legendH}</h2></div>
           <ul className="grid grid-3">
-            {STATES.map((s) => (
+            {USED.map((s) => (
               <li key={s} className="card">
                 <div className="row"><Pill kind={stateKind(s)}>{t.games.states[s]}</Pill></div>
                 <p>{c.legend[s]}</p>

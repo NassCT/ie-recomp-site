@@ -16,6 +16,8 @@ const ALLOWED_HOSTS = new Set([
 ]);
 const FORBIDDEN_WORDS = /\b(claude|anthropic|chatgpt|openai|copilot|gemini)\b/i;
 
+const UNANNOUNCED = /multiplayer|multijoueur|multigioc|multijugador|mehrspieler|マルチプレイ|\bROMs?\b|free download/i;
+
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);
 
@@ -99,6 +101,9 @@ for (const lang of LANGS) {
     if (!body.includes('id="main"')) err(`${where}: no <main id="main">`);
     if (!body.includes('class="skip"')) err(`${where}: no skip link`);
     if (FORBIDDEN_WORDS.test(doc)) err(`${where}: names an assistant or tool`);
+    // Online play is private until it is announced; game files are never named as something to get.
+    const word = doc.match(UNANNOUNCED)?.[0];
+    if (word) err(`${where}: says "${word}"`);
   }
 }
 
@@ -151,17 +156,32 @@ if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap)) err('sitemap.xml has
 for (const f of ['404.html', 'llms.txt', 'og.jpg', ...LANGS.map((l) => `og-${l}.jpg`), 'favicon.svg', '.nojekyll']) {
   if (!(await exists(join(dist, f)))) err(`missing ${f}`);
 }
-// Unreleased notes (src/data/drafts.ts) never reach a normal build.
-if (process.env.SHOW_DRAFTS !== '1') {
+// Nothing of the next release reaches a build while its switch is off (src/data/next-release.ts),
+// and it is all there once the switch is on.
+{
+  const { shownParts } = await import('../src/data/next-release.ts');
   const { DRAFT_RELEASES } = await import('../src/data/drafts.ts');
   const { DRAFT_PAGES, NATIVE_MODS_EXAMPLES } = await import('../src/data/drafts-pages.ts');
-  // Texts only the draft page sections have: none may reach a normal build.
-  const draftMarkers = [NATIVE_MODS_EXAMPLES, DRAFT_PAGES.en.codeMods.warnP, DRAFT_PAGES.en.features.lead];
+  const { default: next } = await import('../src/i18n/next/en.ts');
+  const shown = shownParts(process.env);
+  // Texts only the next release has, without quotes or apostrophes (HTML escapes them).
+  const ie3Next = next.ie3 as unknown as { home: { ie3: { h: string } } };
+  const desktopNext = next.desktop as unknown as { home: { features: { 6: { text: string } } } };
+  const markers = {
+    desktop: [
+      NATIVE_MODS_EXAMPLES, DRAFT_PAGES.en.features.lead, DRAFT_PAGES.en.whatsNew.items[0].title, desktopNext.home.features[6].text,
+      ...DRAFT_RELEASES.filter((r) => r.product !== 'kit3ds').map((r) => `id="${r.id}"`),
+    ],
+    ie3: [ie3Next.home.ie3.h, ...DRAFT_RELEASES.filter((r) => r.product === 'kit3ds').map((r) => `id="${r.id}"`)],
+  };
   const files = [...(await htmlFiles(dist)), ...(await readdir(join(dist, 'assets'))).map((f) => join(dist, 'assets', f))];
-  for (const file of files) {
-    const text = await readFile(file, 'utf8');
-    for (const r of DRAFT_RELEASES) if (text.includes(r.id)) err(`${file.slice(dist.length)}: contains the draft ${r.id}`);
-    for (const marker of draftMarkers) if (text.includes(marker)) err(`${file.slice(dist.length)}: contains a draft page text (${marker})`);
+  const texts = await Promise.all(files.map(async (f) => [f.slice(dist.length), await readFile(f, 'utf8')] as const));
+  for (const part of ['desktop', 'ie3'] as const) {
+    for (const marker of markers[part]) {
+      const found = texts.find(([, text]) => text.includes(marker));
+      if (!shown[part] && found) err(`${found[0]}: contains a text of the next release, switched off (${marker})`);
+      if (shown[part] && !found) err(`switch ${part} is on but no page has: ${marker}`);
+    }
   }
 }
 const notFound = await readFile(join(dist, '404.html'), 'utf8');

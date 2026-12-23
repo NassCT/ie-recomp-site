@@ -36,7 +36,7 @@ const fr: Dict = {
     "colResources": "Ressources",
     "colCommunity": "Communauté",
     "disclaimer": "IE Recomp est un projet de fans non officiel de NassCT et ses contributeurs (licence MIT). Inazuma Eleven est une marque de LEVEL-5 Inc. Nintendo DS et Nintendo 3DS sont des marques de Nintendo. Sans lien avec LEVEL-5 ni Nintendo. Aucune donnée de jeu incluse.",
-    "mitBadge": "Open source MIT · Zéro ROM",
+    "mitBadge": "Open source MIT · Zéro donnée de jeu",
     "githubLauncher": "Launcher sur GitHub",
     "githubEngine": "Moteur DS (MIT)",
     "githubEngine3ds": "Moteur 3DS (MIT)"
@@ -178,7 +178,7 @@ const fr: Dict = {
       },
       {
         "title": "100 % local et open source",
-        "text": "Zéro ROM, zéro clé, zéro télémétrie, sans publicité et sans compte requis en solo. Code ouvert sous licence MIT."
+        "text": "Zéro fichier de jeu, zéro clé, zéro télémétrie, sans publicité et sans compte requis en solo. Code ouvert sous licence MIT."
       }
     ],
     "howH": "Comment fonctionne la recompilation statique",
@@ -276,14 +276,14 @@ const fr: Dict = {
       {
         "subtitle": "6 cartouches Nintendo 3DS européennes · Team Ogre Attacks! d'abord",
         "status": "Aperçu (en développement)",
-        "summary": "Tourne sur ie-recomp-engine-3ds, notre moteur MIT pour Nintendo 3DS. Pas encore publié : Team Ogre Attacks! arrive d'abord en aperçu, puis Bomb Blast et Lightning Bolt. Il te faut un dump .3ds / .cci déchiffré de ta propre cartouche européenne. L'aperçu apporte une 3D HD nette (×2 / ×4), l'écran large (supertechniques comprises), un son sans clic, 20 succès, la présence Discord et le résumé de tes sauvegardes dans le launcher.",
+        "summary": "Tourne sur ie-recomp-engine-3ds, notre moteur MIT pour Nintendo 3DS. Pas encore publié : Team Ogre Attacks! arrive d'abord en aperçu, puis Bomb Blast et Lightning Bolt. Il te faut un dump .3ds / .cci déchiffré de ta propre cartouche européenne. L'aperçu apporte une 3D HD nette (×2 / ×4), l'écran large (supertechniques comprises), un son sans clic, 32 succès, la présence Discord et le résumé de tes sauvegardes dans le launcher.",
         "features": [
           "3D HD ×2 / ×4",
           "Écran large 16:9 / 21:9",
           "Son sans clic",
-          "20 succès",
+          "32 succès",
           "Présence Discord",
-          "Vulkan · Direct3D 11 · OpenGL · Metal"
+          "Vulkan · Metal"
         ]
       }
     ],
@@ -350,12 +350,12 @@ const fr: Dict = {
         "◐ Net ×2 / ×4",
         "○ Prévu (lecture ina3*.dat)",
         "○ Prévu (textures HD)",
-        "◐ 20 (335 pts)",
+        "◐ 32 (585 pts)",
         "Aperçu (en développement)"
       ]
     ],
     "roadmapH": "À l'horizon (en développement, non publié)",
-    "roadmapP": "Au-delà des versions PC DS et 3DS, nous préparons des sauvegardes cloud chiffrées en option (3 sauvegardes par jeu), un mode Multijoueur en ligne pour Inazuma Eleven 1, et une appli Android unique chargeant des modules de jeu. Rien de tout cela n'est encore ouvert : suis l'avancement sur Discord et GitHub.",
+    "roadmapP": "Au-delà des versions PC DS et 3DS, nous préparons des sauvegardes cloud chiffrées en option (3 sauvegardes par jeu) et une appli Android unique chargeant des modules de jeu. Rien de tout cela n'est encore ouvert : suis l'avancement sur Discord et GitHub.",
     "states": {
       "playable": "Jouable",
       "preview": "Aperçu",
@@ -420,7 +420,7 @@ const fr: Dict = {
   },
   "download": {
     "h1": "Télécharger IE Recomp",
-    "lead": "Télécharge toujours IE Recomp uniquement depuis notre page officielle GitHub Releases, nos dépôts GitHub ou les catalogues communautaires reconnus. Nous ne publions jamais de lien direct vers un fichier exécutable ni aucune ROM.",
+    "lead": "Télécharge toujours IE Recomp uniquement depuis notre page officielle GitHub Releases, nos dépôts GitHub ou les catalogues communautaires reconnus. Nous ne publions jamais de lien direct vers un fichier exécutable ni aucun fichier de jeu.",
     "currentNote": "Version publiée actuelle : Launcher v{version} (la page GitHub Releases propose toujours la dernière version stable).",
     "platforms": [
       {
@@ -491,11 +491,11 @@ const fr: Dict = {
       },
       {
         "title": "SignPath Foundation",
-        "text": "Chaîne de signature open source Windows directement sur les serveurs GitHub."
+        "text": "La signature des fichiers Windows est demandée à la SignPath Foundation. Tant qu'elle n'est pas acceptée, les fichiers Windows ne sont pas signés."
       },
       {
         "title": "Ta propre cartouche",
-        "text": "Zéro fichier de jeu, zéro clé de déchiffrement et aucun téléchargement de ROM."
+        "text": "Zéro fichier de jeu, zéro clé de déchiffrement et aucun téléchargement de jeu."
       }
     ],
     "cartridgeTitle": "Utilise ta propre copie de cartouche",
@@ -540,7 +540,7 @@ const fr: Dict = {
           "La résolution 3D démarre à ×2 (512 × 384) et monte jusqu'à ×10 (2560 × 1920) ou en mode Auto.",
           "L'écran large est sur Auto par défaut (détecte 16:9, 21:9 ou 16:10 sur console PC portable).",
           "La deuxième fenêtre met l'écran tactile du bas sur un second moniteur (F4 inverse les deux écrans).",
-          "Inazuma Eleven 3 (aperçu 3DS) : la 3D est dessinée par ta carte graphique (Vulkan, Direct3D 11, OpenGL ou Metal) en ×2 ou ×4, avec l'écran large et un son sans clic."
+          "Inazuma Eleven 3 (aperçu 3DS) : la 3D est dessinée par ta carte graphique (Vulkan, ou Metal sur Mac) en ×2 ou ×4, avec l'écran large et un son sans clic."
         ]
       }
     ],
@@ -628,7 +628,7 @@ const fr: Dict = {
   "faq": {
     "h1": "Questions fréquentes",
     "lead": "Des réponses claires sur la recompilation statique, la légalité, les plateformes, les sauvegardes et les prochaines étapes.",
-    "searchPlaceholder": "Filtrer les questions (ex. : iOS, Linux, émulateur, sauvegardes, ROM…)",
+    "searchPlaceholder": "Filtrer les questions (ex. : iOS, Linux, émulateur, sauvegardes, cartouche…)",
     "searchAria": "Filtrer les questions de la FAQ",
     "noResults": "Aucune question ne correspond à ta recherche.",
     "groups": [
@@ -644,12 +644,12 @@ const fr: Dict = {
             "a": "Non. C'est une recompilation statique : les instructions ARM de la cartouche Nintendo DS sont traduites une seule fois en C++ natif et compilées pour ton PC. Seules les fonctions console appelées par le jeu (affichage, son, tactile, sauvegardes) sont reconstruites dans le moteur open source, ce qui permet la 3D HD, l'écran large et le 60 fps."
           },
           {
-            "q": "Le jeu ou une ROM sont-ils fournis ?",
+            "q": "Le jeu est-il fourni ?",
             "a": "Jamais. IE Recomp ne contient aucune donnée de jeu, aucun visuel officiel de LEVEL-5 ni aucune clé de chiffrement, et n'en télécharge jamais. Tu dois copier ta propre cartouche physique (.nds, ou un dump .3ds / .cci déchiffré pour Inazuma Eleven 3 à venir) et la fournir localement au launcher."
           },
           {
             "q": "Est-ce gratuit ? Faut-il un compte ?",
-            "a": "Oui : 100 % gratuit et open source sous licence MIT, sans publicité, sans boutique et sans compte pour jouer en solo. Les sauvegardes cloud chiffrées et le multijoueur en ligne viendront plus tard en services facultatifs séparés."
+            "a": "Oui : 100 % gratuit et open source sous licence MIT, sans publicité, sans boutique et sans compte pour jouer. Des sauvegardes cloud chiffrées viendront plus tard, en service facultatif séparé."
           },
           {
             "q": "Est-ce Inazuma Eleven Re ou Victory Road ?",
@@ -704,11 +704,11 @@ const fr: Dict = {
           },
           {
             "q": "Le jeu est lent sur mon PC : que faut-il changer ?",
-            "a": "Sur Nintendo DS, la 3D est calculée par le processeur : baisse d'abord la résolution 3D à ×2 (512 × 384) ou choisis Auto dans Menu pause › Affichage, et désactive la 3D à 60 fps (depuis le launcher 0.1.33, la 3D est dessinée sur jusqu’à quatre cœurs du processeur, et le test de performance de la page Affichage conseille une résolution). Sur Inazuma Eleven 3 (3DS, à venir), le rendu passe par le GPU en Vulkan, Direct3D 11, OpenGL ou Metal en ×2 ou ×4 net."
+            "a": "Sur Nintendo DS, la 3D est calculée par le processeur : baisse d'abord la résolution 3D à ×2 (512 × 384) ou choisis Auto dans Menu pause › Affichage, et désactive la 3D à 60 fps (depuis le launcher 0.1.33, la 3D est dessinée sur jusqu’à quatre cœurs du processeur, et le test de performance de la page Affichage conseille une résolution). Sur Inazuma Eleven 3 (3DS, à venir), le rendu passe par le GPU en Vulkan, ou Metal sur Mac, en ×2 ou ×4 net."
           },
           {
             "q": "IE Recomp fonctionne-t-il avec RecompLauncher et Decomp Buddy ?",
-            "a": "Oui ! IE Recomp est référencé sur Decomp Buddy et RecompLauncher. Depuis le launcher 0.1.33, le jeu envoie ses succès à RecompLauncher, et 20 succès (335 pts) sont prêts pour l'aperçu d'Inazuma Eleven 3 (3DS)."
+            "a": "Oui ! IE Recomp est référencé sur Decomp Buddy et RecompLauncher. Depuis le launcher 0.1.33, le jeu envoie ses succès à RecompLauncher, et 32 succès (585 pts) sont prêts pour l'aperçu d'Inazuma Eleven 3 (3DS)."
           }
         ]
       }
@@ -718,7 +718,7 @@ const fr: Dict = {
     "h1": "Mods, éditeur de jeu et éditeur de sauvegarde",
     "lead": "Personnalise textures, polices, traductions, équipes, techniques et sauvegardes directement depuis le launcher — avec détection des conflits et zéro donnée de jeu partagée.",
     "howH": "Fonctionnement des mods et ordre de chargement",
-    "howP": "Dans l'onglet Mods, clique sur « Installer un mod » ou glisse un dossier ou un .zip dans la fenêtre. IE Recomp gère les packs DS, patchs BPS, textures HD et traductions, ainsi que les packs de textures HD d'Inazuma Eleven 3 (3DS) (dossiers hd/textures/ et textures/, avec décompression automatique des archives .zip dans le launcher). Les mods activés sont numérotés dans leur ordre de chargement : en cas de conflit sur un fichier, le launcher le signale et te laisse les déplacer Plus tôt ou Plus tard.",
+    "howP": "Dans l'onglet Mods, clique sur « Installer un mod » ou glisse un dossier ou un .zip dans la fenêtre. IE Recomp gère les packs DS, patchs BPS, textures HD et traductions, ainsi que, pour Inazuma Eleven 3 (3DS) à venir, les packs de textures HD (dossiers hd/textures/ et textures/, avec décompression automatique des archives .zip dans le launcher). Les mods activés sont numérotés dans leur ordre de chargement : en cas de conflit sur un fichier, le launcher le signale et te laisse les déplacer Plus tôt ou Plus tard.",
     "stackTitle": "Exemple d'ordre de chargement (le dernier l'emporte)",
     "stack": [
       {
@@ -743,7 +743,7 @@ const fr: Dict = {
         "bullets": [
           "Enregistre proprement dans un mod « Éditeur » qui ne contient QUE tes changements.",
           "Désactive-le à tout moment dans l'onglet Mods pour retrouver le jeu d'origine.",
-          "Disponible pour les sauvegardes européennes d'Inazuma Eleven et d'Inazuma Eleven 2 (les sauvegardes du japonais YEEJ s'affichent mais ne se modifient pas encore)."
+          "Disponible pour les cartouches européennes d'Inazuma Eleven et d'Inazuma Eleven 2 (pas encore la japonaise)."
         ]
       },
       {
@@ -760,7 +760,7 @@ const fr: Dict = {
     "packs": [
       {
         "title": "Packs de textures HD (DS et 3DS)",
-        "text": "Remplace les textures basse définition par des packs communautaires plus nets au-delà de la résolution DS d'origine (×1), ou charge des packs Inazuma Eleven 3 (3DS) depuis hd/textures/ et textures/ (archives .zip décompressées automatiquement par le launcher)."
+        "text": "Remplace les textures basse définition par des packs communautaires plus nets au-delà de la résolution DS d'origine (×1), ou charge des packs pour Inazuma Eleven 3 (3DS), à venir, depuis hd/textures/ et textures/ (archives .zip décompressées automatiquement par le launcher)."
       },
       {
         "title": "Texte HD et polices",
@@ -823,7 +823,7 @@ const fr: Dict = {
     ],
     "rulesH": "Règles de la communauté",
     "rules": [
-      "Zéro piratage : ne demande jamais, ne partage jamais et ne mets aucun lien vers des ROM, dumps, clés ou fichiers protégés.",
+      "Zéro piratage : ne demande jamais, ne partage jamais et ne mets aucun lien vers des fichiers de jeu, dumps, clés ou fichiers protégés.",
       "Respect mutuel : garde des échanges bienveillants envers les joueurs, moddeurs, traducteurs et contributeurs.",
       "Bons salons : utilise les salons d'aide et #bugs pour éviter que les problèmes ne se perdent.",
       "Pas de spam : partage uniquement de vrais mods, guides ou discussions liés au projet."
@@ -849,7 +849,7 @@ const fr: Dict = {
         "paragraphs": [
           "IE Recomp est un projet de fans indépendant, gratuit, open source et non officiel. Il n'est ni affilié, ni soutenu, ni approuvé par LEVEL-5 Inc. ou Nintendo Co., Ltd.",
           "Inazuma Eleven ainsi que ses noms, personnages et marques appartiennent à LEVEL-5 Inc. Nintendo DS et Nintendo 3DS sont des marques déposées de Nintendo Co., Ltd.",
-          "Zéro donnée de jeu et zéro clé cryptographique : IE Recomp n'héberge, ne fournit et ne distribue aucune ROM, aucun fichier protégé, aucun art officiel sous droits et aucune clé de déchiffrement. Chaque joueur fournit localement sa propre cartouche légitime (interopérabilité)."
+          "Zéro donnée de jeu et zéro clé cryptographique : IE Recomp n'héberge, ne fournit et ne distribue aucune copie de jeu, aucun fichier protégé, aucun art officiel sous droits et aucune clé de déchiffrement. Chaque joueur fournit localement sa propre cartouche légitime (interopérabilité)."
         ]
       },
       {
@@ -865,7 +865,7 @@ const fr: Dict = {
           "Ce site statique ne dépose aucun cookie de suivi, ne charge aucun script de mesure d'audience ni aucune publicité, et n'effectue aucune requête vers des CDN externes.",
           "Le launcher hors-ligne et les moteurs de jeu ne contiennent aucune télémétrie. Si la vérification des mises à jour est active (désactivable dans Paramètres › Launcher), le launcher consulte l'API publique GitHub Releases. La présence Discord fonctionne uniquement en local avec l'application Discord lorsqu'elle est ouverte.",
           "Rapports de bug volontaires : lors d'un envoi depuis le launcher, le titre, la description, les captures choisies et le journal récent (avec masquage automatique des chemins contenant ton nom d'utilisateur système) sont transmis à notre bot Discord puis publiés dans le forum public #bugs. Évite d'inclure toute donnée personnelle dans tes captures. Les journaux du bot tronquent les adresses IP.",
-          "Futurs services en ligne facultatifs (sauvegardes cloud / multijoueur, pas encore ouverts) : minimisation RGPD, chiffrement AES-256-GCM des sauvegardes, IP tronquées, export complet et suppression sous 30 jours encadrés par une politique dédiée. Contact : contact@ierecomp.com."
+          "Futurs services en ligne facultatifs (pas encore ouverts) : minimisation RGPD, chiffrement AES-256-GCM des sauvegardes, IP tronquées, export complet et suppression sous 30 jours encadrés par une politique dédiée. Contact : contact@ierecomp.com."
         ]
       },
       {
@@ -1038,7 +1038,7 @@ const fr: Dict = {
       "points": [
         {
           "title": "Dessiné par ta carte graphique",
-          "text": "Une 3D nette en ×2 ou ×4, avec Vulkan, Direct3D 11, OpenGL ou Metal."
+          "text": "Une 3D nette en ×2 ou ×4, avec Vulkan, ou Metal sur Mac."
         },
         {
           "title": "Écran large",
@@ -1049,7 +1049,7 @@ const fr: Dict = {
           "text": "Plus de clics ni de craquements dans la musique et les voix."
         },
         {
-          "title": "20 succès",
+          "title": "32 succès",
           "text": "Déjà en place, avec la présence Discord et le résumé des sauvegardes dans le launcher."
         }
       ],
