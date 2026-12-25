@@ -74,6 +74,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**A shorter pause menu**: fewer settings, one short help each. The screen filters, FXAA and FSR 1 are gone, and the 3D resolution now stops at ×8.",
         "**The small screen no longer hides the game**: in widescreen it moves up during dialogues and duels and fades when it has nothing to show. It stays where you put it with the mouse.",
         "**A picture closer to the DS**: outlines, light, shadows and colours of the 3D were compared with a DS emulator and corrected.",
+        "**Screenshots show what you see** (F12): one picture of the window instead of the DS's two screens. A quick save's picture now shows the scene instead of the map.",
       ],
       fixed: [
         "**The game's save is written in one go**: closing the game while it saves no longer leaves half a file. Not on the Japanese cartridge yet.",
@@ -155,6 +156,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Un menu pause plus court** : moins de réglages, une petite phrase d'aide chacun. Les filtres d'écran, FXAA et FSR 1 disparaissent, et la résolution 3D s'arrête maintenant à ×8.",
         "**Le petit écran ne cache plus le jeu** : en écran large, il monte pendant les dialogues et les duels et s'efface quand il n'a rien à montrer. Il reste là où tu le places à la souris.",
         "**Une image plus proche de la DS** : contours, lumière, ombres et couleurs de la 3D comparés à un émulateur DS et corrigés.",
+        "**Les captures montrent ce que tu vois** (F12) : une seule image de la fenêtre au lieu des deux écrans de la DS. L'image d'une sauvegarde rapide montre la scène au lieu de la carte.",
       ],
       fixed: [
         "**La sauvegarde du jeu s'écrit d'un coup** : fermer le jeu pendant qu'il sauvegarde ne laisse plus un fichier à moitié écrit. Pas encore sur la cartouche japonaise.",
@@ -236,6 +238,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Un menu di pausa più corto**: meno impostazioni, un breve aiuto ciascuna. I filtri dello schermo, FXAA e FSR 1 non ci sono più, e la risoluzione 3D ora si ferma a ×8.",
         "**Lo schermo piccolo non nasconde più il gioco**: in schermo panoramico sale durante dialoghi e duelli e sfuma quando non ha nulla da mostrare. Resta dove lo metti con il mouse.",
         "**Un'immagine più vicina al DS**: contorni, luce, ombre e colori del 3D sono stati confrontati con un emulatore DS e corretti.",
+        "**Gli screenshot mostrano ciò che vedi** (F12): una sola immagine della finestra invece dei due schermi del DS. L'immagine di un salvataggio rapido mostra la scena invece della mappa.",
       ],
       fixed: [
         "**Il salvataggio del gioco viene scritto in un colpo solo**: chiudere il gioco mentre salva non lascia più un file a metà. Non ancora sulla cartuccia giapponese.",
@@ -317,6 +320,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**ポーズメニューを短く**：設定を減らし、説明は1つずつ短くなりました。画面フィルター、FXAA、FSR 1はなくなり、3D解像度は×8までになりました。",
         "**小画面がゲームを隠さないように**：ワイドスクリーンでは、会話や競り合いの間は上に移動し、表示するものがないときは薄くなります。マウスで置いた場所にはそのまま残ります。",
         "**DSにより近い画面**：3Dの輪郭、光、影、色をDSエミュレーターと比べて直しました。",
+        "**スクリーンショットは見たままに**（F12）：DSの2画面ではなく、ウィンドウの画像を1枚保存します。クイックセーブの画像は、マップではなくその場面になりました。",
       ],
       fixed: [
         "**ゲームのセーブは一度にまとめて書き込まれます**：セーブ中にゲームを閉じても、書きかけのファイルが残らなくなりました。日本版はまだ対象外です。",
@@ -398,6 +402,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Un menú de pausa más corto**: menos ajustes, con una ayuda breve cada uno. Los filtros de pantalla, FXAA y FSR 1 desaparecen, y la resolución 3D ahora llega hasta ×8.",
         "**La pantalla pequeña ya no tapa el juego**: en pantalla panorámica sube durante diálogos y duelos y se desvanece cuando no tiene nada que mostrar. Se queda donde la pongas con el ratón.",
         "**Una imagen más parecida a la de DS**: contornos, luz, sombras y colores del 3D se compararon con un emulador de DS y se corrigieron.",
+        "**Las capturas muestran lo que ves** (F12): una sola imagen de la ventana en vez de las dos pantallas de la DS. La imagen de un guardado rápido muestra la escena en vez del mapa.",
       ],
       fixed: [
         "**La partida del juego se escribe de una vez**: cerrar el juego mientras guarda ya no deja un archivo a medias. Aún no en el cartucho japonés.",
@@ -479,6 +484,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Ein kürzeres Pausenmenü**: weniger Einstellungen, je eine kurze Hilfe. Die Bildschirmfilter, FXAA und FSR 1 sind weg, und die 3D-Auflösung endet jetzt bei ×8.",
         "**Der kleine Bildschirm verdeckt das Spiel nicht mehr**: Im Breitbild rückt er bei Dialogen und Duellen nach oben und blendet aus, wenn er nichts zu zeigen hat. Er bleibt, wo du ihn mit der Maus hinlegst.",
         "**Ein Bild näher am DS**: Umrisse, Licht, Schatten und Farben des 3D wurden mit einem DS-Emulator verglichen und korrigiert.",
+        "**Screenshots zeigen, was du siehst** (F12): ein Bild des Fensters statt der beiden DS-Bildschirme. Das Bild einer Schnellspeicherung zeigt die Szene statt der Karte.",
       ],
       fixed: [
         "**Der Spielstand des Spiels wird in einem Zug geschrieben**: Das Spiel während des Speicherns zu schließen, hinterlässt keine halbe Datei mehr. Beim japanischen Modul noch nicht.",
