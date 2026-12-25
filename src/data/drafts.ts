@@ -81,6 +81,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Special techniques**: large creatures were half transparent.",
         "**HD texture mods**: dialogue boxes are no longer shifted.",
         "**Smooth 3D**: wrong pictures, holes and cut flames during special techniques.",
+        "**Gamepad**: one plugged in or reconnected during the game now works in the pause menu too.",
       ],
     },
     kit3ds: {
@@ -161,6 +162,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Supertechniques** : les grandes créatures étaient à moitié transparentes.",
         "**Mods de textures HD** : les boîtes de dialogue ne sont plus décalées.",
         "**3D fluide** : images fausses, trous et flammes coupées pendant les supertechniques.",
+        "**Manette** : branchée ou reconnectée pendant le jeu, elle marche maintenant aussi dans le menu pause.",
       ],
     },
     kit3ds: {
@@ -241,6 +243,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Tecniche speciali**: le creature grandi erano semitrasparenti.",
         "**Mod di texture HD**: i riquadri di dialogo non sono più spostati.",
         "**3D fluido**: immagini sbagliate, buchi e fiamme tagliate durante le tecniche speciali.",
+        "**Controller**: se lo colleghi o ricolleghi durante il gioco, ora funziona anche nel menu di pausa.",
       ],
     },
     kit3ds: {
@@ -321,6 +324,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**必殺技**：大きな生き物が半透明になっていました。",
         "**HDテクスチャーMOD**：会話の枠がずれなくなりました。",
         "**なめらかな3D**：必殺技の途中で、間違った画像、穴、途切れた炎が出る問題。",
+        "**コントローラー**：ゲーム中に接続、または再接続したコントローラーが、ポーズメニューでも使えるようになりました。",
       ],
     },
     kit3ds: {
@@ -401,6 +405,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Supertécnicas**: las criaturas grandes se veían medio transparentes.",
         "**Mods de texturas HD**: los cuadros de diálogo ya no aparecen desplazados.",
         "**3D fluido**: imágenes erróneas, huecos y llamas cortadas durante las supertécnicas.",
+        "**Mando**: si lo conectas o reconectas durante el juego, ahora también funciona en el menú de pausa.",
       ],
     },
     kit3ds: {
@@ -481,6 +486,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Spezialtechniken**: Große Kreaturen waren halb durchsichtig.",
         "**HD-Textur-Mods**: Dialogfelder sind nicht mehr verschoben.",
         "**Flüssiges 3D**: falsche Bilder, Löcher und abgeschnittene Flammen bei Spezialtechniken.",
+        "**Controller**: Wird er während des Spiels angeschlossen oder neu verbunden, funktioniert er jetzt auch im Pausenmenü.",
       ],
     },
     kit3ds: {
