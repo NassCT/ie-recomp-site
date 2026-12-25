@@ -9,23 +9,77 @@ const next: NextTexts = {
   desktop: typeof __NEXT_DESKTOP__ !== 'undefined' && !__NEXT_DESKTOP__ ? {} : {
     "home": {
       "features": {
+        "1": {
+          "title": "3D-Auflösung bis ×8",
+          "text": "Rendere von Original-DS (256 × 192) bis 2048 × 1536 oder Automatisch — mit SMAA, Texturfilterung und HD-Text."
+        },
         "6": {
           "text": "Sechs Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Japanisch) in Launcher, Pausenmenü, Anleitungen und Website, dazu von Spielern übersetzte Menüs auf Portugiesisch (Brasilien) und Polnisch."
+        }
+      },
+      "lead": "IE Recomp übersetzt den Code deines Nintendo-DS-Moduls einmalig in natives C++ für deinen PC: gestochen scharfes 3D bis ×8, 16:9- und 21:9-Breitbild, 60 fps, Controller, Mods und integrierter Editor. Kostenlos, MIT Open Source, ohne Spieldaten."
+    },
+    "games": {
+      "cards": {
+        "0": {
+          "features": {
+            "1": "HD-3D ×1–×8"
+          }
+        },
+        "1": {
+          "features": {
+            "1": "HD-3D ×1–×8"
+          }
+        }
+      },
+      "matrixRows": {
+        "0": {
+          "3": "✓ Bis ×8"
+        },
+        "1": {
+          "3": "✓ Bis ×8"
         }
       }
     },
     "guide": {
-      "controlsRows": {
-        "9": [
-          "Fotomodus",
-          "F10",
-          "Unter Einstellungen › Steuerung"
-        ],
-        "10": [
-          "Letztes Tor noch einmal ansehen",
-          "G",
-          "Unter Einstellungen › Steuerung"
-        ]
+      "steps": {
+        "3": {
+          "bullets": {
+            "0": "Die 3D-Auflösung startet auf Automatisch und reicht bis ×8 (2048 × 1536)."
+          }
+        }
+      },
+      "trouble": {
+        "1": {
+          "a": "3D läuft auf dem Prozessor und kostet viel mehr, je größer es ist. Stelle im Pausenmenü › Anzeige die 3D-Auflösung auf ×2 oder Automatisch und „Bilder pro Sekunde“ auf „Original-DS“."
+        }
+      }
+    },
+    "gamePages": {
+      "ie1": {
+        "points": {
+          "1": {
+            "text": "Vom originalen DS-Bild bis ×8, auf Wunsch mit 3D in 60 fps."
+          }
+        }
+      },
+      "ie2": {
+        "points": {
+          "1": {
+            "text": "Spiele und Spezialtechniken füllen den Bildschirm in 16:9 oder 21:9, mit 3D bis ×8."
+          }
+        }
+      }
+    },
+    "faq": {
+      "groups": {
+        "3": {
+          "items": {
+            "1": {
+              "a": "Bei den DS-Spielen läuft 3D auf dem Prozessor: Stelle im Pausenmenü › Anzeige die 3D-Auflösung auf ×2 (512 × 384) oder Automatisch und „Bilder pro Sekunde“ auf „Original-DS“. Beim kommenden Inazuma Eleven 3 (3DS) läuft die Grafik auf der GPU über Vulkan (auf dem Mac Metal) in scharfem ×2 oder ×4."
+            }
+          }
+        }
       }
     }
   },
@@ -137,7 +191,7 @@ const next: NextTexts = {
         "3": {
           "items": {
             "1": {
-              "a": "Auf Nintendo DS läuft 3D-Rendering auf der CPU: Reduziere die 3D-Auflösung auf ×2 (512 × 384) oder wähle Automatisch im Pausenmenü › Anzeige und schalte 3D mit 60 fps aus (seit Launcher 0.1.33 wird 3D auf bis zu vier CPU-Kernen gezeichnet, und der Leistungsbenchmark auf der Seite „Anzeige“ empfiehlt eine Auflösung). Bei Inazuma Eleven 3 (3DS) läuft die Grafik auf der GPU über Vulkan (auf dem Mac Metal) in scharfem ×2 oder ×4."
+              "a": "Bei den DS-Spielen läuft 3D auf dem Prozessor: Stelle im Pausenmenü › Anzeige die 3D-Auflösung auf ×2 (512 × 384) oder Automatisch und „Bilder pro Sekunde“ auf „Original-DS“. Bei Inazuma Eleven 3 (3DS) läuft die Grafik auf der GPU über Vulkan (auf dem Mac Metal) in scharfem ×2 oder ×4."
             },
             "2": {
               "a": "Ja! IE Recomp ist auf Decomp Buddy und RecompLauncher gelistet. Seit Launcher 0.1.33 sendet das Spiel seine Erfolge an RecompLauncher, und 32 Erfolge (585 Pkt.) gibt es in der Vorschau von Inazuma Eleven 3 (3DS)."

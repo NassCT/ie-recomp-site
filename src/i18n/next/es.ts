@@ -9,23 +9,77 @@ const next: NextTexts = {
   desktop: typeof __NEXT_DESKTOP__ !== 'undefined' && !__NEXT_DESKTOP__ ? {} : {
     "home": {
       "features": {
+        "1": {
+          "title": "Resolución 3D hasta ×8",
+          "text": "Renderiza desde DS original (256 × 192) hasta 2048 × 1536 o Automático, con SMAA, filtrado de texturas y texto HD."
+        },
         "6": {
           "text": "Seis idiomas (español, inglés, francés, italiano, alemán, japonés) en el lanzador, el menú de pausa, las guías y el sitio, y además menús en portugués (Brasil) y polaco traducidos por jugadores."
+        }
+      },
+      "lead": "IE Recomp traduce una sola vez el código de tu cartucho de Nintendo DS a C++ nativo para tu ordenador: 3D nítido hasta ×8, pantalla panorámica 16:9 y 21:9, 60 fps, mando, mods y editor integrado. Gratis, código abierto MIT y sin datos del juego."
+    },
+    "games": {
+      "cards": {
+        "0": {
+          "features": {
+            "1": "3D HD ×1–×8"
+          }
+        },
+        "1": {
+          "features": {
+            "1": "3D HD ×1–×8"
+          }
+        }
+      },
+      "matrixRows": {
+        "0": {
+          "3": "✓ Hasta ×8"
+        },
+        "1": {
+          "3": "✓ Hasta ×8"
         }
       }
     },
     "guide": {
-      "controlsRows": {
-        "9": [
-          "Modo foto",
-          "F10",
-          "Se ajusta en Ajustes › Controles"
-        ],
-        "10": [
-          "Ver de nuevo el último gol",
-          "G",
-          "Se ajusta en Ajustes › Controles"
-        ]
+      "steps": {
+        "3": {
+          "bullets": {
+            "0": "La resolución 3D empieza en Automático y llega hasta ×8 (2048 × 1536)."
+          }
+        }
+      },
+      "trouble": {
+        "1": {
+          "a": "El 3D se calcula en el procesador y cuesta mucho más cuanto más grande es. Pon la resolución 3D en ×2 o Automático e «Imágenes por segundo» en «DS original» en Menú de pausa › Pantalla."
+        }
+      }
+    },
+    "gamePages": {
+      "ie1": {
+        "points": {
+          "1": {
+            "text": "Desde la imagen original de la DS hasta ×8, con el 3D a 60 fps como opción."
+          }
+        }
+      },
+      "ie2": {
+        "points": {
+          "1": {
+            "text": "Los partidos y las supertécnicas llenan la pantalla en 16:9 o 21:9, con 3D hasta ×8."
+          }
+        }
+      }
+    },
+    "faq": {
+      "groups": {
+        "3": {
+          "items": {
+            "1": {
+              "a": "En los juegos de DS el 3D se calcula en el procesador: en Menú de pausa › Pantalla, pon la resolución 3D en ×2 (512 × 384) o Automático e «Imágenes por segundo» en «DS original». En el futuro Inazuma Eleven 3 (3DS), el 3D corre en la GPU con Vulkan, o Metal en Mac, en ×2 o ×4 nítido."
+            }
+          }
+        }
       }
     }
   },
@@ -137,7 +191,7 @@ const next: NextTexts = {
         "3": {
           "items": {
             "1": {
-              "a": "En Nintendo DS el 3D se renderiza en la CPU: baja primero la resolución 3D a ×2 (512 × 384) o elige Automático en Menú de pausa › Pantalla, y desactiva el 3D a 60 fps (desde el lanzador 0.1.33 el 3D se dibuja en hasta cuatro núcleos del procesador, y la prueba de rendimiento de la página Pantalla recomienda una resolución). En Inazuma Eleven 3 (3DS), el 3D corre en la GPU con Vulkan, o Metal en Mac, en ×2 o ×4 nítido."
+              "a": "En los juegos de DS el 3D se calcula en el procesador: en Menú de pausa › Pantalla, pon la resolución 3D en ×2 (512 × 384) o Automático e «Imágenes por segundo» en «DS original». En Inazuma Eleven 3 (3DS), el 3D corre en la GPU con Vulkan, o Metal en Mac, en ×2 o ×4 nítido."
             },
             "2": {
               "a": "¡Sí! IE Recomp aparece en Decomp Buddy y RecompLauncher. Desde el lanzador 0.1.33 el juego envía sus logros a RecompLauncher, y 32 logros (585 pts) ya están en la vista previa de Inazuma Eleven 3 (3DS)."

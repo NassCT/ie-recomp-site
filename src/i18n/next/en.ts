@@ -9,23 +9,77 @@ const next: NextTexts = {
   desktop: typeof __NEXT_DESKTOP__ !== 'undefined' && !__NEXT_DESKTOP__ ? {} : {
     "home": {
       "features": {
+        "1": {
+          "title": "HD 3D up to ×8",
+          "text": "Render from Original DS (256 × 192) up to 2048 × 1536 or Auto scale, with SMAA, texture filtering and optional HD text."
+        },
         "6": {
           "text": "Six languages (English, French, Spanish, Italian, German, Japanese) in the launcher, pause menu, guides and website, plus Portuguese (Brazil) and Polish menus translated by players."
+        }
+      },
+      "lead": "IE Recomp translates your Nintendo DS cartridge code once into native C++ for your computer: crisp 3D up to ×8, 16:9 & 21:9 widescreen, 60 fps, full controller support, mods, and a built-in editor. Free, MIT open source, zero game data included."
+    },
+    "games": {
+      "cards": {
+        "0": {
+          "features": {
+            "1": "HD 3D ×1–×8"
+          }
+        },
+        "1": {
+          "features": {
+            "1": "HD 3D ×1–×8"
+          }
+        }
+      },
+      "matrixRows": {
+        "0": {
+          "3": "✓ Up to ×8"
+        },
+        "1": {
+          "3": "✓ Up to ×8"
         }
       }
     },
     "guide": {
-      "controlsRows": {
-        "9": [
-          "Photo mode",
-          "F10",
-          "Set in Settings › Controls"
-        ],
-        "10": [
-          "Watch the last goal again",
-          "G",
-          "Set in Settings › Controls"
-        ]
+      "steps": {
+        "3": {
+          "bullets": {
+            "0": "3D resolution starts on Auto and goes up to ×8 (2048 × 1536)."
+          }
+        }
+      },
+      "trouble": {
+        "1": {
+          "a": "3D runs on the processor and costs much more as it gets larger. Set the 3D resolution to ×2 or Auto and \"Pictures per second\" to \"DS original\" in Pause menu › Display."
+        }
+      }
+    },
+    "gamePages": {
+      "ie1": {
+        "points": {
+          "1": {
+            "text": "From the original DS picture up to ×8, with 60 fps 3D as an option."
+          }
+        }
+      },
+      "ie2": {
+        "points": {
+          "1": {
+            "text": "Matches and special moves fill the screen in 16:9 or 21:9, with 3D up to ×8."
+          }
+        }
+      }
+    },
+    "faq": {
+      "groups": {
+        "3": {
+          "items": {
+            "1": {
+              "a": "On the DS games, 3D runs on the processor: in Pause menu › Display, set the 3D resolution to ×2 (512 × 384) or Auto, and \"Pictures per second\" to \"DS original\". For upcoming Inazuma Eleven 3 (3DS), rendering runs on the GPU via Vulkan, or Metal on Mac, at crisp ×2 or ×4."
+            }
+          }
+        }
       }
     }
   },
@@ -137,7 +191,7 @@ const next: NextTexts = {
         "3": {
           "items": {
             "1": {
-              "a": "On Nintendo DS, 3D rasterization runs on the CPU: lower 3D resolution to ×2 (512 × 384) or choose Auto in Pause menu › Display, and turn off 3D at 60 fps (since launcher 0.1.33, 3D is drawn on up to four CPU cores, and the Performance test in the Display page recommends a resolution). For Inazuma Eleven 3 (3DS), rendering runs on the GPU via Vulkan, or Metal on Mac, at crisp ×2 or ×4."
+              "a": "On the DS games, 3D runs on the processor: in Pause menu › Display, set the 3D resolution to ×2 (512 × 384) or Auto, and \"Pictures per second\" to \"DS original\". For Inazuma Eleven 3 (3DS), rendering runs on the GPU via Vulkan, or Metal on Mac, at crisp ×2 or ×4."
             },
             "2": {
               "a": "Yes! IE Recomp is listed on both Decomp Buddy and RecompLauncher. Since launcher 0.1.33 the game sends its achievements to RecompLauncher, and 32 achievements (585 pts) are ready in the Inazuma Eleven 3 (3DS) preview."

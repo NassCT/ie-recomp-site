@@ -9,23 +9,77 @@ const next: NextTexts = {
   desktop: typeof __NEXT_DESKTOP__ !== 'undefined' && !__NEXT_DESKTOP__ ? {} : {
     "home": {
       "features": {
+        "1": {
+          "title": "Résolution 3D jusqu'à ×8",
+          "text": "De la DS d'origine (256 × 192) jusqu'à 2048 × 1536 ou Auto, avec SMAA, lissage des textures et texte HD en option."
+        },
         "6": {
           "text": "Six langues (français, anglais, espagnol, italien, allemand, japonais) dans le launcher, le menu pause, les guides et le site, plus des menus en portugais (Brésil) et en polonais traduits par des joueurs."
+        }
+      },
+      "lead": "IE Recomp traduit une seule fois le code de ta cartouche Nintendo DS en C++ natif pour ton ordinateur : 3D nette jusqu'à ×8, écran large 16:9 et 21:9, 60 fps, manette, mods et éditeur intégré. Gratuit, open source MIT, aucune donnée de jeu incluse."
+    },
+    "games": {
+      "cards": {
+        "0": {
+          "features": {
+            "1": "3D HD ×1–×8"
+          }
+        },
+        "1": {
+          "features": {
+            "1": "3D HD ×1–×8"
+          }
+        }
+      },
+      "matrixRows": {
+        "0": {
+          "3": "✓ Jusqu'à ×8"
+        },
+        "1": {
+          "3": "✓ Jusqu'à ×8"
         }
       }
     },
     "guide": {
-      "controlsRows": {
-        "9": [
-          "Mode photo",
-          "F10",
-          "À régler dans Paramètres › Commandes"
-        ],
-        "10": [
-          "Revoir le dernier but",
-          "G",
-          "À régler dans Paramètres › Commandes"
-        ]
+      "steps": {
+        "3": {
+          "bullets": {
+            "0": "La résolution 3D démarre sur Auto et monte jusqu'à ×8 (2048 × 1536)."
+          }
+        }
+      },
+      "trouble": {
+        "1": {
+          "a": "La 3D est calculée par le processeur et coûte bien plus quand elle est plus grande. Mets la résolution 3D sur ×2 ou Auto, et « Images par seconde » sur « DS d’origine » dans Menu pause › Affichage."
+        }
+      }
+    },
+    "gamePages": {
+      "ie1": {
+        "points": {
+          "1": {
+            "text": "De l'image DS d'origine jusqu'à ×8, avec la 3D à 60 images par seconde en option."
+          }
+        }
+      },
+      "ie2": {
+        "points": {
+          "1": {
+            "text": "Les matchs et les supertechniques remplissent l'écran en 16:9 ou en 21:9, avec une 3D jusqu'à ×8."
+          }
+        }
+      }
+    },
+    "faq": {
+      "groups": {
+        "3": {
+          "items": {
+            "1": {
+              "a": "Sur les jeux DS, la 3D est calculée par le processeur : dans Menu pause › Affichage, mets la résolution 3D sur ×2 (512 × 384) ou Auto, et « Images par seconde » sur « DS d’origine ». Sur Inazuma Eleven 3 (3DS, à venir), le rendu passe par le GPU en Vulkan, ou Metal sur Mac, en ×2 ou ×4 net."
+            }
+          }
+        }
       }
     }
   },
@@ -137,7 +191,7 @@ const next: NextTexts = {
         "3": {
           "items": {
             "1": {
-              "a": "Sur Nintendo DS, la 3D est calculée par le processeur : baisse d'abord la résolution 3D à ×2 (512 × 384) ou choisis Auto dans Menu pause › Affichage, et désactive la 3D à 60 fps (depuis le launcher 0.1.33, la 3D est dessinée sur jusqu’à quatre cœurs du processeur, et le test de performance de la page Affichage conseille une résolution). Sur Inazuma Eleven 3 (3DS), le rendu passe par le GPU en Vulkan, ou Metal sur Mac, en ×2 ou ×4 net."
+              "a": "Sur les jeux DS, la 3D est calculée par le processeur : dans Menu pause › Affichage, mets la résolution 3D sur ×2 (512 × 384) ou Auto, et « Images par seconde » sur « DS d’origine ». Sur Inazuma Eleven 3 (3DS), le rendu passe par le GPU en Vulkan, ou Metal sur Mac, en ×2 ou ×4 net."
             },
             "2": {
               "a": "Oui ! IE Recomp est référencé sur Decomp Buddy et RecompLauncher. Depuis le launcher 0.1.33, le jeu envoie ses succès à RecompLauncher, et 32 succès (585 pts) sont disponibles dans l'aperçu d'Inazuma Eleven 3 (3DS)."
