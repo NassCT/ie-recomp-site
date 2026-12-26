@@ -444,7 +444,7 @@ const ja: Dict = {
         "name": "Windows 10 / 11（64ビット）",
         "status": "公開中",
         "desc": "公式GitHub Releasesのインストーラーまたはポータブル版。自分のカートリッジからネイティブ実行ファイルを構築するために必要な環境を備えています。",
-        "note": "SignPath Foundationによる署名の整備中はWindows SmartScreenの警告が出る場合があります。「詳細情報」→「実行」を選ぶか、VirusTotalの結果をご確認ください。",
+        "note": "ファイルが署名されていないため、Windows SmartScreenの警告が出る場合があります。「詳細情報」→「実行」を選ぶか、VirusTotalの結果をご確認ください。",
         "cta": "GitHub Releasesを開く"
       },
       {
@@ -507,8 +507,8 @@ const ja: Dict = {
         "text": "リリース成果物はGitHub Actions上で自動的にVirusTotalスキャンされます。"
       },
       {
-        "title": "SignPath Foundation",
-        "text": "Windows向けのコード署名はSignPath Foundationに申請中です。承認されるまで、Windows版のファイルは署名されていません。"
+        "title": "Windows版は未署名",
+        "text": "Windows版のファイルは署名されていません。「不明な発行元」と表示されることがあります。VirusTotalの結果とSHA-256で確認できます。"
       },
       {
         "title": "自分のカートリッジを使用",
@@ -717,7 +717,7 @@ const ja: Dict = {
         "items": [
           {
             "q": "Windows SmartScreenやmacOS Gatekeeperの警告が出ますが安全ですか？",
-            "a": "はい。すべてのビルドは公開MITソースコードからGitHub Actions上で透明に生成され、VirusTotalで自動検査されています。SignPath FoundationによるWindows署名も進行中です。それまではWindowsの「詳細情報」→「実行」、macOSの「このまま開く」から起動できます。"
+            "a": "はい。すべてのビルドは公開MITソースコードからGitHub Actions上で透明に生成され、VirusTotalで自動検査されています。ファイルは署名されていません。Windowsの「詳細情報」→「実行」、macOSの「このまま開く」から起動できます。"
           },
           {
             "q": "動作が重い場合、どこを調整すべきですか？",

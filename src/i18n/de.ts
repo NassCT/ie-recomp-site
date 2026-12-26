@@ -444,7 +444,7 @@ const de: Dict = {
         "name": "Windows 10 / 11 (64-Bit)",
         "status": "Verfügbar",
         "desc": "Installer oder portables Archiv auf der offiziellen GitHub-Releases-Seite. Enthält alles, um deinen eigenen Modul-Dump nativ zu kompilieren.",
-        "note": "Windows SmartScreen kann warnen, solange die SignPath-Foundation-Signierung läuft: Klicke auf „Weitere Informationen“ und „Trotzdem ausführen“ oder prüfe den VirusTotal-Bericht.",
+        "note": "Windows SmartScreen kann warnen, weil die Dateien nicht signiert sind: Klicke auf „Weitere Informationen“ und „Trotzdem ausführen“ oder prüfe den VirusTotal-Bericht.",
         "cta": "GitHub Releases öffnen"
       },
       {
@@ -507,8 +507,8 @@ const de: Dict = {
         "text": "Alle Release-Artefakte werden automatisch in GitHub Actions über VirusTotal geprüft."
       },
       {
-        "title": "SignPath Foundation",
-        "text": "Die Signatur der Windows-Dateien ist bei der SignPath Foundation beantragt. Bis zur Zusage sind die Windows-Dateien nicht signiert."
+        "title": "Windows-Dateien nicht signiert",
+        "text": "Die Windows-Dateien sind nicht signiert: Windows kann „Unbekannter Herausgeber“ anzeigen. Mit den VirusTotal-Berichten und SHA-256-Prüfsummen kannst du sie prüfen."
       },
       {
         "title": "Dein eigenes Modul",
@@ -717,7 +717,7 @@ const de: Dict = {
         "items": [
           {
             "q": "Windows SmartScreen oder macOS Gatekeeper warnt — ist das sicher?",
-            "a": "Ja. Alle Builds entstehen transparent aus öffentlichem MIT-Code auf GitHub-Runnern und werden automatisch bei VirusTotal geprüft. Die Windows-Codesignatur über die SignPath Foundation ist in Arbeit; bis dahin klicke unter Windows auf „Weitere Informationen“ › „Trotzdem ausführen“ bzw. unter macOS auf „Dennoch öffnen“."
+            "a": "Ja. Alle Builds entstehen transparent aus öffentlichem MIT-Code auf GitHub-Runnern und werden automatisch bei VirusTotal geprüft. Die Dateien sind nicht signiert: Klicke unter Windows auf „Weitere Informationen“ › „Trotzdem ausführen“ bzw. unter macOS auf „Dennoch öffnen“."
           },
           {
             "q": "Das Spiel läuft langsam — was sollte ich anpassen?",

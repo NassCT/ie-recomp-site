@@ -444,7 +444,7 @@ const it: Dict = {
         "name": "Windows 10 / 11 (64 bit)",
         "status": "Disponibile",
         "desc": "Installer o archivio portabile sulla pagina ufficiale GitHub Releases. Include tutto il necessario per compilare la tua cartuccia in un eseguibile nativo.",
-        "note": "Windows SmartScreen può mostrare un avviso finché la firma SignPath Foundation è in corso: clicca su «Ulteriori informazioni» poi «Esegui comunque», oppure controlla VirusTotal.",
+        "note": "Windows SmartScreen può mostrare un avviso perché i file non sono firmati: clicca su «Ulteriori informazioni» poi «Esegui comunque», oppure controlla VirusTotal.",
         "cta": "Apri GitHub Releases"
       },
       {
@@ -507,8 +507,8 @@ const it: Dict = {
         "text": "Ogni rilascio viene analizzato automaticamente su VirusTotal in GitHub Actions."
       },
       {
-        "title": "SignPath Foundation",
-        "text": "La firma dei file Windows è stata richiesta alla SignPath Foundation. Finché non viene accettata, i file Windows non sono firmati."
+        "title": "File Windows non firmati",
+        "text": "I file Windows non sono firmati: Windows può mostrare «Autore sconosciuto». I rapporti VirusTotal e le somme SHA-256 permettono di verificarli."
       },
       {
         "title": "La tua cartuccia",
@@ -717,7 +717,7 @@ const it: Dict = {
         "items": [
           {
             "q": "Windows SmartScreen o macOS Gatekeeper mostra un avviso: è sicuro?",
-            "a": "Sì. Tutte le build sono compilate pubblicamente dal codice MIT su GitHub Actions e analizzate automaticamente su VirusTotal. La firma open source Windows con SignPath Foundation è in corso; nel frattempo clicca «Ulteriori informazioni» › «Esegui comunque» su Windows o «Apri comunque» su macOS."
+            "a": "Sì. Tutte le build sono compilate pubblicamente dal codice MIT su GitHub Actions e analizzate automaticamente su VirusTotal. I file non sono firmati: clicca «Ulteriori informazioni» › «Esegui comunque» su Windows o «Apri comunque» su macOS."
           },
           {
             "q": "Il gioco va lento sul mio PC: cosa posso regolare?",

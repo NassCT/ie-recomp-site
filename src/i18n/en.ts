@@ -443,7 +443,7 @@ const en = {
         "name": "Windows 10 / 11 (64-bit)",
         "status": "Available",
         "desc": "Installer or portable archive on the official GitHub Releases page. Includes everything needed to compile your own cartridge dump into a native executable.",
-        "note": "Windows SmartScreen may show a warning while SignPath Foundation signing is finalized — click \"More info\" then \"Run anyway\", or inspect the VirusTotal report.",
+        "note": "Windows SmartScreen may show a warning because the files are not signed: click \"More info\" then \"Run anyway\", or inspect the VirusTotal report.",
         "cta": "Open GitHub Releases"
       },
       {
@@ -506,8 +506,8 @@ const en = {
         "text": "Release artifacts are automatically scanned through VirusTotal in GitHub Actions."
       },
       {
-        "title": "SignPath Foundation",
-        "text": "Windows code signing has been requested from the SignPath Foundation. Until it is accepted, the Windows files are not signed."
+        "title": "Windows files not signed",
+        "text": "The Windows files are not signed: Windows may show « Unknown publisher ». The VirusTotal reports and SHA-256 checksums let you check them."
       },
       {
         "title": "Bring Your Own Cartridge",
@@ -716,7 +716,7 @@ const en = {
         "items": [
           {
             "q": "Windows SmartScreen or macOS Gatekeeper warns me — is it safe?",
-            "a": "Yes. All builds are compiled transparently from public MIT source code on GitHub-hosted runners and scanned with VirusTotal automatically. Windows open-source signing via SignPath Foundation is in progress; until then, click \"More info\" › \"Run anyway\" on Windows or \"Open Anyway\" in macOS Privacy & Security."
+            "a": "Yes. All builds are compiled transparently from public MIT source code on GitHub-hosted runners and scanned with VirusTotal automatically. The files are not signed: click \"More info\" › \"Run anyway\" on Windows or \"Open Anyway\" in macOS Privacy & Security."
           },
           {
             "q": "The game runs slowly on my PC — what should I adjust?",

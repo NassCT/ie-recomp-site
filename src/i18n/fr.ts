@@ -444,7 +444,7 @@ const fr: Dict = {
         "name": "Windows 10 / 11 (64 bits)",
         "status": "Disponible",
         "desc": "Installateur ou archive portable sur la page officielle GitHub Releases. Contient tout le nécessaire pour compiler ta cartouche en jeu natif.",
-        "note": "Windows SmartScreen peut afficher un avertissement tant que la signature SignPath Foundation est en cours : clique sur « Informations complémentaires » puis « Exécuter quand même », ou consulte le scan VirusTotal.",
+        "note": "Windows SmartScreen peut afficher un avertissement car les fichiers ne sont pas signés : clique sur « Informations complémentaires » puis « Exécuter quand même », ou consulte le scan VirusTotal.",
         "cta": "Ouvrir GitHub Releases"
       },
       {
@@ -507,8 +507,8 @@ const fr: Dict = {
         "text": "Les fichiers publiés sont analysés automatiquement sur VirusTotal dans la CI."
       },
       {
-        "title": "SignPath Foundation",
-        "text": "La signature des fichiers Windows est demandée à la SignPath Foundation. Tant qu'elle n'est pas acceptée, les fichiers Windows ne sont pas signés."
+        "title": "Fichiers Windows non signés",
+        "text": "Les fichiers Windows ne sont pas signés : Windows peut afficher « Éditeur inconnu ». Les rapports VirusTotal et les sommes SHA-256 permettent de les vérifier."
       },
       {
         "title": "Ta propre cartouche",
@@ -717,7 +717,7 @@ const fr: Dict = {
         "items": [
           {
             "q": "Windows SmartScreen ou macOS Gatekeeper m'avertit : est-ce sûr ?",
-            "a": "Oui. Chaque version est compilée de façon transparente depuis le code public MIT sur GitHub Actions et analysée sur VirusTotal. La signature Windows open source via SignPath Foundation est en cours ; d'ici là, clique sur « Informations complémentaires » › « Exécuter quand même » sous Windows, ou « Ouvrir quand même » dans Confidentialité et sécurité sur macOS."
+            "a": "Oui. Chaque version est compilée de façon transparente depuis le code public MIT sur GitHub Actions et analysée sur VirusTotal. Les fichiers ne sont pas signés : clique sur « Informations complémentaires » › « Exécuter quand même » sous Windows, ou « Ouvrir quand même » dans Confidentialité et sécurité sur macOS."
           },
           {
             "q": "Le jeu est lent sur mon PC : que faut-il changer ?",

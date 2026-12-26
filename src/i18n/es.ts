@@ -444,7 +444,7 @@ const es: Dict = {
         "name": "Windows 10 / 11 (64 bits)",
         "status": "Disponible",
         "desc": "Instalador o archivo portable en la página oficial de GitHub Releases. Incluye todo lo necesario para compilar tu cartucho a un juego nativo.",
-        "note": "Windows SmartScreen puede mostrar un aviso mientras finalizamos la firma con SignPath Foundation: pulsa «Más información» y «Ejecutar de todas formas», o revisa el informe de VirusTotal.",
+        "note": "Windows SmartScreen puede mostrar un aviso porque los archivos no están firmados: pulsa «Más información» y «Ejecutar de todas formas», o revisa el informe de VirusTotal.",
         "cta": "Abrir GitHub Releases"
       },
       {
@@ -507,8 +507,8 @@ const es: Dict = {
         "text": "Cada lanzamiento se analiza automáticamente con VirusTotal en GitHub Actions."
       },
       {
-        "title": "SignPath Foundation",
-        "text": "Se ha pedido a SignPath Foundation la firma de los archivos de Windows. Hasta que la acepte, los archivos de Windows no van firmados."
+        "title": "Archivos de Windows sin firmar",
+        "text": "Los archivos de Windows no están firmados: Windows puede mostrar «Editor desconocido». Los informes de VirusTotal y las sumas SHA-256 permiten comprobarlos."
       },
       {
         "title": "Tu propio cartucho",
@@ -717,7 +717,7 @@ const es: Dict = {
         "items": [
           {
             "q": "Windows SmartScreen o macOS Gatekeeper me avisa: ¿es seguro?",
-            "a": "Sí. Todas las versiones se compilan públicamente desde código MIT en GitHub Actions y se analizan automáticamente en VirusTotal. La firma de código open source con SignPath Foundation está en marcha; mientras tanto, pulsa «Más información» › «Ejecutar de todas formas» en Windows o «Abrir igualmente» en macOS."
+            "a": "Sí. Todas las versiones se compilan públicamente desde código MIT en GitHub Actions y se analizan automáticamente en VirusTotal. Los archivos no están firmados: pulsa «Más información» › «Ejecutar de todas formas» en Windows o «Abrir igualmente» en macOS."
           },
           {
             "q": "El juego va lento en mi PC: ¿qué debo cambiar?",
