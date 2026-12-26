@@ -90,7 +90,7 @@ const next: NextTexts = {
         "description": "自分の欧州版3DSカートリッジでPCで遊ぶイナズマイレブン3。HD 3D、ワイド画面、クイックセーブ、実績。無料・オープンソース。"
       },
       "compat": {
-        "description": "お持ちのカートリッジはPCで遊べる？DS版イナズマイレブン1と2、3DS版の3がプレイ可能です。"
+        "description": "お持ちのカートリッジはPCで遊べる？DS版イナズマイレブン1と2、3DS欧州版のイナズマイレブン3がIE Recompでプレイ可能です。"
       }
     },
     "home": {
