@@ -13,6 +13,18 @@ const next: NextTexts = {
           "title": "3D-Auflösung bis ×8",
           "text": "Rendere von Original-DS (256 × 192) bis 2048 × 1536 oder Automatisch — mit SMAA, Texturfilterung und HD-Text."
         },
+        "2": {
+          "title": "Flüssig, in deinem Tempo",
+          "text": "60 Bilder pro Sekunde oder „Unbegrenzt“, Vorspulen, Zurückspulen, Schnellspeicherungen und Spiele auf Normal, Schwer oder Experte."
+        },
+        "4": {
+          "title": "Editoren, Mods und Randomizer",
+          "text": "Bearbeite Spielstände mit Sicherheitskopien, ändere Spieler, Teams und Läden, mische das Spiel mit dem Randomizer oder tritt ohne Internet gegen das Team eines Freundes an."
+        },
+        "5": {
+          "title": "Erfolge, Wetter und Nintendos Geschenke",
+          "text": "Erfolge für jeden Spielstand, Schnee, Regen oder Nacht in den DS-Spielen, und Nintendos frühere Online-Geschenke sind zurück, ohne Verbindung."
+        },
         "6": {
           "text": "Sechs Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Japanisch) in Launcher, Pausenmenü, Anleitungen und Website, dazu von Spielern übersetzte Menüs auf Portugiesisch (Brasilien) und Polnisch."
         }

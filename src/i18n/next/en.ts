@@ -13,6 +13,18 @@ const next: NextTexts = {
           "title": "HD 3D up to ×8",
           "text": "Render from Original DS (256 × 192) up to 2048 × 1536 or Auto scale, with SMAA, texture filtering and optional HD text."
         },
+        "2": {
+          "title": "Smooth, at your pace",
+          "text": "60 pictures per second or \"Unlimited\", fast-forward, rewind, quick saves, and matches on Normal, Hard or Expert."
+        },
+        "4": {
+          "title": "Editors, mods and Randomizer",
+          "text": "Edit your saves with safety copies, change players, teams and shops, shuffle the game with the Randomizer, or play against a friend's team without the internet."
+        },
+        "5": {
+          "title": "Achievements, weather and Nintendo's gifts",
+          "text": "Achievements for each save, snow, rain or night in the DS games, and Nintendo's old online gifts back, without a connection."
+        },
         "6": {
           "text": "Six languages (English, French, Spanish, Italian, German, Japanese) in the launcher, pause menu, guides and website, plus Portuguese (Brazil) and Polish menus translated by players."
         }

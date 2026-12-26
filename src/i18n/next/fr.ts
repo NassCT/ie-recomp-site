@@ -13,6 +13,18 @@ const next: NextTexts = {
           "title": "Résolution 3D jusqu'à ×8",
           "text": "De la DS d'origine (256 × 192) jusqu'à 2048 × 1536 ou Auto, avec SMAA, lissage des textures et texte HD en option."
         },
+        "2": {
+          "title": "Fluide, à ton rythme",
+          "text": "60 images par seconde ou « Illimité », accélération, retour en arrière, sauvegardes rapides, et matchs en Normal, Difficile ou Expert."
+        },
+        "4": {
+          "title": "Éditeurs, mods et Randomizer",
+          "text": "Modifie tes sauvegardes avec des copies de sécurité, change joueurs, équipes et boutiques, mélange le jeu avec le Randomizer, ou affronte l'équipe d'un ami sans Internet."
+        },
+        "5": {
+          "title": "Succès, météo et cadeaux de Nintendo",
+          "text": "Des succès pour chaque sauvegarde, la neige, la pluie ou la nuit dans les jeux DS, et les anciens cadeaux en ligne de Nintendo de retour, sans connexion."
+        },
         "6": {
           "text": "Six langues (français, anglais, espagnol, italien, allemand, japonais) dans le launcher, le menu pause, les guides et le site, plus des menus en portugais (Brésil) et en polonais traduits par des joueurs."
         }
