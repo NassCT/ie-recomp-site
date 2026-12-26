@@ -24,7 +24,6 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     launcher: {
       added: [
         "**Quick saves and updates**: a quick save (F5) only loads in the version of the game that made it. Before an update, the What's new window now says how many will stop working and asks you to save in the game's own menu first.",
-        "**Wiki**: the places, chests, shops and players to recruit in your games, on the game's own maps. Search a name to see where it is, read from your own cartridge.",
         "**Friends' teams** (Saves › More): put your team in a small file, add a friend's to your save and play against it, without the internet, from the game's Multiplayer menu. A safety copy is made first.",
         "**Randomizer** (Mods page): pick a seed and what to shuffle: special techniques, opponents, formations, kits, shops, recruits. The same seed and options always give the same game, made from your own cartridge.",
         "**Editor: match rules and formations**: change what each side must do to win and how long the first half lasts, and drag each position of a formation on the pitch.",
@@ -33,7 +32,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Polish and Brazilian Portuguese**: the launcher and the pause menu, translated by players who are credited in Settings › About. What is not translated yet shows in English.",
       ],
       changed: [
-        "**Simpler settings**: eight pages instead of ten, with the same names and choices as the games' own pause menu. Backups now always include quick saves, within the space you choose.",
+        "**Simpler settings**: the pages of the pause menu, in the same order, with the same names and choices. Backups now always include quick saves, within the space you choose.",
         "**First start in your PC's language** when the launcher speaks it, in English otherwise. If you already use the launcher, nothing changes.",
         "**A clearer, sharper look**: one style on every page, sharp pictures from your cartridge, faces no longer cut, and text and buttons that grow with the window. The window can also be smaller, down to 960 × 600.",
         "**Easier with a screen reader or without a mouse**: every page was checked for accessibility, and the yellow frame only shows when you use the keyboard or a controller.",
@@ -101,7 +100,6 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     launcher: {
       added: [
         "**Sauvegardes rapides et mises à jour** : une sauvegarde rapide (F5) ne se charge que dans la version du jeu qui l'a faite. Avant une mise à jour, la fenêtre Nouveautés dit maintenant combien ne marcheront plus et te demande de sauvegarder d'abord dans le menu du jeu.",
-        "**Wiki** : les lieux, coffres, boutiques et joueurs à recruter de tes jeux, sur les cartes du jeu. Cherche un nom pour voir où il est ; tout est lu dans ta propre cartouche.",
         "**Équipes d'amis** (Sauvegardes › Plus) : mets ton équipe dans un petit fichier, ajoute celle d'un ami à ta sauvegarde et joue contre elle, sans Internet, depuis le menu Multijoueur du jeu. Une copie de sécurité est faite avant.",
         "**Randomizer** (page Mods) : choisis une graine et ce qu'il faut mélanger : supertechniques, adversaires, formations, tenues, boutiques, recrues. La même graine et les mêmes options donnent toujours le même jeu, fabriqué à partir de ta cartouche.",
         "**Éditeur : règles des matchs et formations** : change ce que chaque camp doit faire pour gagner et la durée de la première mi-temps, et déplace chaque place d'une formation sur le terrain.",
@@ -110,7 +108,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Polonais et portugais du Brésil** : le launcher et le menu pause, traduits par des joueurs crédités dans Paramètres › À propos. Ce qui n'est pas encore traduit s'affiche en anglais.",
       ],
       changed: [
-        "**Des paramètres plus simples** : huit pages au lieu de dix, avec les mêmes noms et les mêmes choix que le menu pause des jeux. Les copies de sécurité comprennent maintenant toujours les sauvegardes rapides, dans la place que tu choisis.",
+        "**Des paramètres plus simples** : les pages du menu pause, dans le même ordre, avec les mêmes noms et les mêmes choix. Les copies de sécurité comprennent maintenant toujours les sauvegardes rapides, dans la place que tu choisis.",
         "**Premier démarrage dans la langue de ton PC** quand le launcher la parle, sinon en anglais. Si tu utilises déjà le launcher, rien ne change.",
         "**Plus clair et plus net** : un seul style sur toutes les pages, des images nettes tirées de ta cartouche, des visages qui ne sont plus coupés, et un texte et des boutons qui grandissent avec la fenêtre. Elle peut aussi être plus petite, jusqu'à 960 × 600.",
         "**Plus facile avec un lecteur d'écran ou sans souris** : l'accessibilité de chaque page a été vérifiée, et le cadre jaune ne s'affiche que si tu utilises le clavier ou la manette.",
@@ -178,7 +176,6 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     launcher: {
       added: [
         "**Salvataggi rapidi e aggiornamenti**: un salvataggio rapido (F5) si carica solo nella versione del gioco che l'ha creato. Prima di un aggiornamento, la finestra Novità ora dice quanti smetteranno di funzionare e ti chiede di salvare prima nel menu del gioco.",
-        "**Wiki**: i luoghi, i forzieri, i negozi e i giocatori da reclutare dei tuoi giochi, sulle mappe del gioco. Cerca un nome per vedere dov'è, letto dalla tua cartuccia.",
         "**Squadre degli amici** (Salvataggi › Altro): metti la tua squadra in un piccolo file, aggiungi quella di un amico al tuo salvataggio e giocaci contro, senza internet, dal menu Multigiocatore del gioco. Prima viene fatta una copia di sicurezza.",
         "**Randomizer** (pagina Mod): scegli un seed e cosa rimescolare: tecniche speciali, avversari, moduli, divise, negozi, reclute. Lo stesso seed e le stesse opzioni danno sempre lo stesso gioco, creato dalla tua cartuccia.",
         "**Editor: regole delle partite e moduli**: cambia cosa deve fare ogni squadra per vincere e quanto dura il primo tempo, e trascina ogni posizione di un modulo sul campo.",
@@ -187,7 +184,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Polacco e portoghese brasiliano**: il launcher e il menu di pausa, tradotti da giocatori citati in Impostazioni › Informazioni. Ciò che non è ancora tradotto appare in inglese.",
       ],
       changed: [
-        "**Impostazioni più semplici**: otto pagine invece di dieci, con gli stessi nomi e le stesse scelte del menu di pausa dei giochi. Le copie di sicurezza ora comprendono sempre i salvataggi rapidi, nello spazio che scegli.",
+        "**Impostazioni più semplici**: le pagine del menu di pausa, nello stesso ordine, con gli stessi nomi e le stesse scelte. Le copie di sicurezza ora comprendono sempre i salvataggi rapidi, nello spazio che scegli.",
         "**Primo avvio nella lingua del tuo PC** quando il launcher la parla, altrimenti in inglese. Se usi già il launcher, non cambia nulla.",
         "**Un aspetto più chiaro e nitido**: un solo stile su tutte le pagine, immagini nitide dalla tua cartuccia, volti non più tagliati, e testo e pulsanti che crescono con la finestra. La finestra può anche essere più piccola, fino a 960 × 600.",
         "**Più facile con un lettore di schermo o senza mouse**: l'accessibilità di ogni pagina è stata controllata, e la cornice gialla appare solo quando usi la tastiera o un controller.",
@@ -255,7 +252,6 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     launcher: {
       added: [
         "**クイックセーブとアップデート**：クイックセーブ（F5）は、作ったときのゲームのバージョンでしか読み込めません。アップデートの前に、新機能のウィンドウが使えなくなる数を知らせ、先にゲーム内のメニューでセーブするようお願いします。",
-        "**Wiki**：あなたのゲームの場所、宝箱、ショップ、仲間にできる選手を、ゲーム内の地図で表示します。名前で検索すると場所がわかります。情報はあなたのカートリッジから読み取ります。",
         "**友だちのチーム**（セーブ › その他）：自分のチームを小さなファイルにして、友だちのチームを自分のセーブに追加し、インターネットなしでゲームの通信メニューから対戦できます。先に安全のためのコピーを作ります。",
         "**ランダマイザー**（MODページ）：シードとシャッフルするものを選びます：必殺技、対戦相手、フォーメーション、ユニフォーム、ショップ、仲間。同じシードと設定なら、いつも同じゲームになります。あなたのカートリッジから作ります。",
         "**エディター：試合のルールとフォーメーション**：両チームの勝つ条件と前半の長さを変えたり、フォーメーションの各ポジションをピッチ上でドラッグしたりできます。",
@@ -264,7 +260,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**ポーランド語とブラジルポルトガル語**：ランチャーとポーズメニューに対応しました。翻訳したプレイヤーの名前は設定 › 情報にあります。未翻訳の部分は英語で表示されます。",
       ],
       changed: [
-        "**設定をシンプルに**：10ページから8ページになり、名前と選択肢はゲームのポーズメニューと同じです。バックアップには、選んだ容量の範囲で、常にクイックセーブも含まれます。",
+        "**設定をシンプルに**：ページの順番、名前、選択肢がゲームのポーズメニューと同じになりました。バックアップには、選んだ容量の範囲で、常にクイックセーブも含まれます。",
         "**初回起動はPCの言語で**：ランチャーが対応していればその言語、なければ英語です。すでにランチャーを使っている場合は変わりません。",
         "**より見やすく、くっきりした画面**：全ページを同じスタイルにし、カートリッジの画像は鮮明に、顔は切れなくなり、文字とボタンはウィンドウに合わせて大きくなります。ウィンドウは960 × 600まで小さくできます。",
         "**画面読み上げやマウスなしでも使いやすく**：全ページのアクセシビリティを確認しました。黄色い枠は、キーボードかコントローラーを使うときだけ表示されます。",
@@ -332,7 +328,6 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     launcher: {
       added: [
         "**Guardados rápidos y actualizaciones**: un guardado rápido (F5) solo se carga en la versión del juego que lo hizo. Antes de una actualización, la ventana Novedades ahora dice cuántos dejarán de funcionar y te pide guardar antes en el menú del juego.",
-        "**Wiki**: los lugares, cofres, tiendas y jugadores por fichar de tus juegos, en los mapas del propio juego. Busca un nombre para ver dónde está, leído de tu propio cartucho.",
         "**Equipos de amigos** (Partidas › Más): pon tu equipo en un archivo pequeño, añade el de un amigo a tu partida y juega contra él, sin internet, desde el menú Multijugador del juego. Antes se hace una copia de seguridad.",
         "**Randomizer** (página Mods): elige una semilla y qué mezclar: supertécnicas, rivales, formaciones, equipaciones, tiendas, fichajes. La misma semilla y las mismas opciones dan siempre el mismo juego, hecho con tu propio cartucho.",
         "**Editor: reglas de partido y formaciones**: cambia lo que debe hacer cada equipo para ganar y cuánto dura la primera parte, y arrastra cada posición de una formación por el campo.",
@@ -341,7 +336,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Polaco y portugués de Brasil**: el lanzador y el menú de pausa, traducidos por jugadores que aparecen en Ajustes › Acerca de. Lo que aún no está traducido se ve en inglés.",
       ],
       changed: [
-        "**Ajustes más sencillos**: ocho páginas en vez de diez, con los mismos nombres y opciones que el menú de pausa de los juegos. Las copias de seguridad ahora incluyen siempre los guardados rápidos, dentro del espacio que elijas.",
+        "**Ajustes más sencillos**: las páginas del menú de pausa, en el mismo orden, con los mismos nombres y opciones. Las copias de seguridad ahora incluyen siempre los guardados rápidos, dentro del espacio que elijas.",
         "**Primer arranque en el idioma de tu PC** cuando el lanzador lo tiene, y en inglés si no. Si ya usas el lanzador, nada cambia.",
         "**Un aspecto más claro y nítido**: un solo estilo en todas las páginas, imágenes nítidas de tu cartucho, caras que ya no se cortan, y texto y botones que crecen con la ventana. La ventana también puede ser más pequeña, hasta 960 × 600.",
         "**Más fácil con lector de pantalla o sin ratón**: se ha revisado la accesibilidad de todas las páginas, y el marco amarillo solo aparece cuando usas el teclado o un mando.",
@@ -409,7 +404,6 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     launcher: {
       added: [
         "**Schnellspeicherungen und Updates**: Eine Schnellspeicherung (F5) lädt nur in der Spielversion, die sie erstellt hat. Vor einem Update sagt das Fenster Neuigkeiten jetzt, wie viele nicht mehr funktionieren werden, und bittet dich, zuerst im Menü des Spiels zu speichern.",
-        "**Wiki**: die Orte, Truhen, Läden und anwerbbaren Spieler deiner Spiele, auf den Karten des Spiels. Suche einen Namen, um zu sehen, wo er ist, ausgelesen aus deinem eigenen Modul.",
         "**Teams von Freunden** (Spielstände › Mehr): Pack dein Team in eine kleine Datei, füge das eines Freundes zu deinem Spielstand hinzu und spiele ohne Internet dagegen, über das Menü Mehrspieler des Spiels. Vorher wird eine Sicherung erstellt.",
         "**Randomizer** (Seite Mods): Wähle einen Seed und was gemischt wird: Spezialtechniken, Gegner, Formationen, Trikots, Läden, Rekruten. Derselbe Seed und dieselben Optionen ergeben immer dasselbe Spiel, erstellt aus deinem eigenen Modul.",
         "**Editor: Spielregeln und Formationen**: Ändere, was jede Seite zum Gewinnen tun muss und wie lange die erste Halbzeit dauert, und ziehe jede Position einer Formation über das Spielfeld.",
@@ -418,7 +412,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Polnisch und brasilianisches Portugiesisch**: Launcher und Pausenmenü, übersetzt von Spielern, die unter Einstellungen › Über genannt werden. Was noch nicht übersetzt ist, erscheint auf Englisch.",
       ],
       changed: [
-        "**Einfachere Einstellungen**: acht Seiten statt zehn, mit denselben Namen und Auswahlen wie im Pausenmenü der Spiele. Sicherungen enthalten jetzt immer die Schnellspeicherungen, innerhalb des Platzes, den du wählst.",
+        "**Einfachere Einstellungen**: die Seiten des Pausenmenüs, in derselben Reihenfolge, mit denselben Namen und Auswahlen. Sicherungen enthalten jetzt immer die Schnellspeicherungen, innerhalb des Platzes, den du wählst.",
         "**Erster Start in der Sprache deines PCs**, wenn der Launcher sie spricht, sonst auf Englisch. Wenn du den Launcher schon nutzt, ändert sich nichts.",
         "**Ein klareres, schärferes Aussehen**: ein Stil auf allen Seiten, scharfe Bilder aus deinem Modul, keine abgeschnittenen Gesichter mehr, und Text und Schaltflächen wachsen mit dem Fenster. Das Fenster kann auch kleiner sein, bis 960 × 600.",
         "**Leichter mit Screenreader oder ohne Maus**: Jede Seite wurde auf Barrierefreiheit geprüft, und der gelbe Rahmen erscheint nur, wenn du Tastatur oder Controller benutzt.",
