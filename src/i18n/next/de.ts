@@ -97,13 +97,13 @@ const next: NextTexts = {
       "compare": {
         "scenes": {
           "2": {
-            "caption": "Inazuma Eleven 3: Team Ogre Attacks!: natives HD-3D und 16:9-Breitbild."
+            "caption": "Inazuma Eleven 3: Team Oger greift an!: natives HD-3D und 16:9-Breitbild."
           }
         }
       },
       "ie3": {
         "h": "Inazuma Eleven 3 ist da",
-        "p": "Unsere eigene Open-Source-3DS-Engine bringt Inazuma Eleven 3 nativ auf den PC, mit dem Pausenmenü und dem Komfort der DS-Spiele. Die Geschichte von Team Ogre Attacks! wurde bis zum Ende gespielt; Bomb Blast und Lightning Bolt wurden kürzer getestet.",
+        "p": "Unsere eigene Open-Source-3DS-Engine bringt Inazuma Eleven 3 nativ auf den PC, mit dem Pausenmenü und dem Komfort der DS-Spiele. Die Geschichte von Team Oger greift an! wurde bis zum Ende gespielt; Explosion und Kettenblitz wurden kürzer getestet.",
         "points": [
           "Spielbar",
           "Sechs europäische Module",
@@ -177,7 +177,7 @@ const next: NextTexts = {
               "a": "Nein. Inazuma Eleven: Victory Road ist das neue Spiel von LEVEL-5 und Inazuma Eleven Re das offizielle Remake. IE Recomp ist ein unabhängiges, inoffizielles Fanprojekt, das die ursprünglichen DS- und 3DS- Spiele aus deinen eigenen Modulen neu kompiliert."
             },
             "5": {
-              "a": "19 verifizierte Module (13 Nintendo DS + 6 Nintendo 3DS Europa) werden automatisch mit Region-·-Sprache-Kennung erkannt: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES sowie Japanisch 2008 YEEJ als Vorschau), Inazuma Eleven 2 Feuersturm & Eissturm (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) und Inazuma Eleven 3 für Nintendo 3DS Europa (6 Editionen: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). Die Seite Kompatibilität listet sie alle auf."
+              "a": "19 verifizierte Module (13 Nintendo DS + 6 Nintendo 3DS Europa) werden automatisch mit Region-·-Sprache-Kennung erkannt: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES sowie Japanisch 2008 YEEJ als Vorschau), Inazuma Eleven 2 Feuersturm & Eissturm (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) und Inazuma Eleven 3 für Nintendo 3DS Europa (6 Editionen: Team Oger greift an! AXGP/AXGZ, Explosion AXBP/AXBZ, Kettenblitz AXSP/AXSZ). Die Seite Kompatibilität listet sie alle auf."
             }
           }
         },
@@ -229,7 +229,7 @@ const next: NextTexts = {
           },
           "1": {
             "q": "Welche Edition läuft am besten?",
-            "a": "Alle drei Editionen werden erkannt. In Team Ogre Attacks! ist die Geschichte am weitesten durchgespielt."
+            "a": "Alle drei Editionen werden erkannt. In Team Oger greift an! ist die Geschichte am weitesten durchgespielt."
           }
         }
       }

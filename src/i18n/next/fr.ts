@@ -103,7 +103,7 @@ const next: NextTexts = {
       },
       "ie3": {
         "h": "Inazuma Eleven 3 est là",
-        "p": "Notre propre moteur 3DS open source fait tourner Inazuma Eleven 3 nativement sur PC, avec le menu pause et le confort des jeux DS. L'histoire des Ogres attaquent ! a été jouée jusqu'au bout ; Bomb Blast et Lightning Bolt ont été essayés moins longtemps.",
+        "p": "Notre propre moteur 3DS open source fait tourner Inazuma Eleven 3 nativement sur PC, avec le menu pause et le confort des jeux DS. L'histoire des Ogres attaquent ! a été jouée jusqu'au bout ; Feu Explosif et Foudre Céleste ont été essayés moins longtemps.",
         "points": [
           "Jouable",
           "Six cartouches européennes",
@@ -177,7 +177,7 @@ const next: NextTexts = {
               "a": "Non. Inazuma Eleven: Victory Road est le nouveau jeu de LEVEL-5 et Inazuma Eleven Re son remake officiel. IE Recomp est un projet indépendant et non officiel créé par des fans pour recompiler les jeux Nintendo DS et 3DS d'origine depuis tes propres cartouches."
             },
             "5": {
-              "a": "19 cartouches vérifiées (13 Nintendo DS + 6 Nintendo 3DS Europe) sont détectées automatiquement avec leurs étiquettes Région · Langue : Inazuma Eleven (5 DS : YEEF FR, YEEP EU-EN, YEEI IT, YEES ES et le japonais 2008 YEEJ en Aperçu), Inazuma Eleven 2 Tempête de Feu et Tempête de Glace (8 DS : BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) et Inazuma Eleven 3 sur Nintendo 3DS Europe (6 éditions : Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). La page Compatibilité les liste toutes."
+              "a": "19 cartouches vérifiées (13 Nintendo DS + 6 Nintendo 3DS Europe) sont détectées automatiquement avec leurs étiquettes Région · Langue : Inazuma Eleven (5 DS : YEEF FR, YEEP EU-EN, YEEI IT, YEES ES et le japonais 2008 YEEJ en Aperçu), Inazuma Eleven 2 Tempête de Feu et Tempête de Glace (8 DS : BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) et Inazuma Eleven 3 sur Nintendo 3DS Europe (6 éditions : Les Ogres attaquent ! AXGP/AXGZ, Feu Explosif AXBP/AXBZ, Foudre Céleste AXSP/AXSZ). La page Compatibilité les liste toutes."
             }
           }
         },

@@ -95,6 +95,8 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Your keys in the game's texts**: on the English, French and German texts, dialogues and menus show your own keys instead of the stylus.",
         "**Match difficulty and text speed, as on DS**: Normal, Hard or Expert in 11-on-11 matches, and text at the game's pace, fast or instant.",
         "**Play with a controller only**: a stick moves a stylus cursor on the bottom screen, so the touch screen works on a TV or a handheld PC.",
+        "**The Nintendo Network content, without a connection**: the service has closed, so \"Update?\" (the game's Multiplayer menu) unlocks 32 shop items and 60 players to recruit directly.",
+        "**\"Link +\" without a second console** (Team Ogre Attacks!): 76 players to recruit and 32 sets of items, already on the cartridge.",
         "**Your save, safer**: the game is also kept in a readable .iesave file; the console's save file stays next to it for the launcher and the editors.",
         "**Accessibility, as on DS**: colour filters for colour blindness, pause menu size, high contrast, fewer flashes and \"Press instead of hold\".",
         "**Achievements and Discord**: 32 achievements in six languages, and a Discord presence that shows where you are and the score of a match.",
@@ -170,7 +172,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     },
     kit3ds: {
       added: [
-        "**Inazuma Eleven 3 sur PC** : le launcher prépare les six cartouches européennes de Bomb Blast, Lightning Bolt et Team Ogre Attacks! à partir de ta propre cartouche déchiffrée. L'histoire de Team Ogre Attacks! a été jouée jusqu'au générique. Bomb Blast et Lightning Bolt tournent avec le même moteur mais ont été essayés moins longtemps : garde une copie de ta sauvegarde et signale-nous ce qui ne va pas.",
+        "**Inazuma Eleven 3 sur PC** : le launcher prépare les six cartouches européennes de Feu Explosif, Foudre Céleste et Les Ogres attaquent ! à partir de ta propre cartouche déchiffrée. L'histoire des Ogres attaquent ! a été jouée jusqu'au générique. Feu Explosif et Foudre Céleste tournent avec le même moteur mais ont été essayés moins longtemps : garde une copie de ta sauvegarde et signale-nous ce qui ne va pas.",
         "**Le menu pause des jeux DS** : les mêmes pages, les mêmes mots et les mêmes raccourcis qu'Inazuma Eleven et Inazuma Eleven 2, dans les six langues : sauvegardes rapides, retour en arrière, accélération jusqu'à ×10, A automatique, schéma des commandes de la 3DS et langue du jeu (Auto par défaut).",
         "**Une image plus nette** : résolution 3D jusqu'à ×8 (avec un choix Auto), écran large avec un écran en grand et l'autre en petit par-dessus, lissage des contours, sprites 2D et texte nets, et une deuxième fenêtre pour l'autre écran. Le jeu te prévient quand ton PC ne suit pas la résolution choisie.",
         "**Images par seconde au choix** (Pause › Affichage) : 30 comme sur la 3DS, 60, ou « Illimité » si ton PC suit.",
@@ -178,6 +180,8 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Tes touches dans les textes du jeu** : sur les textes anglais, français et allemands, les dialogues et menus montrent tes touches au lieu du stylet.",
         "**Difficulté des matchs et vitesse du texte, comme sur DS** : Normal, Difficile ou Expert dans les matchs à 11, et un texte au rythme du jeu, rapide ou instantané.",
         "**Jouer seulement à la manette** : un stick déplace un curseur de stylet sur l'écran du bas, pour que l'écran tactile marche sur une télé ou une console PC portable.",
+        "**Le contenu du Nintendo Network, sans connexion** : le service a fermé, alors « Mettre à jour ? » (menu Multijoueur du jeu) débloque directement 32 articles à L'Étoffe des héros et 60 joueurs à recruter.",
+        "**« Link + » sans deuxième console** (Les Ogres attaquent !) : 76 joueurs à recruter et 32 lots d'objets, déjà sur la cartouche.",
         "**Ta sauvegarde, plus sûre** : la partie est aussi gardée dans un fichier .iesave lisible ; le fichier de la console reste à côté pour le launcher et les éditeurs.",
         "**Accessibilité, comme sur DS** : filtres de couleurs pour le daltonisme, taille du menu pause, contraste élevé, moins d'éclairs et « Appuyer au lieu de maintenir ».",
         "**Succès et Discord** : 32 succès dans les six langues, et une présence Discord qui montre où tu en es et le score d'un match.",
@@ -253,7 +257,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     },
     kit3ds: {
       added: [
-        "**Inazuma Eleven 3 su PC**: il launcher prepara le sei cartucce europee di Bomb Blast, Lightning Bolt e Team Ogre Attacks! a partire dalla tua cartuccia decifrata. La storia di Team Ogre Attacks! è stata giocata fino ai titoli di coda. Bomb Blast e Lightning Bolt usano lo stesso motore, ma sono stati provati per meno tempo: tieni una copia del tuo salvataggio e segnalaci quello che non va.",
+        "**Inazuma Eleven 3 su PC**: il launcher prepara le sei cartucce europee di Fuoco Esplosivo, Lampo Folgorante e Ogre all’attacco! a partire dalla tua cartuccia decifrata. La storia di Ogre all’attacco! è stata giocata fino ai titoli di coda. Fuoco Esplosivo e Lampo Folgorante usano lo stesso motore, ma sono stati provati per meno tempo: tieni una copia del tuo salvataggio e segnalaci quello che non va.",
         "**Il menu di pausa dei giochi DS**: le stesse pagine, le stesse parole e le stesse scorciatoie di Inazuma Eleven e Inazuma Eleven 2, in sei lingue: salvataggi rapidi, riavvolgimento, avanzamento rapido fino a ×10, A automatica, schema dei comandi del 3DS e lingua del gioco (Auto di base).",
         "**Un'immagine più nitida**: risoluzione 3D fino a ×8 (con una scelta Auto), schermo largo con uno schermo grande e l'altro piccolo sopra, smussatura dei bordi, sprite 2D e testo nitidi, e una seconda finestra per l'altro schermo. Il gioco ti avvisa quando il tuo PC non regge la risoluzione scelta.",
         "**Immagini al secondo a scelta** (Pausa › Schermo): 30 come su 3DS, 60, o \"Illimitato\" se il tuo PC regge.",
@@ -261,6 +265,8 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**I tuoi tasti nei testi del gioco**: nei testi inglesi, francesi e tedeschi, dialoghi e menu mostrano i tuoi tasti al posto dello stilo.",
         "**Difficoltà delle partite e velocità del testo, come su DS**: Normale, Difficile o Esperto nelle partite a 11, e testo al ritmo del gioco, veloce o istantaneo.",
         "**Gioca solo con il controller**: uno stick muove un cursore del pennino sullo schermo inferiore, così lo schermo touch funziona anche su una TV o un PC portatile da gioco.",
+        "**I contenuti del Nintendo Network, senza connessione**: il servizio è chiuso, quindi l'aggiornamento nel menu Multigiocatore del gioco sblocca direttamente 32 articoli in negozio e 60 giocatori da reclutare.",
+        "**\"Link +\" senza una seconda console** (Ogre all’attacco!): 76 giocatori da reclutare e 32 gruppi di oggetti, già sulla cartuccia.",
         "**Il tuo salvataggio, più sicuro**: la partita è salvata anche in un file .iesave leggibile; il file della console resta accanto per il launcher e gli editor.",
         "**Accessibilità, come su DS**: filtri colore per il daltonismo, dimensione del menu di pausa, contrasto elevato, meno lampi e \"Premi invece di tenere premuto\".",
         "**Obiettivi e Discord**: 32 obiettivi in sei lingue, e una presenza Discord che mostra dove sei e il punteggio di una partita.",
@@ -336,7 +342,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     },
     kit3ds: {
       added: [
-        "**イナズマイレブン3がPCで**：Bomb Blast、Lightning Bolt、Team Ogre Attacks!のヨーロッパ版カートリッジ6本を、復号した自分のカートリッジのデータからランチャーが準備します。Team Ogre Attacks!のストーリーはエンディングまでプレイ済みです。Bomb BlastとLightning Boltは同じエンジンで動きますが、確認した時間は短めです。セーブデータのコピーを取っておき、おかしな点があればお知らせください。",
+        "**イナズマイレブン3がPCで**：ボンバー、スパーク、ジ・オーガのヨーロッパ版カートリッジ6本を、復号した自分のカートリッジのデータからランチャーが準備します。ジ・オーガのストーリーはエンディングまでプレイ済みです。ボンバーとスパークは同じエンジンで動きますが、確認した時間は短めです。セーブデータのコピーを取っておき、おかしな点があればお知らせください。",
         "**DSのゲームと同じポーズメニュー**：イナズマイレブン、イナズマイレブン2と同じページ、用語、ショートカットを6言語で。クイックセーブ、巻き戻し、最大×10の早送り、自動A、3DSの操作図、ゲームの言語（初期設定は自動）。",
         "**よりくっきりした映像**：3D解像度は最大×8（自動も選べます）、片方の画面を大きく、もう片方を小さく重ねるワイド画面、エッジのスムージング、くっきりした2Dスプライトと文字、もう一方の画面用の2つ目のウィンドウ。選んだ解像度にPCが追いつかないときはゲームがお知らせします。",
         "**1秒あたりの画像数を選べます**（ポーズ › 表示）：3DSと同じ30、60、PCが追いつくなら「むせいげん」。",
@@ -344,6 +350,8 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**ゲーム内の文章が自分のキー表示に**：英語・フランス語・ドイツ語のテキストで、会話やメニューがタッチペンの代わりに自分のキーを示します。",
         "**試合の難易度とテキスト速度もDS版と同じ**：11人の試合でノーマル、ハード、エキスパート。テキストはゲーム本来、速い、一括。",
         "**コントローラーだけで遊べる**：スティックで下画面のタッチペンカーソルを動かせるので、テレビや携帯ゲーミングPCでもタッチ画面を使えます。",
+        "**ニンテンドーネットワークの内容を、接続なしで**：サービスは終了したため、ゲームのマルチプレイメニューの「更新」で、ショップの商品32点と仲間にできる選手60人がそのまま使えるようになります。",
+        "**「Link +」を2台目の本体なしで**（ジ・オーガ）：仲間にできる選手76人とアイテム32セット。どれもカートリッジに入っているものです。",
         "**より安全なセーブ**：進行は読みやすい.iesaveファイルにも保存され、本体のセーブファイルはランチャーとエディター用に隣に残ります。",
         "**アクセシビリティ、DSと同じく**：色覚サポートのカラーフィルター、ポーズメニューのサイズ、ハイコントラスト、フラッシュの軽減、「押し続けずに切り替え」。",
         "**実績とDiscord**：6言語の実績32個と、今いる場所や試合のスコアを表示するDiscordのステータス。",
@@ -419,7 +427,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     },
     kit3ds: {
       added: [
-        "**Inazuma Eleven 3 en PC**: el lanzador prepara los seis cartuchos europeos de Bomb Blast, Lightning Bolt y Team Ogre Attacks! a partir de tu propio cartucho descifrado. La historia de Team Ogre Attacks! se ha jugado hasta los créditos. Bomb Blast y Lightning Bolt usan el mismo motor, pero se han probado menos tiempo: guarda una copia de tu partida y cuéntanos lo que falle.",
+        "**Inazuma Eleven 3 en PC**: el lanzador prepara los seis cartuchos europeos de Fuego Explosivo, Rayo Celeste y ¡La amenaza del Ogro! a partir de tu propio cartucho descifrado. La historia de ¡La amenaza del Ogro! se ha jugado hasta los créditos. Fuego Explosivo y Rayo Celeste usan el mismo motor, pero se han probado menos tiempo: guarda una copia de tu partida y cuéntanos lo que falle.",
         "**El menú de pausa de los juegos de DS**: las mismas páginas, palabras y atajos que Inazuma Eleven e Inazuma Eleven 2, en seis idiomas: guardados rápidos, rebobinado, avance rápido hasta ×10, A automática, esquema de los controles de la 3DS e idioma del juego (Auto por defecto).",
         "**Una imagen más nítida**: resolución 3D hasta ×8 (con una opción Auto), pantalla panorámica con una pantalla grande y la otra pequeña encima, suavizado de bordes, sprites 2D y texto nítidos, y una segunda ventana para la otra pantalla. El juego te avisa cuando tu PC no puede con la resolución elegida.",
         "**Imágenes por segundo a elegir** (Pausa › Pantalla): 30 como en 3DS, 60, o «Ilimitado» si tu PC puede.",
@@ -427,6 +435,8 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Tus teclas en los textos del juego**: en los textos en inglés, francés y alemán, diálogos y menús muestran tus teclas en lugar del lápiz táctil.",
         "**Dificultad de los partidos y velocidad del texto, como en DS**: Normal, Difícil o Experto en los partidos de 11, y texto al ritmo del juego, rápido o instantáneo.",
         "**Jugar solo con el mando**: un stick mueve un cursor de lápiz por la pantalla inferior, para que la pantalla táctil funcione en una tele o un PC portátil de juegos.",
+        "**El contenido de Nintendo Network, sin conexión**: el servicio cerró, así que la actualización del menú Multijugador del juego desbloquea directamente 32 artículos en la tienda y 60 jugadores para fichar.",
+        "**«Link +» sin una segunda consola** (¡La amenaza del Ogro!): 76 jugadores para fichar y 32 lotes de objetos, ya en el cartucho.",
         "**Tu partida, más segura**: también se guarda en un archivo .iesave legible; el archivo de la consola queda al lado para el lanzador y los editores.",
         "**Accesibilidad, como en DS**: filtros de color para el daltonismo, tamaño del menú de pausa, alto contraste, menos destellos y \"Pulsar en vez de mantener\".",
         "**Logros y Discord**: 32 logros en seis idiomas, y una presencia de Discord que muestra dónde estás y el marcador de un partido.",
@@ -502,7 +512,7 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
     },
     kit3ds: {
       added: [
-        "**Inazuma Eleven 3 auf dem PC**: Der Launcher bereitet die sechs europäischen Module von Bomb Blast, Lightning Bolt und Team Ogre Attacks! aus deinem eigenen entschlüsselten Modul vor. Die Story von Team Ogre Attacks! wurde bis zum Abspann gespielt. Bomb Blast und Lightning Bolt laufen mit derselben Engine, wurden aber kürzer getestet: Behalte eine Kopie deines Spielstands und melde uns, was nicht stimmt.",
+        "**Inazuma Eleven 3 auf dem PC**: Der Launcher bereitet die sechs europäischen Module von Explosion, Kettenblitz und Team Oger greift an! aus deinem eigenen entschlüsselten Modul vor. Die Story von Team Oger greift an! wurde bis zum Abspann gespielt. Explosion und Kettenblitz laufen mit derselben Engine, wurden aber kürzer getestet: Behalte eine Kopie deines Spielstands und melde uns, was nicht stimmt.",
         "**Das Pausenmenü der DS-Spiele**: dieselben Seiten, Wörter und Kurzbefehle wie Inazuma Eleven und Inazuma Eleven 2, in sechs Sprachen: Schnellspeicherungen, Zurückspulen, Vorspulen bis ×10, Auto-A, das Steuerungsschema des 3DS und die Spielsprache (standardmäßig Auto).",
         "**Ein schärferes Bild**: 3D-Auflösung bis ×8 (mit einer Auto-Wahl), Breitbild mit einem großen Bildschirm und dem anderen klein darüber, Kantenglättung, scharfe 2D-Sprites und Texte und ein zweites Fenster für den anderen Bildschirm. Das Spiel sagt dir, wenn dein PC mit der gewählten Auflösung nicht mitkommt.",
         "**Bilder pro Sekunde zur Wahl** (Pause › Anzeige): 30 wie auf dem 3DS, 60 oder „Unbegrenzt“, wenn dein PC mitkommt.",
@@ -510,6 +520,8 @@ const NOTES: Record<Lang, Record<Product | 'launcherIe3', ReleaseNotes[string]>>
         "**Deine Tasten in den Spieltexten**: In den englischen, französischen und deutschen Texten zeigen Dialoge und Menüs deine Tasten statt des Stylus.",
         "**Spielschwierigkeit und Textgeschwindigkeit wie auf DS**: Normal, Schwer oder Experte in 11-gegen-11-Spielen, Text im Spieltempo, schnell oder sofort.",
         "**Nur mit dem Controller spielen**: Ein Stick bewegt einen Stift-Cursor auf dem unteren Bildschirm, damit der Touchscreen auch am Fernseher oder auf einem Handheld-PC funktioniert.",
+        "**Die Inhalte des Nintendo Network, ohne Verbindung**: Der Dienst ist geschlossen, deshalb schaltet die Aktualisierung im Mehrspieler-Menü des Spiels direkt 32 Artikel im Laden und 60 anwerbbare Spieler frei.",
+        "**„Link +“ ohne zweite Konsole** (Team Oger greift an!): 76 anwerbbare Spieler und 32 Gegenstandspakete, schon auf dem Modul.",
         "**Dein Spielstand, sicherer**: Er liegt zusätzlich in einer lesbaren .iesave-Datei; die Datei der Konsole bleibt für Launcher und Editoren daneben.",
         "**Barrierefreiheit wie auf dem DS**: Farbfilter bei Farbenblindheit, Größe des Pausenmenüs, hoher Kontrast, weniger Blitze und „Drücken statt halten“.",
         "**Erfolge und Discord**: 32 Erfolge in sechs Sprachen und ein Discord-Status, der zeigt, wo du bist und wie ein Spiel steht.",

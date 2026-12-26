@@ -97,13 +97,13 @@ const next: NextTexts = {
       "compare": {
         "scenes": {
           "2": {
-            "caption": "Inazuma Eleven 3: Team Ogre Attacks!: 3D HD nativo y pantalla panorámica 16:9."
+            "caption": "Inazuma Eleven 3: ¡La amenaza del Ogro!: 3D HD nativo y pantalla panorámica 16:9."
           }
         }
       },
       "ie3": {
         "h": "Inazuma Eleven 3 ya está aquí",
-        "p": "Nuestro motor 3DS de código abierto ejecuta Inazuma Eleven 3 de forma nativa en PC, con el menú de pausa y las comodidades de los juegos de DS. La historia de Team Ogre Attacks! se ha jugado hasta el final; Bomb Blast y Lightning Bolt se han probado menos tiempo.",
+        "p": "Nuestro motor 3DS de código abierto ejecuta Inazuma Eleven 3 de forma nativa en PC, con el menú de pausa y las comodidades de los juegos de DS. La historia de ¡La amenaza del Ogro! se ha jugado hasta el final; Fuego Explosivo y Rayo Celeste se han probado menos tiempo.",
         "points": [
           "Jugable",
           "Seis cartuchos europeos",
@@ -177,7 +177,7 @@ const next: NextTexts = {
               "a": "No. Inazuma Eleven: Victory Road es el nuevo juego de LEVEL-5 e Inazuma Eleven Re es su remake oficial. IE Recomp es un proyecto independiente y no oficial de fans que recompila los juegos originales de Nintendo DS y 3DS desde tus propios cartuchos."
             },
             "5": {
-              "a": "Se detectan automáticamente 19 cartuchos verificados (13 de Nintendo DS + 6 de Nintendo 3DS Europa) con etiquetas Región · Idioma: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES y el japonés 2008 YEEJ en Vista previa), Inazuma Eleven 2 Tormenta de Fuego y Ventisca Eterna (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) e Inazuma Eleven 3 en Nintendo 3DS Europa (6 ediciones: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). La página Compatibilidad los muestra todos."
+              "a": "Se detectan automáticamente 19 cartuchos verificados (13 de Nintendo DS + 6 de Nintendo 3DS Europa) con etiquetas Región · Idioma: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES y el japonés 2008 YEEJ en Vista previa), Inazuma Eleven 2 Tormenta de Fuego y Ventisca Eterna (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) e Inazuma Eleven 3 en Nintendo 3DS Europa (6 ediciones: ¡La amenaza del Ogro! AXGP/AXGZ, Fuego Explosivo AXBP/AXBZ, Rayo Celeste AXSP/AXSZ). La página Compatibilidad los muestra todos."
             }
           }
         },
@@ -229,7 +229,7 @@ const next: NextTexts = {
           },
           "1": {
             "q": "¿Qué edición funciona mejor?",
-            "a": "Se reconocen las tres ediciones. Team Ogre Attacks! es la que más lejos se ha jugado."
+            "a": "Se reconocen las tres ediciones. ¡La amenaza del Ogro! es la que más lejos se ha jugado."
           }
         }
       }
