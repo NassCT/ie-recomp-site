@@ -6,9 +6,9 @@
 // Inazuma Eleven 3 comes out on its own, so it has its own switch.
 export const NEXT_RELEASE = {
   /** Launcher and DS game kit (Inazuma Eleven and Inazuma Eleven 2). */
-  desktop: { out: false, date: '2026-12-28', launcher: '0.1.34', kitDs: '0.1.65' },
+  desktop: { out: false, date: '2026-12-26', launcher: '0.1.34', kitDs: '0.1.65' },
   /** Inazuma Eleven 3: the first 3DS game kit. */
-  ie3: { out: false, date: '2026-12-28', kit3ds: '0.1.0' },
+  ie3: { out: false, date: '2026-12-26', kit3ds: '0.1.0' },
 };
 
 export type Part = keyof typeof NEXT_RELEASE;
