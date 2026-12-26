@@ -86,33 +86,33 @@ const next: NextTexts = {
   ie3: typeof __NEXT_IE3__ !== 'undefined' && !__NEXT_IE3__ ? {} : {
     "seo": {
       "ie3": {
-        "title": "Inazuma Eleven 3 sur PC (3DS, Aperçu) — IE Recomp",
-        "description": "Inazuma Eleven 3 sur PC en Aperçu, avec ta cartouche 3DS européenne : 3D HD, écran large, sauvegardes rapides, succès. Gratuit et open source."
+        "title": "Inazuma Eleven 3 sur PC (3DS) — IE Recomp",
+        "description": "Inazuma Eleven 3 sur PC, avec ta cartouche 3DS européenne : 3D HD, écran large, sauvegardes rapides, succès. Gratuit et open source."
       },
       "compat": {
-        "description": "Ta cartouche marche-t-elle sur PC ? Inazuma Eleven et Inazuma Eleven 2 (DS) sont jouables avec IE Recomp ; Inazuma Eleven 3 (3DS) est en Aperçu."
+        "description": "Ta cartouche marche-t-elle sur PC ? Inazuma Eleven, Inazuma Eleven 2 (DS) et Inazuma Eleven 3 (3DS) sont jouables avec IE Recomp."
       }
     },
     "home": {
       "compare": {
         "scenes": {
           "2": {
-            "caption": "Inazuma Eleven 3 : Les Ogres attaquent ! dans l'Aperçu : 3D HD native et écran large 16:9."
+            "caption": "Inazuma Eleven 3 : Les Ogres attaquent ! : 3D HD native et écran large 16:9."
           }
         }
       },
       "ie3": {
-        "h": "Inazuma Eleven 3 arrive en Aperçu",
-        "p": "Notre propre moteur 3DS open source fait tourner Inazuma Eleven 3 nativement sur PC, avec le menu pause et le confort des jeux DS. C'est un aperçu : l'histoire a été jouée le plus loin sur Les Ogres attaquent !",
+        "h": "Inazuma Eleven 3 est là",
+        "p": "Notre propre moteur 3DS open source fait tourner Inazuma Eleven 3 nativement sur PC, avec le menu pause et le confort des jeux DS. L'histoire des Ogres attaquent ! a été jouée jusqu'au bout ; Bomb Blast et Lightning Bolt ont été essayés moins longtemps.",
         "points": [
-          "Aperçu",
+          "Jouable",
           "Six cartouches européennes",
           "Copie .3ds / .cci déchiffrée de ta cartouche"
         ]
       },
       "gamesPreview": {
         "2": {
-          "status": "Aperçu",
+          "status": "Jouable",
           "desc": "3D HD nette, écran large, sauvegardes rapides, retour en arrière, matchs sans souris et 32 succès."
         }
       }
@@ -120,13 +120,13 @@ const next: NextTexts = {
     "games": {
       "cards": {
         "2": {
-          "status": "Aperçu",
-          "summary": "Tourne sur ie-recomp-engine-3ds, notre moteur MIT pour Nintendo 3DS. Il te faut un dump .3ds / .cci déchiffré de ta propre cartouche européenne. L'aperçu apporte une 3D HD nette (×2 à ×4), l'écran large, les sauvegardes rapides et le retour en arrière, 32 succès, la présence Discord et le résumé de tes sauvegardes dans le launcher."
+          "status": "Jouable",
+          "summary": "Tourne sur ie-recomp-engine-3ds, notre moteur MIT pour Nintendo 3DS. Il te faut un dump .3ds / .cci déchiffré de ta propre cartouche européenne. Il apporte une 3D HD nette (×2 à ×8), l'écran large, les sauvegardes rapides et le retour en arrière, 32 succès, la présence Discord et le résumé de tes sauvegardes dans le launcher."
         }
       },
       "gallery": {
         "2": {
-          "title": "IE3 3DS (Aperçu)"
+          "title": "IE3 3DS"
         }
       },
       "matrixRows": {
@@ -134,18 +134,18 @@ const next: NextTexts = {
           "Inazuma Eleven 3 (6 cartouches EU)",
           "Nintendo 3DS",
           "✓ Auto / 16:9 / 21:9",
-          "✓ Jusqu'à ×4",
+          "✓ Jusqu'à ×8",
           "✓ Intégré",
           "✓ Intégré",
           "✓ 32 (585 pts)",
-          "Aperçu"
+          "Jouable"
         ]
       }
     },
     "compat": {
       "notes": {
-        "ie3First": "Aperçu : joue avec ta cartouche ; c'est ici que l'histoire a été jouée le plus loin.",
-        "ie3Next": "Aperçu : testé seulement jusqu'au début de l'histoire."
+        "ie3First": "Histoire jouée jusqu'au bout.",
+        "ie3Next": "Même moteur, essayé moins longtemps : dis-nous ce qui ne va pas."
       },
       "needP": "Ta propre cartouche et un ordinateur sous Windows 10/11, Linux (Steam Deck compris) ou macOS. Le launcher construit le jeu à partir d'une copie de ta cartouche ; IE Recomp ne contient jamais de données du jeu. Pour Inazuma Eleven 3, il faut une copie déchiffrée de ta propre cartouche européenne."
     },
@@ -177,7 +177,7 @@ const next: NextTexts = {
               "a": "Non. Inazuma Eleven: Victory Road est le nouveau jeu de LEVEL-5 et Inazuma Eleven Re son remake officiel. IE Recomp est un projet indépendant et non officiel créé par des fans pour recompiler les jeux Nintendo DS et 3DS d'origine depuis tes propres cartouches."
             },
             "5": {
-              "a": "19 cartouches vérifiées (13 Nintendo DS + 6 Nintendo 3DS Europe) sont détectées automatiquement avec leurs étiquettes Région · Langue : Inazuma Eleven (5 DS : YEEF FR, YEEP EU-EN, YEEI IT, YEES ES et le japonais 2008 YEEJ en Aperçu), Inazuma Eleven 2 Tempête de Feu et Tempête de Glace (8 DS : BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) et Inazuma Eleven 3 sur Nintendo 3DS Europe (6 éditions en aperçu : Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). La page Compatibilité les liste toutes."
+              "a": "19 cartouches vérifiées (13 Nintendo DS + 6 Nintendo 3DS Europe) sont détectées automatiquement avec leurs étiquettes Région · Langue : Inazuma Eleven (5 DS : YEEF FR, YEEP EU-EN, YEEI IT, YEES ES et le japonais 2008 YEEJ en Aperçu), Inazuma Eleven 2 Tempête de Feu et Tempête de Glace (8 DS : BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) et Inazuma Eleven 3 sur Nintendo 3DS Europe (6 éditions : Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). La page Compatibilité les liste toutes."
             }
           }
         },
@@ -191,10 +191,10 @@ const next: NextTexts = {
         "3": {
           "items": {
             "1": {
-              "a": "Sur les jeux DS, la 3D est calculée par le processeur : dans Menu pause › Affichage, mets la résolution 3D sur ×2 (512 × 384) ou Auto, et « Images par seconde » sur « DS d’origine ». Sur Inazuma Eleven 3 (3DS), le rendu passe par le GPU en Vulkan, ou Metal sur Mac, en ×2 ou ×4 net."
+              "a": "Sur les jeux DS, la 3D est calculée par le processeur : dans Menu pause › Affichage, mets la résolution 3D sur ×2 (512 × 384) ou Auto, et « Images par seconde » sur « DS d’origine ». Sur Inazuma Eleven 3 (3DS), le rendu passe par le GPU en Vulkan, ou Metal sur Mac, net jusqu'à ×8."
             },
             "2": {
-              "a": "Oui ! IE Recomp est référencé sur Decomp Buddy et RecompLauncher. Depuis le launcher 0.1.33, le jeu envoie ses succès à RecompLauncher, et 32 succès (585 pts) sont disponibles dans l'aperçu d'Inazuma Eleven 3 (3DS)."
+              "a": "Oui ! IE Recomp est référencé sur Decomp Buddy et RecompLauncher. Depuis le launcher 0.1.33, le jeu envoie ses succès à RecompLauncher, et 32 succès (585 pts) sont disponibles dans Inazuma Eleven 3 (3DS)."
             }
           }
         }
@@ -217,7 +217,7 @@ const next: NextTexts = {
     },
     "gamePages": {
       "ie3": {
-        "lead": "Joue à Inazuma Eleven 3 avec ta propre cartouche 3DS européenne sous Windows, Linux et macOS, en 3D HD et écran large. C'est un aperçu.",
+        "lead": "Joue à Inazuma Eleven 3 avec ta propre cartouche 3DS européenne sous Windows, Linux et macOS, en 3D HD et écran large.",
         "points": {
           "3": {
             "text": "Avec la présence Discord et le résumé des sauvegardes dans le launcher."
@@ -225,7 +225,7 @@ const next: NextTexts = {
         },
         "faq": {
           "0": {
-            "a": "Oui, en aperçu : ajoute ta propre cartouche européenne dans le launcher. Certaines choses sont encore à tester."
+            "a": "Oui : ajoute ta propre cartouche européenne dans le launcher. Garde une copie de ta sauvegarde et dis-nous ce qui ne va pas."
           },
           "1": {
             "q": "Quelle version marche le mieux ?",

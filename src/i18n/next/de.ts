@@ -86,33 +86,33 @@ const next: NextTexts = {
   ie3: typeof __NEXT_IE3__ !== 'undefined' && !__NEXT_IE3__ ? {} : {
     "seo": {
       "ie3": {
-        "title": "Inazuma Eleven 3 am PC (3DS, Vorschau) — IE Recomp",
-        "description": "Inazuma Eleven 3 am PC als Vorschau, mit deinem europäischen 3DS-Modul: HD-3D, Breitbild, Schnellspeichern, Erfolge. Kostenlos und Open Source."
+        "title": "Inazuma Eleven 3 am PC (3DS) — IE Recomp",
+        "description": "Inazuma Eleven 3 am PC, mit deinem europäischen 3DS-Modul: HD-3D, Breitbild, Schnellspeichern, Erfolge. Kostenlos und Open Source."
       },
       "compat": {
-        "description": "Läuft dein Modul am PC? Inazuma Eleven und Inazuma Eleven 2 (DS) sind mit IE Recomp spielbar; Inazuma Eleven 3 (3DS) ist in der Vorschau."
+        "description": "Läuft dein Modul am PC? Inazuma Eleven, Inazuma Eleven 2 (DS) und Inazuma Eleven 3 (3DS) sind mit IE Recomp spielbar."
       }
     },
     "home": {
       "compare": {
         "scenes": {
           "2": {
-            "caption": "Inazuma Eleven 3: Team Ogre Attacks! in der Vorschau: natives HD-3D und 16:9-Breitbild."
+            "caption": "Inazuma Eleven 3: Team Ogre Attacks!: natives HD-3D und 16:9-Breitbild."
           }
         }
       },
       "ie3": {
-        "h": "Inazuma Eleven 3 ist als Vorschau da",
-        "p": "Unsere eigene Open-Source-3DS-Engine bringt Inazuma Eleven 3 nativ auf den PC, mit dem Pausenmenü und dem Komfort der DS-Spiele. Es ist eine Vorschau: Am weitesten durchgespielt ist die Geschichte in Team Ogre Attacks!",
+        "h": "Inazuma Eleven 3 ist da",
+        "p": "Unsere eigene Open-Source-3DS-Engine bringt Inazuma Eleven 3 nativ auf den PC, mit dem Pausenmenü und dem Komfort der DS-Spiele. Die Geschichte von Team Ogre Attacks! wurde bis zum Ende gespielt; Bomb Blast und Lightning Bolt wurden kürzer getestet.",
         "points": [
-          "Vorschau",
+          "Spielbar",
           "Sechs europäische Module",
           "Entschlüsselter .3ds- / .cci-Dump deines Moduls"
         ]
       },
       "gamesPreview": {
         "2": {
-          "status": "Vorschau",
+          "status": "Spielbar",
           "desc": "Scharfes HD-3D, Breitbild, Schnellspeichern, Zurückspulen, Spiele ohne Maus und 32 Erfolge."
         }
       }
@@ -120,13 +120,13 @@ const next: NextTexts = {
     "games": {
       "cards": {
         "2": {
-          "status": "Vorschau",
-          "summary": "Läuft auf ie-recomp-engine-3ds, unserer eigenen MIT-Engine für Nintendo 3DS. Du brauchst einen entschlüsselten .3ds- / .cci-Dump deines eigenen europäischen Moduls. Die Vorschau bietet scharfes HD-3D (×2 bis ×4), Breitbild, Schnellspeichern und Zurückspulen, 32 Erfolge, Discord-Status und Spielstand-Übersichten im Launcher."
+          "status": "Spielbar",
+          "summary": "Läuft auf ie-recomp-engine-3ds, unserer eigenen MIT-Engine für Nintendo 3DS. Du brauchst einen entschlüsselten .3ds- / .cci-Dump deines eigenen europäischen Moduls. Es bietet scharfes HD-3D (×2 bis ×8), Breitbild, Schnellspeichern und Zurückspulen, 32 Erfolge, Discord-Status und Spielstand-Übersichten im Launcher."
         }
       },
       "gallery": {
         "2": {
-          "title": "IE3 3DS (Vorschau)"
+          "title": "IE3 3DS"
         }
       },
       "matrixRows": {
@@ -134,18 +134,18 @@ const next: NextTexts = {
           "Inazuma Eleven 3 (6 EU-Module)",
           "Nintendo 3DS",
           "✓ Auto / 16:9 / 21:9",
-          "✓ Bis ×4",
+          "✓ Bis ×8",
           "✓ Integriert",
           "✓ Integriert",
           "✓ 32 (585 Pkt.)",
-          "Vorschau"
+          "Spielbar"
         ]
       }
     },
     "compat": {
       "notes": {
-        "ie3First": "Vorschau: Spiele mit deinem Modul; hier ist die Geschichte am weitesten durchgespielt.",
-        "ie3Next": "Vorschau: nur bis zum Anfang der Geschichte getestet."
+        "ie3First": "Geschichte bis zum Ende gespielt.",
+        "ie3Next": "Dieselbe Engine, kürzer getestet: Sag uns, was nicht klappt."
       },
       "needP": "Dein eigenes Modul und einen Computer mit Windows 10/11, Linux (inklusive Steam Deck) oder macOS. Der Launcher erstellt das Spiel aus einer Kopie deines Moduls; IE Recomp enthält nie Spieldaten. Für Inazuma Eleven 3 brauchst du eine entschlüsselte Kopie deines eigenen europäischen Moduls."
     },
@@ -177,7 +177,7 @@ const next: NextTexts = {
               "a": "Nein. Inazuma Eleven: Victory Road ist das neue Spiel von LEVEL-5 und Inazuma Eleven Re das offizielle Remake. IE Recomp ist ein unabhängiges, inoffizielles Fanprojekt, das die ursprünglichen DS- und 3DS- Spiele aus deinen eigenen Modulen neu kompiliert."
             },
             "5": {
-              "a": "19 verifizierte Module (13 Nintendo DS + 6 Nintendo 3DS Europa) werden automatisch mit Region-·-Sprache-Kennung erkannt: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES sowie Japanisch 2008 YEEJ als Vorschau), Inazuma Eleven 2 Feuersturm & Eissturm (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) und Inazuma Eleven 3 für Nintendo 3DS Europa (6 Editionen in der Vorschau: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). Die Seite Kompatibilität listet sie alle auf."
+              "a": "19 verifizierte Module (13 Nintendo DS + 6 Nintendo 3DS Europa) werden automatisch mit Region-·-Sprache-Kennung erkannt: Inazuma Eleven (5 DS: YEEF FR, YEEP EU-EN, YEEI IT, YEES ES sowie Japanisch 2008 YEEJ als Vorschau), Inazuma Eleven 2 Feuersturm & Eissturm (8 DS: BEEF/BEBF FR, BEEP/BEBP EU-EN, BEEI/BEBI IT, BEES/BEBS ES) und Inazuma Eleven 3 für Nintendo 3DS Europa (6 Editionen: Team Ogre Attacks! AXGP/AXGZ, Bomb Blast AXBP/AXBZ, Lightning Bolt AXSP/AXSZ). Die Seite Kompatibilität listet sie alle auf."
             }
           }
         },
@@ -191,10 +191,10 @@ const next: NextTexts = {
         "3": {
           "items": {
             "1": {
-              "a": "Bei den DS-Spielen läuft 3D auf dem Prozessor: Stelle im Pausenmenü › Anzeige die 3D-Auflösung auf ×2 (512 × 384) oder Automatisch und „Bilder pro Sekunde“ auf „Original-DS“. Bei Inazuma Eleven 3 (3DS) läuft die Grafik auf der GPU über Vulkan (auf dem Mac Metal) in scharfem ×2 oder ×4."
+              "a": "Bei den DS-Spielen läuft 3D auf dem Prozessor: Stelle im Pausenmenü › Anzeige die 3D-Auflösung auf ×2 (512 × 384) oder Automatisch und „Bilder pro Sekunde“ auf „Original-DS“. Bei Inazuma Eleven 3 (3DS) läuft die Grafik auf der GPU über Vulkan (auf dem Mac Metal) scharf bis ×8."
             },
             "2": {
-              "a": "Ja! IE Recomp ist auf Decomp Buddy und RecompLauncher gelistet. Seit Launcher 0.1.33 sendet das Spiel seine Erfolge an RecompLauncher, und 32 Erfolge (585 Pkt.) gibt es in der Vorschau von Inazuma Eleven 3 (3DS)."
+              "a": "Ja! IE Recomp ist auf Decomp Buddy und RecompLauncher gelistet. Seit Launcher 0.1.33 sendet das Spiel seine Erfolge an RecompLauncher, und 32 Erfolge (585 Pkt.) gibt es in Inazuma Eleven 3 (3DS)."
             }
           }
         }
@@ -217,7 +217,7 @@ const next: NextTexts = {
     },
     "gamePages": {
       "ie3": {
-        "lead": "Spiele Inazuma Eleven 3 mit deinem eigenen europäischen 3DS-Modul unter Windows, Linux und macOS, in HD-3D und Breitbild. Es ist eine Vorschau.",
+        "lead": "Spiele Inazuma Eleven 3 mit deinem eigenen europäischen 3DS-Modul unter Windows, Linux und macOS, in HD-3D und Breitbild.",
         "points": {
           "3": {
             "text": "Mit Discord-Status und Spielstand-Übersicht im Launcher."
@@ -225,7 +225,7 @@ const next: NextTexts = {
         },
         "faq": {
           "0": {
-            "a": "Ja, als Vorschau: Füge dein eigenes europäisches Modul im Launcher hinzu. Manches wird noch getestet."
+            "a": "Ja: Füge dein eigenes europäisches Modul im Launcher hinzu. Behalte eine Kopie deines Spielstands und sag uns, was nicht klappt."
           },
           "1": {
             "q": "Welche Edition läuft am besten?",

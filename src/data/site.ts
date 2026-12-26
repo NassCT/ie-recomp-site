@@ -147,12 +147,12 @@ export const GAMES: readonly Game[] = [
   {
     id: 'ie3', name: 'Inazuma Eleven 3', platform: '3ds', status: IE3_SHOWN ? 'playable' : 'dev',
     cartridges: [
-      c('AXGP', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'preview' : 'soon', 'ie3First'),
-      c('AXGZ', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'preview' : 'soon', 'ie3First'),
-      c('AXBP', 'Bomb Blast', 'bomb', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'preview' : 'soon', 'ie3Next'),
-      c('AXBZ', 'Bomb Blast', 'bomb', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'preview' : 'soon', 'ie3Next'),
-      c('AXSP', 'Lightning Bolt', 'spark', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'preview' : 'soon', 'ie3Next'),
-      c('AXSZ', 'Lightning Bolt', 'spark', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'preview' : 'soon', 'ie3Next'),
+      c('AXGP', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'playable' : 'soon', 'ie3First'),
+      c('AXGZ', 'Team Ogre Attacks!', 'ogre', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'playable' : 'soon', 'ie3First'),
+      c('AXBP', 'Bomb Blast', 'bomb', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'playable' : 'soon', 'ie3Next'),
+      c('AXBZ', 'Bomb Blast', 'bomb', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'playable' : 'soon', 'ie3Next'),
+      c('AXSP', 'Lightning Bolt', 'spark', 'EU', ['en', 'fr', 'de'], IE3_SHOWN ? 'playable' : 'soon', 'ie3Next'),
+      c('AXSZ', 'Lightning Bolt', 'spark', 'EU', ['en', 'es', 'it'], IE3_SHOWN ? 'playable' : 'soon', 'ie3Next'),
     ],
   },
 ];
