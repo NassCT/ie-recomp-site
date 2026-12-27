@@ -86,7 +86,7 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
     },
     features: {
       h: 'What each game can do',
-      lead: 'The features of the port, game by game, with the next versions of the launcher and the game kits.',
+      lead: 'The features of the port, game by game, in the current versions of the launcher and the game kits.',
       col: 'Feature',
       support: { yes: 'Yes', part: 'Partly', no: 'Not yet' },
       unreleased: 'Not released yet',
@@ -149,7 +149,7 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
     },
     features: {
       h: 'Ce que fait chaque jeu',
-      lead: 'Les fonctions du portage, jeu par jeu, avec les prochaines versions du launcher et des kits de jeu.',
+      lead: 'Les fonctions du portage, jeu par jeu, dans les versions actuelles du launcher et des kits de jeu.',
       col: 'Fonction',
       support: { yes: 'Oui', part: 'En partie', no: 'Pas encore' },
       unreleased: 'Pas encore sorti',
@@ -212,7 +212,7 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
     },
     features: {
       h: 'Cosa fa ogni gioco',
-      lead: 'Le funzioni del port, gioco per gioco, con le prossime versioni del launcher e dei kit di gioco.',
+      lead: 'Le funzioni del port, gioco per gioco, nelle versioni attuali del launcher e dei kit di gioco.',
       col: 'Funzione',
       support: { yes: 'Sì', part: 'In parte', no: 'Non ancora' },
       unreleased: 'Non ancora uscito',
@@ -275,7 +275,7 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
     },
     features: {
       h: '各ゲームでできること',
-      lead: 'ランチャーとゲームキットの次のバージョンでの、移植版の機能をゲームごとにまとめました。',
+      lead: 'ランチャーとゲームキットの現在のバージョンでの、移植版の機能をゲームごとにまとめました。',
       col: '機能',
       support: { yes: '対応', part: '一部', no: '未対応' },
       unreleased: '未公開',
@@ -338,7 +338,7 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
     },
     features: {
       h: 'Lo que hace cada juego',
-      lead: 'Las funciones del port, juego por juego, con las próximas versiones del lanzador y de los kits de juego.',
+      lead: 'Las funciones del port, juego por juego, en las versiones actuales del lanzador y de los kits de juego.',
       col: 'Función',
       support: { yes: 'Sí', part: 'En parte', no: 'Aún no' },
       unreleased: 'Aún no publicado',
@@ -401,7 +401,7 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
     },
     features: {
       h: 'Was jedes Spiel kann',
-      lead: 'Die Funktionen der Portierung, Spiel für Spiel, mit den nächsten Versionen des Launchers und der Spiel-Kits.',
+      lead: 'Die Funktionen der Portierung, Spiel für Spiel, in den aktuellen Versionen des Launchers und der Spiel-Kits.',
       col: 'Funktion',
       support: { yes: 'Ja', part: 'Teilweise', no: 'Noch nicht' },
       unreleased: 'Noch nicht erschienen',

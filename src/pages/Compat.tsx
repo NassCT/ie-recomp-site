@@ -35,7 +35,7 @@ function Row({ cart }: { cart: Cartridge }) {
 export function Compat() {
   const { lang, t } = useSite();
   const c = t.compat;
-  const versions = { launcher: latestVersion('launcher') ?? '', kit: latestVersion('kitDs') ?? '' };
+  const versions = { launcher: latestVersion('launcher') ?? '', kit: latestVersion('kitDs') ?? '', kit3ds: latestVersion('kit3ds') ?? '' };
   return (
     <>
       <PageHero title={c.h1} lead={c.lead}>

@@ -7,6 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DICTS } from '../src/i18n/all.ts';
+import { applyReleased } from '../src/i18n/released.ts';
 import { LANGS, type Lang } from '../src/data/site.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,7 +40,7 @@ const logo = await b64('scripts/og/logo-512.png');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function page(lang: Lang): string {
-  const slogan = DICTS[lang].seo.home.title.split('—').pop()!.trim();
+  const slogan = applyReleased(DICTS[lang], lang).seo.home.title.split('—').pop()!.trim();
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
 @font-face{font-family:KT;src:url(data:font/woff2;base64,${fonts.kt})}
 @font-face{font-family:KS;src:url(data:font/woff2;base64,${fonts.ks})}

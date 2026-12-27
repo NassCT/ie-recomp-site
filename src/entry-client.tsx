@@ -47,7 +47,8 @@ const nextLoaders: Record<Lang, () => Promise<{ default: NextTexts }>> | null = 
 async function loadDict(lang: Lang): Promise<Dict> {
   const dict = (await loaders[lang]()).default;
   if (!nextLoaders) return dict;
-  return applyNext(dict, (await nextLoaders[lang]()).default, { desktop: __NEXT_DESKTOP__, ie3: __NEXT_IE3__ });
+  const next = applyNext(dict, (await nextLoaders[lang]()).default, { desktop: __NEXT_DESKTOP__, ie3: __NEXT_IE3__ });
+  return __NEXT_DESKTOP__ && __NEXT_IE3__ ? (await import('./i18n/released.ts')).applyReleased(next, lang) : next;
 }
 
 async function loadNotes(lang: Lang): Promise<ReleaseNotes> {
