@@ -3,6 +3,15 @@
 import type { ReleaseNotes } from '../releases.ts';
 
 const notes: ReleaseNotes = {
+  'launcher-0.1.35': {
+    added: [
+      "**Inazuma Eleven 3 in RecompLauncher e Quiver**: *Fuoco Esplosivo*, *Lampo Folgorante* e *Ogre all'attacco!* hanno ora una propria voce, con il kit 3DS incluso negli archivi Windows, Linux e macOS.",
+    ],
+    fixed: [
+      "**Requisito Linux**: il manifest dei cataloghi richiede ora glibc 2.39, in linea con i kit di gioco inclusi, così i sistemi più vecchi vengono avvisati prima della preparazione.",
+      "**Preparazione più sicura su macOS**: le biblioteche condivise del motore vengono sostituite tramite copia e rinomina invece di essere sovrascritte sul posto, preservando le firme macOS.",
+    ],
+  },
   'launcher-0.1.33': {
     added: [
       "**Cinque nuove cartucce**: Inazuma Eleven (Spagna), Inazuma Eleven 2 Tempesta di Fuoco e Bufera di Neve (Italia), e Inazuma Eleven 2 Tormenta de Fuego e Ventisca Eterna (Spagna) ora si possono giocare, ognuna con la sua mod del testo HD.",

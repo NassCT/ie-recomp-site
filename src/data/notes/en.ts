@@ -3,6 +3,15 @@
 import type { ReleaseNotes } from '../releases.ts';
 
 const notes: ReleaseNotes = {
+  'launcher-0.1.35': {
+    added: [
+      "**Inazuma Eleven 3 in RecompLauncher and Quiver**: *Bomb Blast*, *Lightning Bolt* and *Team Ogre Attacks!* now have their own entries, with the 3DS kit included in the Windows, Linux and macOS archives.",
+    ],
+    fixed: [
+      "**Linux system requirement**: the catalog manifest now asks for glibc 2.39, matching the included game kits so older systems are warned before setup.",
+      "**Safer game preparation on macOS**: shared runtime libraries are replaced by copy-then-rename instead of being overwritten in place, keeping macOS signatures intact.",
+    ],
+  },
   'launcher-0.1.33': {
     added: [
       "**Five new cartridges**: Inazuma Eleven (Spain), Inazuma Eleven 2 Tempesta di Fuoco and Bufera di Neve (Italy), and Inazuma Eleven 2 Tormenta de Fuego and Ventisca Eterna (Spain) can now be played, each with its HD text mod.",

@@ -3,6 +3,15 @@
 import type { ReleaseNotes } from '../releases.ts';
 
 const notes: ReleaseNotes = {
+  'launcher-0.1.35': {
+    added: [
+      "**RecompLauncherとQuiverでのイナズマイレブン3対応**：『ボンバー』『スパーク』『ジ・オーガ』が個別に追加され、Windows版、Linux版、macOS版のアーカイブに3DSキットが同梱されます。",
+    ],
+    fixed: [
+      "**Linuxの動作要件**：カタログマニフェストの必要条件を同梱キットに合わせてglibc 2.39に更新し、古い環境では準備前にわかるようにしました。",
+      "**macOSでのより安全な準備処理**：共有ランタイムライブラリを上書きではなくコピー後のリネームで置き換えるようにし、macOSの署名が壊れないようにしました。",
+    ],
+  },
   'launcher-0.1.33': {
     added: [
       "**新しいカートリッジ 5 本**：イナズマイレブン（スペイン版）、イナズマイレブン2 Tempesta di Fuoco・Bufera di Neve（イタリア版）、イナズマイレブン2 Tormenta de Fuego・Ventisca Eterna（スペイン版）が遊べるようになりました。どれも HD テキスト MOD 付きです。",

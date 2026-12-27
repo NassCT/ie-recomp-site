@@ -3,6 +3,15 @@
 import type { ReleaseNotes } from '../releases.ts';
 
 const notes: ReleaseNotes = {
+  'launcher-0.1.35': {
+    added: [
+      "**Inazuma Eleven 3 in RecompLauncher und Quiver**: *Explosion*, *Kettenblitz* und *Team Oger greift an!* haben jetzt eigene Einträge; das 3DS-Kit ist in den Windows-, Linux- und macOS-Archiven enthalten.",
+    ],
+    fixed: [
+      "**Linux-Systemanforderung**: Das Katalog-Manifest verlangt jetzt glibc 2.39 passend zu den enthaltenen Spiel-Kits, damit ältere Systeme vor der Vorbereitung gewarnt werden.",
+      "**Sicherere Spielvorbereitung auf macOS**: Gemeinsame Laufzeitbibliotheken werden durch Kopieren und Umbenennen statt direktes Überschreiben ersetzt, sodass macOS-Signaturen erhalten bleiben.",
+    ],
+  },
   'launcher-0.1.33': {
     added: [
       "**Fünf neue Module**: Inazuma Eleven (Spanien), Inazuma Eleven 2 Tempesta di Fuoco und Bufera di Neve (Italien) sowie Inazuma Eleven 2 Tormenta de Fuego und Ventisca Eterna (Spanien) sind jetzt spielbar, jeweils mit ihrer HD-Text-Mod.",

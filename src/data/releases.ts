@@ -30,6 +30,7 @@ export type ReleaseNotes = Record<string, Partial<Record<NoteKind, readonly stri
 
 /** Published releases, newest first. */
 export const PUBLISHED_RELEASES: readonly Release[] = [
+  { id: 'launcher-0.1.35', product: 'launcher', version: '0.1.35', date: '2026-12-27' },
   { id: 'launcher-0.1.33', product: 'launcher', version: '0.1.33', date: '2026-12-20' },
   { id: 'kitDs-0.1.64', product: 'kitDs', version: '0.1.64', date: '2026-12-20' },
 ];
@@ -41,7 +42,7 @@ export const RELEASES: readonly Release[] = [
     ? DRAFT_RELEASES.filter((r) => (r.product === 'kit3ds' ? IE3_SHOWN : DESKTOP_SHOWN))
     : []),
   ...PUBLISHED_RELEASES,
-].sort((a, b) => b.date.localeCompare(a.date));
+].sort((a, b) => b.date.localeCompare(a.date) || b.version.localeCompare(a.version, undefined, { numeric: true }));
 
 /** Newest shown version of a product, or undefined if it has none yet. */
 export function latestVersion(product: Product): string | undefined {

@@ -3,6 +3,15 @@
 import type { ReleaseNotes } from '../releases.ts';
 
 const notes: ReleaseNotes = {
+  'launcher-0.1.35': {
+    added: [
+      "**Inazuma Eleven 3 en RecompLauncher y Quiver**: *Fuego Explosivo*, *Rayo Celeste* y *¡La amenaza del Ogro!* ya tienen su propia entrada, con el kit de 3DS incluido en los archivos de Windows, Linux y macOS.",
+    ],
+    fixed: [
+      "**Requisito de Linux**: el manifiesto de los catálogos pide ahora glibc 2.39, igual que los kits de juego incluidos, para avisar a los sistemas más antiguos antes de preparar el juego.",
+      "**Preparación más segura en macOS**: las bibliotecas compartidas del motor se reemplazan copiando y renombrando en lugar de sobrescribirse en el sitio, lo que conserva las firmas de macOS.",
+    ],
+  },
   'launcher-0.1.33': {
     added: [
       "**Cinco cartuchos nuevos**: Inazuma Eleven (España), Inazuma Eleven 2 Tempesta di Fuoco y Bufera di Neve (Italia), e Inazuma Eleven 2 Tormenta de Fuego y Ventisca Eterna (España) ya se pueden jugar, cada uno con su mod de texto HD.",
