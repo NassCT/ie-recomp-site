@@ -153,7 +153,7 @@ if (locs !== LANGS.length * SLUGS.length) err(`sitemap.xml lists ${locs} pages, 
 const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${SITE_URL}sitemap.xml`)) err('robots.txt does not point to the sitemap');
 if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap)) err('sitemap.xml has no lastmod');
-for (const f of ['404.html', 'llms.txt', 'og.jpg', ...LANGS.map((l) => `og-${l}.jpg`), 'favicon.svg', '.nojekyll']) {
+for (const f of ['404.html', 'llms.txt', 'og.jpg', ...LANGS.map((l) => `og-${l}.jpg`), 'favicon-32.png', 'favicon-192.png', '.nojekyll']) {
   if (!(await exists(join(dist, f)))) err(`missing ${f}`);
 }
 // Nothing of the next release reaches a build while its switch is off (src/data/next-release.ts),
