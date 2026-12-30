@@ -450,12 +450,13 @@ const fr: Dict = {
     "h1": "Télécharger IE Recomp",
     "lead": "Télécharge toujours IE Recomp uniquement depuis notre page officielle GitHub Releases, nos dépôts GitHub ou les catalogues communautaires reconnus. Nous ne publions jamais de lien direct vers un fichier exécutable ni aucun fichier de jeu.",
     "currentNote": "Version publiée actuelle : Launcher v{version} (la page GitHub Releases propose toujours la dernière version stable).",
+    "platformNav": "Choisis ton appareil",
     "platforms": [
       {
         "name": "Windows 10 / 11 (64 bits)",
         "status": "Disponible",
         "desc": "Installateur ou archive portable sur la page officielle GitHub Releases. Contient tout le nécessaire pour compiler ta cartouche en jeu natif.",
-        "note": "Windows SmartScreen peut afficher un avertissement car les fichiers ne sont pas signés : clique sur « Informations complémentaires » puis « Exécuter quand même », ou consulte le scan VirusTotal.",
+        "note": "Windows SmartScreen peut avertir car les fichiers ne sont pas signés. Vérifie la source officielle, la somme SHA-256 et le rapport VirusTotal publiés avant d’autoriser le fichier. Ne le lance pas si tu ne peux pas le vérifier.",
         "cta": "Ouvrir GitHub Releases"
       },
       {
@@ -467,9 +468,9 @@ const fr: Dict = {
       },
       {
         "name": "macOS 11+ (Apple Silicon et Intel)",
-        "status": "Testé",
+        "status": "Apple silicon testé",
         "desc": "Image disque universelle .dmg sur GitHub Releases, testée sur Apple Silicon (M1 et ultérieur). Utilise les outils en ligne de commande gratuits d'Apple.",
-        "note": "Non notarié par Apple pour l'instant : autorise une fois dans Réglages Système › Confidentialité et sécurité › Ouvrir quand même.",
+        "note": "Apple n’a pas notarié cette version. Vérifie la source officielle et la somme de contrôle publiée avant d’utiliser Réglages Système › Confidentialité et sécurité › Ouvrir quand même.",
         "cta": "Ouvrir GitHub Releases"
       },
       {

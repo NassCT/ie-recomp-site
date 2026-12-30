@@ -170,12 +170,12 @@ export const FEATURE_ICONS: readonly [IconName, Accent][] = [
 export type Accent = 'cyan' | 'amber' | 'green';
 export const PIPELINE_ICONS: readonly IconName[] = ['cartridge', 'cpu', 'monitor'];
 
-export const PLATFORMS: readonly { icon: IconName; state: 'ok' | 'dev' | 'muted'; href: 'releases' | 'repo' | 'faqIos' }[] = [
-  { icon: 'windows', state: 'ok', href: 'releases' },
-  { icon: 'terminal', state: 'ok', href: 'releases' },
-  { icon: 'apple', state: 'ok', href: 'releases' },
-  { icon: 'smartphone', state: 'dev', href: 'repo' },
-  { icon: 'smartphone', state: 'muted', href: 'faqIos' },
+export const PLATFORMS: readonly { id: 'windows' | 'linux' | 'macos' | 'android' | 'ios'; icon: IconName; state: 'ok' | 'dev' | 'muted'; href: 'releases' | 'repo' | 'faqIos' }[] = [
+  { id: 'windows', icon: 'windows', state: 'ok', href: 'releases' },
+  { id: 'linux', icon: 'terminal', state: 'ok', href: 'releases' },
+  { id: 'macos', icon: 'apple', state: 'ok', href: 'releases' },
+  { id: 'android', icon: 'smartphone', state: 'dev', href: 'repo' },
+  { id: 'ios', icon: 'smartphone', state: 'muted', href: 'faqIos' },
 ];
 export const CATALOGS: readonly { icon: IconName; href: string }[] = [
   { icon: 'external', href: LINKS.decompBuddy },

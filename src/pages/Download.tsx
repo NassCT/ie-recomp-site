@@ -19,6 +19,12 @@ export function Download() {
           <Btn href={LINKS.repo} icon="github">{t.footer.githubLauncher}</Btn>
         </div>
         <p className="note">{fill(d.currentNote, { version: latestVersion('launcher') ?? '' })}</p>
+        <nav className="platform-jump" aria-label={d.platformNav}>
+          {PLATFORMS.map((platform, i) => <a key={platform.id} href={`#platform-${platform.id}`} className="platform-jump-link">
+            <Icon name={platform.icon} />
+            <span><strong>{d.platforms[i].name}</strong><small>{d.platforms[i].status}</small></span>
+          </a>)}
+        </nav>
       </PageHero>
 
       <section className="sec sec-tight">
@@ -27,7 +33,7 @@ export function Download() {
             {PLATFORMS.map((p, i) => {
               const text = d.platforms[i];
               return (
-                <li key={text.name} className={`card platform state-${p.state}`}>
+                <li key={p.id} id={`platform-${p.id}`} className={`card platform state-${p.state}`}>
                   <div className="row">
                     <span className={`tile tile-${p.state === 'ok' ? 'cyan' : p.state === 'dev' ? 'amber' : 'muted'}`}><Icon name={p.icon} /></span>
                     <Pill kind={p.state}>{text.status}</Pill>

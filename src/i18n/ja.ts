@@ -450,12 +450,13 @@ const ja: Dict = {
     "h1": "IE Recompをダウンロード",
     "lead": "IE Recompは必ず公式のGitHub Releasesページ、GitHubリポジトリ、または信頼できるカタログから入手してください。実行ファイルへの直リンクやゲームファイルの配布は一切行いません。",
     "currentNote": "現在公開中のバージョン：ランチャー v{version}（GitHub Releasesは常に最新の安定版を案内します）。",
+    "platformNav": "デバイスを選択",
     "platforms": [
       {
         "name": "Windows 10 / 11（64ビット）",
         "status": "公開中",
         "desc": "公式GitHub Releasesのインストーラーまたはポータブル版。自分のカートリッジからネイティブ実行ファイルを構築するために必要な環境を備えています。",
-        "note": "ファイルが署名されていないため、Windows SmartScreenの警告が出る場合があります。「詳細情報」→「実行」を選ぶか、VirusTotalの結果をご確認ください。",
+        "note": "ファイルは未署名のためWindows SmartScreenが警告する場合があります。許可する前に公式の入手元、公開SHA-256チェックサム、VirusTotalレポートを確認してください。確認できない場合は実行しないでください。",
         "cta": "GitHub Releasesを開く"
       },
       {
@@ -467,9 +468,9 @@ const ja: Dict = {
       },
       {
         "name": "macOS 11以降（Appleシリコン・Intel）",
-        "status": "テスト済み",
+        "status": "Appleシリコンで確認済み",
         "desc": "GitHub Releasesのユニバーサル.dmg。Appleシリコン（M1以降）でテスト済みで、無料のApple Command Line Toolsを使用します。",
-        "note": "Appleの公証は未取得のため、初回のみ「システム設定 › プライバシーとセキュリティ › このまま開く」から許可してください。",
+        "note": "Appleの公証は未取得です。公式の入手元と公開チェックサムを確認してから、「システム設定 › プライバシーとセキュリティ › このまま開く」を使用してください。",
         "cta": "GitHub Releasesを開く"
       },
       {

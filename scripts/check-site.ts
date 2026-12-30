@@ -4,7 +4,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FAQ_GROUPS, GAMES } from '../src/data/site.ts';
+import { FAQ_GROUPS, GAMES, PLATFORMS } from '../src/data/site.ts';
 import { HIDDEN_DRAFT_PAGES } from '../src/data/hidden-drafts.ts';
 import { DRAFT_FEATURE_SUPPORT } from '../src/data/drafts-pages.ts';
 import { normalizeSearch } from '../src/lib/search.ts';
@@ -111,6 +111,12 @@ for (const lang of LANGS) {
       const hidden = HIDDEN_DRAFT_PAGES[lang];
       const labels = [...hidden.whatsNew.map((x) => x.title), ...hidden.features.map((x) => x.name)];
       for (const label of labels) if (visibleText.includes(normalizeSearch(label))) err(`${where}: advertises an unpublished feature (${label})`);
+    }
+    if (slug === 'download/') {
+      for (const platform of PLATFORMS) {
+        const id = `platform-${platform.id}`;
+        if (!body.includes(`href="#${id}"`) || !body.includes(`id="${id}"`)) err(`${where}: missing device navigation for ${platform.id}`);
+      }
     }
     if (slug === 'faq/') {
       const ids = [...body.matchAll(/<details\b[^>]*id="([^"]+)"/g)].map((m) => m[1]);

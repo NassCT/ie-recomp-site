@@ -450,12 +450,13 @@ const de: Dict = {
     "h1": "IE Recomp herunterladen",
     "lead": "Lade IE Recomp immer ausschließlich über unsere offizielle GitHub-Releases-Seite, unsere GitHub-Repositories oder vertrauenswürdige Kataloge herunter. Wir bieten niemals direkte ausführbare Links oder Spieldateien an.",
     "currentNote": "Aktuell veröffentlichte Version: Launcher v{version} (GitHub Releases zeigt immer die neueste stabile Version).",
+    "platformNav": "Wähle dein Gerät",
     "platforms": [
       {
         "name": "Windows 10 / 11 (64-Bit)",
         "status": "Verfügbar",
         "desc": "Installer oder portables Archiv auf der offiziellen GitHub-Releases-Seite. Enthält alles, um deinen eigenen Modul-Dump nativ zu kompilieren.",
-        "note": "Windows SmartScreen kann warnen, weil die Dateien nicht signiert sind: Klicke auf „Weitere Informationen“ und „Trotzdem ausführen“ oder prüfe den VirusTotal-Bericht.",
+        "note": "Windows SmartScreen kann warnen, weil die Dateien nicht signiert sind. Prüfe zuerst die offizielle Quelle, die veröffentlichte SHA-256-Prüfsumme und den VirusTotal-Bericht. Führe die Datei nicht aus, wenn du sie nicht überprüfen kannst.",
         "cta": "GitHub Releases öffnen"
       },
       {
@@ -467,9 +468,9 @@ const de: Dict = {
       },
       {
         "name": "macOS 11+ (Apple Silicon & Intel)",
-        "status": "Getestet",
+        "status": "Apple Silicon getestet",
         "desc": "Universelles .dmg-Image auf GitHub Releases, getestet auf Apple Silicon (M1 und neuer). Nutzt Apples kostenlose Command Line Tools.",
-        "note": "Noch nicht von Apple notarisiert: einmalig unter Systemeinstellungen › Datenschutz & Sicherheit › Dennoch öffnen erlauben.",
+        "note": "Diese Version ist noch nicht von Apple notarisiert. Prüfe den offiziellen Download und die veröffentlichte Prüfsumme, bevor du Systemeinstellungen › Datenschutz & Sicherheit › Dennoch öffnen verwendest.",
         "cta": "GitHub Releases öffnen"
       },
       {

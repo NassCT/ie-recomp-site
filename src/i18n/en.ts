@@ -449,12 +449,13 @@ const en = {
     "h1": "Download IE Recomp",
     "lead": "Always download IE Recomp exclusively from our official GitHub Releases page, GitHub repositories, or trusted community catalogs. We never host direct executable mirrors or game files.",
     "currentNote": "Current published release: Launcher v{version} (GitHub Releases always serves the latest stable build).",
+    "platformNav": "Choose your device",
     "platforms": [
       {
         "name": "Windows 10 / 11 (64-bit)",
         "status": "Available",
         "desc": "Installer or portable archive on the official GitHub Releases page. Includes everything needed to compile your own cartridge dump into a native executable.",
-        "note": "Windows SmartScreen may show a warning because the files are not signed: click \"More info\" then \"Run anyway\", or inspect the VirusTotal report.",
+        "note": "Windows SmartScreen may warn because the files are unsigned. Verify the official source, published SHA-256 checksum and VirusTotal report before allowing the file. Do not run it if you cannot verify it.",
         "cta": "Open GitHub Releases"
       },
       {
@@ -466,9 +467,9 @@ const en = {
       },
       {
         "name": "macOS 11+ (Apple Silicon & Intel)",
-        "status": "Tested",
+        "status": "Apple silicon tested",
         "desc": "Universal .dmg image on GitHub Releases, tested on Apple Silicon (M1 and later). Uses Apple's free Command Line Tools (xcode-select --install).",
-        "note": "Not notarized by Apple yet: allow once via System Settings › Privacy & Security › Open Anyway.",
+        "note": "This build is not notarized by Apple. Verify the official download and published checksum before using System Settings › Privacy & Security › Open Anyway.",
         "cta": "Open GitHub Releases"
       },
       {

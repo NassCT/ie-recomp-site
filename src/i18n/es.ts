@@ -450,12 +450,13 @@ const es: Dict = {
     "h1": "Descargar IE Recomp",
     "lead": "Descarga siempre IE Recomp únicamente desde nuestra página oficial de GitHub Releases, los repositorios de GitHub o catálogos comunitarios verificados. Nunca ofrecemos enlaces directos a ejecutables ni archivos de juegos.",
     "currentNote": "Versión publicada actual: Lanzador v{version} (GitHub Releases siempre enlaza a la última versión estable).",
+    "platformNav": "Elige tu dispositivo",
     "platforms": [
       {
         "name": "Windows 10 / 11 (64 bits)",
         "status": "Disponible",
         "desc": "Instalador o archivo portable en la página oficial de GitHub Releases. Incluye todo lo necesario para compilar tu cartucho a un juego nativo.",
-        "note": "Windows SmartScreen puede mostrar un aviso porque los archivos no están firmados: pulsa «Más información» y «Ejecutar de todas formas», o revisa el informe de VirusTotal.",
+        "note": "Windows SmartScreen puede avisar porque los archivos no están firmados. Comprueba primero la fuente oficial, la suma SHA-256 y el informe de VirusTotal publicados. No ejecutes el archivo si no puedes verificarlo.",
         "cta": "Abrir GitHub Releases"
       },
       {
@@ -467,9 +468,9 @@ const es: Dict = {
       },
       {
         "name": "macOS 11+ (Apple Silicon e Intel)",
-        "status": "Probado",
+        "status": "Apple silicon probado",
         "desc": "Imagen universal .dmg en GitHub Releases, probada en Apple Silicon (M1 y posteriores). Usa las Command Line Tools gratuitas de Apple.",
-        "note": "Aún sin notarización de Apple: permítelo una vez en Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente.",
+        "note": "Esta versión no está notarizada por Apple. Comprueba la descarga oficial y la suma de verificación publicada antes de usar Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente.",
         "cta": "Abrir GitHub Releases"
       },
       {
