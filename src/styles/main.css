@@ -665,6 +665,24 @@ html:lang(ja) .ie3-teaser h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .compat td:nth-child(2) { white-space: nowrap; }
 .compat .pill { white-space: nowrap; }
 
+/* The feature comparison remains readable without horizontal swiping on a phone. */
+@media (max-width: 760px) {
+  .feature-table { min-width: 0; display: block; }
+  .feature-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .feature-table tbody { display: block; }
+  .feature-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px; border-bottom: 1px solid var(--line); }
+  .feature-table tbody tr:last-child { border-bottom: 0; }
+  .feature-table tbody :is(th,td) { display: block; border: 0; padding: 0; min-width: 0; }
+  .feature-table tbody th { grid-column: 1 / -1; margin-bottom: 6px; }
+  .feature-table td::before { content: attr(data-game); display: block; color: var(--dim); font-size: 0.76rem; margin-bottom: 4px; line-height: 1.3; }
+  .feature-table .pill { white-space: normal; }
+}
+@media (max-width: 400px) {
+  .feature-table tbody tr { grid-template-columns: minmax(0,1fr); }
+  .feature-table tbody td { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .feature-table td::before { margin: 0; font-size: 0.85rem; }
+}
+
 /* ---------------------------------------------------------------- what's new */
 .releases { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
 .release { padding: clamp(20px, 3vw, 30px); }

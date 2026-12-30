@@ -125,7 +125,7 @@ const next: NextTexts = {
       "gamesPreview": {
         "2": {
           "status": "Jugable",
-          "desc": "3D HD nítido, panorámico, guardados rápidos, rebobinado, partidos sin ratón y 32 logros."
+          "desc": "3D HD nítido, pantalla panorámica, guardados rápidos, rebobinado y 32 logros."
         }
       }
     },

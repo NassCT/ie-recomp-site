@@ -9,8 +9,6 @@ export type Support = 'yes' | 'part' | 'no';
 export const DRAFT_FEATURE_SUPPORT: readonly (readonly [Support, Support, Support])[] = [
   ['yes', 'yes', 'yes'], // quick saves and rewind
   ['yes', 'yes', 'yes'], // widescreen and 3D resolution
-  ['yes', 'yes', 'yes'], // matches without a mouse
-  ['part', 'part', 'part'], // the player's keys in the game's texts
   ['yes', 'yes', 'part'], // small screen that hides nothing
   ['yes', 'yes', 'yes'], // text speed
   ['yes', 'yes', 'yes'], // own save file
@@ -21,8 +19,6 @@ export const DRAFT_FEATURE_SUPPORT: readonly (readonly [Support, Support, Suppor
   ['yes', 'yes', 'yes'], // data mods, HD textures, music
   ['yes', 'yes', 'no'], // code mods
   ['yes', 'yes', 'yes'], // match difficulty
-  ['yes', 'yes', 'yes'], // match statistics
-  ['yes', 'yes', 'yes'], // speedrun timer
   ['yes', 'yes', 'no'], // Portuguese (Brazil) and Polish menus
 ];
 
@@ -72,8 +68,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       h: 'New in this version',
       lead: 'What changes for you with launcher {launcher} and DS game kit {kit}.',
       items: [
-        { title: 'Matches without a mouse', text: 'Run, pass, shoot, win duels and place your players with the keyboard or a controller. The mouse still works. European cartridges.' },
-        { title: 'Your keys in the game\'s texts', text: 'Dialogues, tutorials and menus name your own keys or buttons instead of the stylus. French, English, Spanish and Italian cartridges.' },
         { title: 'A small screen that hides nothing', text: 'In widescreen, it moves out of the way during dialogues and duels and fades when it has nothing to show.' },
         { title: 'Text speed', text: 'Keep the game\'s pace, read faster or show each page at once.' },
         { title: 'Match difficulty', text: 'Normal, Hard or Expert: the other team presses and marks more, and its players are stronger.' },
@@ -93,8 +87,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       rows: [
         { name: 'Quick saves and rewind' },
         { name: 'Widescreen and higher 3D resolution' },
-        { name: 'Matches without a mouse', note: 'European cartridges.' },
-        { name: 'Your keys in the game\'s texts', note: 'European cartridges; German too for Inazuma Eleven 3.' },
         { name: 'A small screen that hides nothing' },
         { name: 'Text speed' },
         { name: 'A save file of its own' },
@@ -105,8 +97,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
         { name: 'Data mods, HD textures and music' },
         { name: 'Code mods' },
         { name: 'Match difficulty (Hard, Expert)' },
-        { name: 'Match statistics', note: 'European cartridges.' },
-        { name: 'Speedrun timer' },
         { name: 'Menus in Portuguese (Brazil) and Polish' },
       ],
     },
@@ -135,8 +125,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       h: 'Nouveau dans cette version',
       lead: 'Ce qui change pour toi avec le launcher {launcher} et le kit de jeu DS {kit}.',
       items: [
-        { title: 'Des matchs sans souris', text: 'Cours, passe, tire, gagne tes duels et place tes joueurs au clavier ou à la manette. La souris marche toujours. Cartouches européennes.' },
-        { title: 'Tes touches dans les textes du jeu', text: 'Les dialogues, tutoriels et menus nomment tes touches ou tes boutons au lieu du stylet. Cartouches françaises, anglaises, espagnoles et italiennes.' },
         { title: 'Un petit écran qui ne cache rien', text: 'En écran large, il s\'écarte pendant les dialogues et les duels et s\'efface quand il n\'a rien à montrer.' },
         { title: 'La vitesse du texte', text: 'Garde le rythme du jeu, lis plus vite ou affiche chaque page d\'un coup.' },
         { title: 'La difficulté des matchs', text: 'Normal, Difficile ou Expert : l\'équipe adverse presse et marque davantage, et ses joueurs sont plus forts.' },
@@ -156,8 +144,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       rows: [
         { name: 'Sauvegardes rapides et retour en arrière' },
         { name: 'Écran large et résolution 3D plus haute' },
-        { name: 'Matchs sans souris', note: 'Cartouches européennes.' },
-        { name: 'Tes touches dans les textes du jeu', note: 'Cartouches européennes ; en allemand aussi pour Inazuma Eleven 3.' },
         { name: 'Petit écran qui ne cache rien' },
         { name: 'Vitesse du texte' },
         { name: 'Fichier de sauvegarde du portage' },
@@ -168,8 +154,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
         { name: 'Mods de données, textures HD et musique' },
         { name: 'Mods de code' },
         { name: 'Difficulté des matchs (Difficile, Expert)' },
-        { name: 'Statistiques de match', note: "Complètes sur les cartouches françaises d'Inazuma Eleven 2 ; les buts ailleurs." },
-        { name: 'Chrono de speedrun' },
         { name: 'Menus en portugais (Brésil) et en polonais' },
       ],
     },
@@ -198,8 +182,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       h: 'Novità di questa versione',
       lead: 'Cosa cambia per te con il launcher {launcher} e il kit di gioco DS {kit}.',
       items: [
-        { title: 'Partite senza mouse', text: 'Corri, passa, tira, vinci i duelli e schiera i giocatori con la tastiera o il controller. Il mouse funziona ancora. Cartucce europee.' },
-        { title: 'I tuoi tasti nei testi del gioco', text: 'Dialoghi, tutorial e menu indicano i tuoi tasti o pulsanti al posto dello stilo. Cartucce francesi, inglesi, spagnole e italiane.' },
         { title: 'Uno schermo piccolo che non copre nulla', text: 'In schermo largo si sposta durante dialoghi e duelli e svanisce quando non ha niente da mostrare.' },
         { title: 'Velocità del testo', text: 'Tieni il ritmo del gioco, leggi più in fretta o mostra ogni pagina subito.' },
         { title: 'Difficoltà delle partite', text: 'Normale, Difficile o Esperto: gli avversari pressano e marcano di più e i loro giocatori sono più forti.' },
@@ -219,8 +201,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       rows: [
         { name: 'Salvataggi rapidi e riavvolgimento' },
         { name: 'Schermo largo e risoluzione 3D più alta' },
-        { name: 'Partite senza mouse', note: 'Cartucce europee.' },
-        { name: 'I tuoi tasti nei testi del gioco', note: 'Cartucce europee; anche in tedesco per Inazuma Eleven 3.' },
         { name: 'Schermo piccolo che non copre nulla' },
         { name: 'Velocità del testo' },
         { name: 'File di salvataggio del port' },
@@ -231,8 +211,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
         { name: 'Mod di dati, texture HD e musica' },
         { name: 'Mod di codice' },
         { name: 'Difficoltà delle partite (Difficile, Esperto)' },
-        { name: 'Statistiche della partita', note: 'Cartucce europee.' },
-        { name: 'Timer per speedrun' },
         { name: 'Menu in portoghese (Brasile) e polacco' },
       ],
     },
@@ -261,8 +239,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       h: 'このバージョンの新機能',
       lead: 'ランチャー{launcher}とDSゲームキット{kit}で変わること。',
       items: [
-        { title: 'マウスなしで試合', text: 'キーボードやコントローラーで走る、パス、シュート、勝負、選手の配置ができます。マウスも引き続き使えます。欧州版カートリッジ。' },
-        { title: 'ゲーム内の文章が自分のキー表示に', text: '会話、チュートリアル、メニューがタッチペンの代わりに自分のキーやボタンを示します。フランス版、英語版、スペイン版、イタリア版。' },
         { title: '何も隠さない小画面', text: 'ワイド画面では会話や勝負の間は邪魔にならない位置へ移り、映すものがないときは消えます。' },
         { title: 'テキスト速度', text: 'ゲーム本来の速さ、速め、一括表示から選べます。' },
         { title: '試合の難易度', text: 'ノーマル、ハード、エキスパート。相手はより積極的にプレスとマークをし、能力も上がります。' },
@@ -282,8 +258,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       rows: [
         { name: 'クイックセーブと巻き戻し' },
         { name: 'ワイド画面と高い3D解像度' },
-        { name: 'マウスなしの試合', note: '欧州版カートリッジ。' },
-        { name: 'ゲーム内の文章に自分のキー', note: 'ヨーロッパ版。イナズマイレブン3はドイツ語も。' },
         { name: '何も隠さない小画面' },
         { name: 'テキスト速度' },
         { name: '専用のセーブファイル' },
@@ -294,8 +268,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
         { name: 'データMod、HDテクスチャ、音楽' },
         { name: 'コードMod' },
         { name: '試合の難易度（ハード、エキスパート）' },
-        { name: '試合の統計', note: 'ヨーロッパ版。' },
-        { name: 'スピードランタイマー' },
         { name: 'ポルトガル語（ブラジル）とポーランド語のメニュー' },
       ],
     },
@@ -324,8 +296,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       h: 'Novedades de esta versión',
       lead: 'Lo que cambia para ti con el lanzador {launcher} y el kit de juego DS {kit}.',
       items: [
-        { title: 'Partidos sin ratón', text: 'Corre, pasa, chuta, gana duelos y coloca a tus jugadores con el teclado o el mando. El ratón sigue funcionando. Cartuchos europeos.' },
-        { title: 'Tus teclas en los textos del juego', text: 'Los diálogos, tutoriales y menús nombran tus teclas o botones en lugar del lápiz táctil. Cartuchos franceses, ingleses, españoles e italianos.' },
         { title: 'Una pantalla pequeña que no tapa nada', text: 'En panorámico se aparta durante los diálogos y duelos y se desvanece cuando no tiene nada que mostrar.' },
         { title: 'Velocidad del texto', text: 'Mantén el ritmo del juego, lee más rápido o muestra cada página de golpe.' },
         { title: 'Dificultad de los partidos', text: 'Normal, Difícil o Experto: el rival presiona y marca más, y sus jugadores son más fuertes.' },
@@ -345,8 +315,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       rows: [
         { name: 'Guardados rápidos y rebobinado' },
         { name: 'Pantalla panorámica y mayor resolución 3D' },
-        { name: 'Partidos sin ratón', note: 'Cartuchos europeos.' },
-        { name: 'Tus teclas en los textos del juego', note: 'Cartuchos europeos; también en alemán en Inazuma Eleven 3.' },
         { name: 'Pantalla pequeña que no tapa nada' },
         { name: 'Velocidad del texto' },
         { name: 'Archivo de guardado propio' },
@@ -357,8 +325,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
         { name: 'Mods de datos, texturas HD y música' },
         { name: 'Mods de código' },
         { name: 'Dificultad de los partidos (Difícil, Experto)' },
-        { name: 'Estadísticas del partido', note: 'Cartuchos europeos.' },
-        { name: 'Cronómetro de speedrun' },
         { name: 'Menús en portugués (Brasil) y polaco' },
       ],
     },
@@ -387,8 +353,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       h: 'Neu in dieser Version',
       lead: 'Was sich für dich mit Launcher {launcher} und DS-Spiel-Kit {kit} ändert.',
       items: [
-        { title: 'Spiele ohne Maus', text: 'Laufen, passen, schießen, Duelle gewinnen und deine Spieler aufstellen – mit Tastatur oder Controller. Die Maus geht weiterhin. Europäische Module.' },
-        { title: 'Deine Tasten in den Spieltexten', text: 'Dialoge, Tutorials und Menüs nennen deine Tasten statt des Stylus. Französische, englische, spanische und italienische Module.' },
         { title: 'Ein kleiner Bildschirm, der nichts verdeckt', text: 'Im Breitbild weicht er bei Dialogen und Duellen aus und blendet sich aus, wenn er nichts zu zeigen hat.' },
         { title: 'Textgeschwindigkeit', text: 'Behalte das Tempo des Spiels, lies schneller oder lass jede Seite sofort erscheinen.' },
         { title: 'Spielschwierigkeit', text: 'Normal, Schwer oder Experte: Der Gegner presst und deckt mehr, und seine Spieler sind stärker.' },
@@ -408,8 +372,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
       rows: [
         { name: 'Schnellspeicherungen und Zurückspulen' },
         { name: 'Breitbild und höhere 3D-Auflösung' },
-        { name: 'Spiele ohne Maus', note: 'Europäische Module.' },
-        { name: 'Deine Tasten in den Spieltexten', note: 'Europäische Module; bei Inazuma Eleven 3 auch Deutsch.' },
         { name: 'Kleiner Bildschirm, der nichts verdeckt' },
         { name: 'Textgeschwindigkeit' },
         { name: 'Eigene Speicherdatei' },
@@ -420,8 +382,6 @@ export const DRAFT_PAGES: Record<Lang, DraftPageTexts> = {
         { name: 'Daten-Mods, HD-Texturen und Musik' },
         { name: 'Code-Mods' },
         { name: 'Spielschwierigkeit (Schwer, Experte)' },
-        { name: 'Spielstatistiken', note: 'Europäische Module.' },
-        { name: 'Speedrun-Timer' },
         { name: 'Menüs auf Portugiesisch (Brasilien) und Polnisch' },
       ],
     },

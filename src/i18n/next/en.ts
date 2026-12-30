@@ -125,7 +125,7 @@ const next: NextTexts = {
       "gamesPreview": {
         "2": {
           "status": "Playable",
-          "desc": "Sharp HD 3D, widescreen, quick saves, rewind, matches without a mouse and 32 achievements."
+          "desc": "Sharp HD 3D, widescreen, quick saves, rewind and 32 achievements."
         }
       }
     },

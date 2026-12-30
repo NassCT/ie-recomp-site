@@ -33,7 +33,7 @@ export function FeatureTable() {
         <DraftMark />
         <SectionHead id="h-features" title={typo(f.h)} sub={typo(f.lead)} />
         <div className="table-wrap" role="region" aria-labelledby="h-features" tabIndex={0}>
-          <table className="table">
+          <table className="table feature-table">
             <thead>
               <tr>
                 <th scope="col">{typo(f.col)}</th>
@@ -49,7 +49,7 @@ export function FeatureTable() {
                   </th>
                   {DRAFT_FEATURE_SUPPORT[i].map((s, j) => (
                     // Inazuma Eleven 3 has nothing to offer before it is out itself.
-                    <td key={GAMES[j].id}>
+                    <td key={GAMES[j].id} data-game={GAMES[j].name}>
                       {GAMES[j].id === 'ie3' && !IE3_SHOWN
                         ? <Pill kind="muted">{f.unreleased}</Pill>
                         : <Pill kind={KIND[s]}>{f.support[s]}</Pill>}
@@ -108,7 +108,7 @@ export function CodeMods() {
 }
 
 const NEW_ICONS: readonly [IconName, Accent][] = [
-  ['gamepad', 'cyan'], ['book', 'cyan'], ['widescreen', 'cyan'], ['bolt', 'amber'], ['trophy', 'amber'],
+  ['widescreen', 'cyan'], ['bolt', 'amber'], ['trophy', 'amber'],
   ['monitor', 'amber'], ['sliders', 'green'], ['shield', 'green'], ['globe', 'green'],
 ];
 

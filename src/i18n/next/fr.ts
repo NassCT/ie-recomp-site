@@ -125,7 +125,7 @@ const next: NextTexts = {
       "gamesPreview": {
         "2": {
           "status": "Jouable",
-          "desc": "3D HD nette, écran large, sauvegardes rapides, retour en arrière, matchs sans souris et 32 succès."
+          "desc": "3D HD nette, écran large, sauvegardes rapides, retour en arrière et 32 succès."
         }
       }
     },

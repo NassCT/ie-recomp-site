@@ -8,6 +8,7 @@ import { PUBLISHED_NOTES } from '../src/data/notes/index.ts';
 import { PUBLISHED_RELEASES } from '../src/data/releases.ts';
 import { DRAFT_NOTES, DRAFT_RELEASES } from '../src/data/drafts.ts';
 import { DRAFT_FEATURE_SUPPORT, DRAFT_PAGES } from '../src/data/drafts-pages.ts';
+import { HIDDEN_DRAFT_PAGES, HIDDEN_FEATURE_SUPPORT } from '../src/data/hidden-drafts.ts';
 import {
   CATALOGS, DISCORD_CHANNEL_ICONS, FAQ_GROUPS, FEATURE_ICONS, GALLERY, GAMES, GUIDE_COMMANDS, HOME_FACT_ICONS, IE1_SCENES,
   LANGS, LEGAL_SECTIONS, MOD_EDITOR_ICONS, MOD_PACK_ICONS, PAGES, PIPELINE_ICONS, PLATFORMS, SCENES, TRUST_ICONS,
@@ -114,6 +115,11 @@ for (const lang of LANGS) {
 // Draft page sections (src/data/drafts-pages.ts): same shape in every language, one row per feature.
 for (const lang of LANGS) {
   if (lang !== 'en') compare(DRAFT_PAGES.en, DRAFT_PAGES[lang], 'drafts-pages', lang);
+  if (lang !== 'en') compare(HIDDEN_DRAFT_PAGES.en, HIDDEN_DRAFT_PAGES[lang], 'hidden-drafts', lang);
+  const hidden = HIDDEN_DRAFT_PAGES[lang];
+  if (hidden.features.map((row) => row.index).join(',') !== HIDDEN_FEATURE_SUPPORT.map((row) => row.index).join(',')) err(`${lang}: hidden feature row mapping changed`);
+  if (hidden.features.length + DRAFT_PAGES[lang].features.rows.length !== 17) err(`${lang}: lost a feature row when hiding unpublished options`);
+  if (hidden.whatsNew.length + DRAFT_PAGES[lang].whatsNew.items.length !== 9) err(`${lang}: lost a highlight when hiding unpublished options`);
   const rows = DRAFT_PAGES[lang].features.rows.length;
   if (rows !== DRAFT_FEATURE_SUPPORT.length) err(`${lang}: drafts-pages features.rows has ${rows} rows, DRAFT_FEATURE_SUPPORT has ${DRAFT_FEATURE_SUPPORT.length}`);
   for (const [path, s] of strings(DRAFT_PAGES[lang])) {

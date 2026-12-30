@@ -5,12 +5,15 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FAQ_GROUPS, GAMES } from '../src/data/site.ts';
+import { HIDDEN_DRAFT_PAGES } from '../src/data/hidden-drafts.ts';
+import { DRAFT_FEATURE_SUPPORT } from '../src/data/drafts-pages.ts';
+import { normalizeSearch } from '../src/lib/search.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const QUESTION_IDS = FAQ_GROUPS.flatMap((group) => group.ids);
 const CART_CODES = GAMES.flatMap((game) => game.cartridges.map((cart) => cart.code));
-const LANGS = ['en', 'fr', 'it', 'ja', 'es', 'de'];
+const LANGS = ['en', 'fr', 'it', 'ja', 'es', 'de'] as const;
 const SLUGS = ['', 'games/', 'games/inazuma-eleven/', 'games/inazuma-eleven-2/', 'games/inazuma-eleven-3/', 'compatibility/', 'news/', 'download/', 'guide/', 'mods/', 'faq/', 'discord/', 'legal/'];
 
 // Hosts a page may link to. Downloads only through the release page, the repositories and the catalogs.
@@ -103,6 +106,12 @@ for (const lang of LANGS) {
     if ((body.match(/<h1\b/g) ?? []).length !== 1) err(`${where}: should have exactly one <h1>`);
     if (!body.includes('id="main"')) err(`${where}: no <main id="main">`);
     if (!body.includes('class="skip"')) err(`${where}: no skip link`);
+    if (!slug || slug === 'compatibility/' || slug.startsWith('games/')) {
+      const visibleText = normalizeSearch(body.replace(/<[^>]*>/g, ' ').replace(/&(?:#x27|#39|apos);/gi, "'"));
+      const hidden = HIDDEN_DRAFT_PAGES[lang];
+      const labels = [...hidden.whatsNew.map((x) => x.title), ...hidden.features.map((x) => x.name)];
+      for (const label of labels) if (visibleText.includes(normalizeSearch(label))) err(`${where}: advertises an unpublished feature (${label})`);
+    }
     if (slug === 'faq/') {
       const ids = [...body.matchAll(/<details\b[^>]*id="([^"]+)"/g)].map((m) => m[1]);
       if (ids.join(',') !== QUESTION_IDS.join(',')) err(`${where}: FAQ questions missing or reordered before hydration`);
@@ -112,6 +121,8 @@ for (const lang of LANGS) {
       const codes = [...body.matchAll(/<tr\b[^>]*id="cart-([^"]+)"/g)].map((m) => m[1]);
       if (codes.join(',') !== CART_CODES.join(',')) err(`${where}: missing, duplicate or reordered compatibility entries before hydration`);
       if (!body.includes('role="status"') || !body.includes('class="compat-filter js-only"')) err(`${where}: missing accessible compatibility filters`);
+      const features = body.match(/<table class="table feature-table">([\s\S]*?)<\/table>/)?.[1];
+      if (features && (features.match(/<tr\b/g) ?? []).length !== DRAFT_FEATURE_SUPPORT.length + 1) err(`${where}: published feature table row count is inconsistent`);
     }
     if (FORBIDDEN_WORDS.test(doc)) err(`${where}: names an assistant or tool`);
     // Game files are never named as something to get.
@@ -194,6 +205,14 @@ for (const f of ['404.html', 'llms.txt', 'og.jpg', ...LANGS.map((l) => `og-${l}.
   };
   const files = [...(await htmlFiles(dist)), ...(await readdir(join(dist, 'assets'))).map((f) => join(dist, 'assets', f))];
   const texts = await Promise.all(files.map(async (f) => [f.slice(dist.length), await readFile(f, 'utf8')] as const));
+  // The disabled options stay in source-only draft data, not in deployed browser bundles.
+  const scripts = texts.filter(([file]) => file.startsWith('/assets/') && file.endsWith('.js')).map(([file, text]) => [file, normalizeSearch(text)] as const);
+  for (const lang of LANGS) {
+    for (const item of HIDDEN_DRAFT_PAGES[lang].whatsNew) {
+      const leaked = scripts.find(([, text]) => text.includes(normalizeSearch(item.text)));
+      if (leaked) err(`${leaked[0]}: contains unpublished ${lang} feature description`);
+    }
+  }
   for (const part of ['desktop', 'ie3'] as const) {
     for (const marker of markers[part]) {
       const found = texts.find(([, text]) => text.includes(marker));

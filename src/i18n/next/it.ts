@@ -125,7 +125,7 @@ const next: NextTexts = {
       "gamesPreview": {
         "2": {
           "status": "Giocabile",
-          "desc": "3D HD nitido, schermo largo, salvataggi rapidi, riavvolgimento, partite senza mouse e 32 obiettivi."
+          "desc": "3D HD nitido, schermo panoramico, salvataggi rapidi, riavvolgimento e 32 obiettivi."
         }
       }
     },

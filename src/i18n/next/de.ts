@@ -125,7 +125,7 @@ const next: NextTexts = {
       "gamesPreview": {
         "2": {
           "status": "Spielbar",
-          "desc": "Scharfes HD-3D, Breitbild, Schnellspeichern, Zurückspulen, Spiele ohne Maus und 32 Erfolge."
+          "desc": "Scharfes HD-3D, Breitbild, Schnellspeicherung, Zurückspulen und 32 Erfolge."
         }
       }
     },

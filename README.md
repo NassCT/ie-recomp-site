@@ -75,7 +75,9 @@ the header, footer, buttons, cards or design tokens, run that script in the serv
 Everything about the next release is written in advance and stays out of the built site behind the
 switches of `src/data/next-release.ts`: its notes (`src/data/drafts.ts`), the « New in this version »
 section, the feature table and the code mods part (`src/data/drafts-pages.ts`), and the texts that
-change with it (`src/i18n/next/<lang>.ts`, a patch over the dictionaries).
+change with it (`src/i18n/next/<lang>.ts`, a patch over the dictionaries). Features disabled by the
+owner stay in `src/data/hidden-drafts.ts`, outside the public bundle. The site checks that those
+options are neither advertised on current feature pages nor included in deployed scripts.
 
 **On release day**: in `src/data/next-release.ts`, set `out: true`, check the version numbers and the
 date, run `npm run check`, publish. Inazuma Eleven 3 has its own switch.
