@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { copyText } from '../src/lib/clipboard.ts';
+import { tabIndexForKey } from '../src/lib/keyboard.ts';
 
 test('copy reports success only after the clipboard accepts the exact command', async () => {
   let received = '';
@@ -29,4 +30,23 @@ test('mobile compatibility cards retain named table headers and visual-only labe
   assert.match(hiddenHead, /clip:\s*rect/);
   assert.doesNotMatch(hiddenHead, /display:\s*none/);
   assert.doesNotMatch(css, /\.compat[^\n]*td::before[^\n]*attr\(data-label\)/);
+});
+
+
+test('comparison tab navigation wraps and supports Home / End', () => {
+  assert.equal(tabIndexForKey('ArrowLeft', 0, 3), 2);
+  assert.equal(tabIndexForKey('ArrowRight', 2, 3), 0);
+  assert.equal(tabIndexForKey('Home', 2, 3), 0);
+  assert.equal(tabIndexForKey('End', 0, 3), 2);
+  assert.equal(tabIndexForKey('Tab', 1, 3), null);
+  assert.equal(tabIndexForKey('ArrowRight', 0, 1), 0);
+  assert.equal(tabIndexForKey('Home', 0, 0), null);
+});
+test('comparison slider and handle are hidden before hydration, and keyboard navigation consumes only its keys', () => {
+  const compare = readFileSync(new URL('../src/components/Compare.tsx', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/styles/main.css', import.meta.url), 'utf8');
+  assert.match(compare, /className="cmp-range js-only"\s+type="range"/);
+  assert.match(compare, /className="cmp-handle js-only"/);
+  assert.match(compare, /tabIndexForKey\(e.key, i, scenes.length\);[\s\S]*?if \(next === null\) return;\s*e.preventDefault\(\);/);
+  assert.match(css, /html:not\(\.js\) \.js-only\s*\{\s*display:\s*none\s*!important/);
 });

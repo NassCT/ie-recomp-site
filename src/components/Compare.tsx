@@ -2,6 +2,7 @@
 import { useState, type CSSProperties } from 'react';
 import { Picture, PlatformBadge } from './ui.tsx';
 import { useSite } from '../lib/context.tsx';
+import { tabIndexForKey } from '../lib/keyboard.ts';
 import { SCENES, type Platform, type Shot } from '../data/site.ts';
 
 export interface CompareItem {
@@ -39,8 +40,9 @@ export function Compare({ items }: { items?: readonly CompareItem[] }) {
             className={i === scene ? 'on' : undefined}
             onClick={() => setScene(i)}
             onKeyDown={(e) => {
-              if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-              const next = (i + (e.key === 'ArrowRight' ? 1 : scenes.length - 1)) % scenes.length;
+              const next = tabIndexForKey(e.key, i, scenes.length);
+              if (next === null) return;
+              e.preventDefault(); // these keys navigate tabs, not the page
               setScene(next);
               (e.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
             }}
@@ -59,9 +61,9 @@ export function Compare({ items }: { items?: readonly CompareItem[] }) {
             </div>
             <span className="cmp-label left">{text.beforeLabel}</span>
             <span className="cmp-label right">{text.afterLabel}</span>
-            <span className="cmp-handle" aria-hidden="true"><i /></span>
+            <span className="cmp-handle js-only" aria-hidden="true"><i /></span>
             <input
-              className="cmp-range"
+              className="cmp-range js-only"
               type="range"
               min={0}
               max={100}

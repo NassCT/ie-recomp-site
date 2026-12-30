@@ -113,6 +113,7 @@ for (const lang of LANGS) {
       for (const label of labels) if (visibleText.includes(normalizeSearch(label))) err(`${where}: advertises an unpublished feature (${label})`);
     }
     if (slug === 'guide/' && (!body.includes('class="table controls-table"') || !body.includes('data-control="'))) err(`${where}: guide control comparison missing mobile labels`);
+    if (body.includes('class="cmp"') && (!body.includes('class="cmp-range js-only"') || !body.includes('class="cmp-handle js-only"'))) err(`${where}: comparison controls are focusable or look interactive before hydration`);
     if (slug === 'download/') {
       for (const platform of PLATFORMS) {
         const id = `platform-${platform.id}`;
