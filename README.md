@@ -32,7 +32,9 @@ npm run build:shared  # build, then export the look shared with the account serv
   Everything is readable without JavaScript. The compatibility page searches the real published
   catalogue by code (including cartridge-label prefixes), original title, translated edition,
   region and language, with game and status filters. Individual cartridge codes link to their rows.
-  `npm run test:compat` checks the catalogue filters in all six languages.
+  `npm run test:compat` checks the catalogue filters in all six languages. The FAQ search accepts
+  keywords in any order and keeps direct links to questions working; `npm run test:search`
+  covers the search and malformed URL fragments.
 
 ## Search engines and link previews
 

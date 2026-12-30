@@ -423,7 +423,7 @@ const it: Dict = {
     "needP": "La tua cartuccia e un computer con Windows 10/11, Linux (Steam Deck compreso) o macOS. Il launcher costruisce il gioco da una copia della tua cartuccia; IE Recomp non include mai dati di gioco. Per Inazuma Eleven 3 servirà una copia decifrata della tua cartuccia europea.",
     "needGuide": "Leggi la guida",
     "reportH": "Qualcosa non funziona?",
-    "reportP": "Segnalalo nel canale #bugs del Discord con il codice di gioco della tabella. La finestra di segnalazione del launcher nasconde il tuo nome utente nei log inviati."
+    "reportP": "Usa Segnala un bug nel launcher con il codice del gioco della tabella. Il nome utente del sistema viene mascherato nei log inviati. Non allegare file della cartuccia né schermate che contengano informazioni personali."
   },
   "news": {
     "h1": "Novità",
@@ -659,6 +659,9 @@ const it: Dict = {
     "searchPlaceholder": "Filtra domande (es. iOS, Linux, emulatore, salvataggi, cartuccia…)",
     "searchAria": "Filtra le domande frequenti",
     "noResults": "Nessuna domanda corrisponde alla ricerca.",
+    "resultCount": "{count} domande su {total} visualizzate",
+    "clearSearch": "Cancella ricerca",
+    "topicNav": "Esplora gli argomenti delle FAQ",
     "groups": [
       {
         "title": "Generale e legalità",
@@ -677,7 +680,7 @@ const it: Dict = {
           },
           {
             "q": "È gratis? Serve un account?",
-            "a": "Sì, 100% gratuito e open source con licenza MIT, senza pubblicità, senza negozio e senza account per giocare in singolo. Salvataggi cloud cifrati e multigiocatore online arriveranno più avanti come servizi facoltativi separati."
+            "a": "Sì. IE Recomp è gratuito e open source con licenza MIT, senza pubblicità, senza negozio e senza account obbligatorio per giocare in solitaria."
           },
           {
             "q": "È Inazuma Eleven Re o Victory Road?",
@@ -728,7 +731,7 @@ const it: Dict = {
         "items": [
           {
             "q": "Windows SmartScreen o macOS Gatekeeper mostra un avviso: è sicuro?",
-            "a": "Sì. Tutte le build sono compilate pubblicamente dal codice MIT su GitHub Actions e analizzate automaticamente su VirusTotal. I file non sono firmati: clicca «Ulteriori informazioni» › «Esegui comunque» su Windows o «Apri comunque» su macOS."
+            "a": "Un avviso non dimostra che un file sia sicuro o pericoloso. Installa IE Recomp solo dalla pagina ufficiale delle versioni o dai cataloghi supportati. Controlla prima le somme SHA-256 e i rapporti VirusTotal pubblicati. I file attuali non sono firmati. Se il file o la sua provenienza non sono verificabili, non eseguirlo."
           },
           {
             "q": "Il gioco va lento sul mio PC: cosa posso regolare?",

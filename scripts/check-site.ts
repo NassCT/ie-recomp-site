@@ -4,10 +4,11 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GAMES } from '../src/data/site.ts';
+import { FAQ_GROUPS, GAMES } from '../src/data/site.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
+const QUESTION_IDS = FAQ_GROUPS.flatMap((group) => group.ids);
 const CART_CODES = GAMES.flatMap((game) => game.cartridges.map((cart) => cart.code));
 const LANGS = ['en', 'fr', 'it', 'ja', 'es', 'de'];
 const SLUGS = ['', 'games/', 'games/inazuma-eleven/', 'games/inazuma-eleven-2/', 'games/inazuma-eleven-3/', 'compatibility/', 'news/', 'download/', 'guide/', 'mods/', 'faq/', 'discord/', 'legal/'];
@@ -102,6 +103,11 @@ for (const lang of LANGS) {
     if ((body.match(/<h1\b/g) ?? []).length !== 1) err(`${where}: should have exactly one <h1>`);
     if (!body.includes('id="main"')) err(`${where}: no <main id="main">`);
     if (!body.includes('class="skip"')) err(`${where}: no skip link`);
+    if (slug === 'faq/') {
+      const ids = [...body.matchAll(/<details\b[^>]*id="([^"]+)"/g)].map((m) => m[1]);
+      if (ids.join(',') !== QUESTION_IDS.join(',')) err(`${where}: FAQ questions missing or reordered before hydration`);
+      if (!body.includes('class="faq-topics"') || !body.includes('class="faq-summary js-only"')) err(`${where}: FAQ topic navigation or accessible result count missing`);
+    }
     if (slug === 'compatibility/') {
       const codes = [...body.matchAll(/<tr\b[^>]*id="cart-([^"]+)"/g)].map((m) => m[1]);
       if (codes.join(',') !== CART_CODES.join(',')) err(`${where}: missing, duplicate or reordered compatibility entries before hydration`);

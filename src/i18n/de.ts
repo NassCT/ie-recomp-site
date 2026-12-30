@@ -423,7 +423,7 @@ const de: Dict = {
     "needP": "Dein eigenes Modul und einen Computer mit Windows 10/11, Linux (inklusive Steam Deck) oder macOS. Der Launcher erstellt das Spiel aus einer Kopie deines Moduls; IE Recomp enthält nie Spieldaten. Für Inazuma Eleven 3 brauchst du eine entschlüsselte Kopie deines eigenen europäischen Moduls.",
     "needGuide": "Anleitung lesen",
     "reportH": "Etwas funktioniert nicht?",
-    "reportP": "Melde es im Kanal #bugs auf Discord mit dem Spielcode aus der Tabelle. Das Fehlerbericht-Fenster des Launchers verbirgt deinen Benutzernamen in den gesendeten Protokollen."
+    "reportP": "Nutze Fehler melden im Launcher mit dem Spielcode aus der Tabelle. Dein Systembenutzername wird in gesendeten Protokollen ausgeblendet. Hänge keine Moduldateien und keine Screenshots mit persönlichen Daten an."
   },
   "news": {
     "h1": "Neuigkeiten",
@@ -659,6 +659,9 @@ const de: Dict = {
     "searchPlaceholder": "Fragen filtern (z. B. iOS, Linux, Emulator, Spielstand, Modul…)",
     "searchAria": "FAQ-Fragen filtern",
     "noResults": "Keine Frage passt zu deiner Suche.",
+    "resultCount": "{count} von {total} Fragen angezeigt",
+    "clearSearch": "Suche löschen",
+    "topicNav": "FAQ-Themen durchsuchen",
     "groups": [
       {
         "title": "Allgemeines & Rechtliches",
@@ -677,7 +680,7 @@ const de: Dict = {
           },
           {
             "q": "Ist es kostenlos? Brauche ich ein Konto?",
-            "a": "Ja — 100 % kostenlos und Open Source unter MIT-Lizenz, ohne Werbung, ohne Shop und ohne Konto für den Einzelspieler. Optionale verschlüsselte Cloud-Spielstände und Online-Mehrspieler folgen später als getrennte Dienste."
+            "a": "Ja. IE Recomp ist kostenlos und Open Source unter der MIT-Lizenz, ohne Werbung, ohne Shop und ohne notwendiges Konto für das Solospiel."
           },
           {
             "q": "Ist das Inazuma Eleven Re oder Victory Road?",
@@ -728,7 +731,7 @@ const de: Dict = {
         "items": [
           {
             "q": "Windows SmartScreen oder macOS Gatekeeper warnt — ist das sicher?",
-            "a": "Ja. Alle Builds entstehen transparent aus öffentlichem MIT-Code auf GitHub-Runnern und werden automatisch bei VirusTotal geprüft. Die Dateien sind nicht signiert: Klicke unter Windows auf „Weitere Informationen“ › „Trotzdem ausführen“ bzw. unter macOS auf „Dennoch öffnen“."
+            "a": "Eine Warnung beweist nicht, ob eine Datei sicher oder gefährlich ist. Installiere IE Recomp nur von der offiziellen Release-Seite oder den unterstützten Katalogen. Prüfe zuerst die veröffentlichten SHA-256-Prüfsummen und VirusTotal-Berichte. Die aktuellen Dateien sind nicht signiert. Wenn Datei oder Herkunft nicht überprüfbar sind, führe sie nicht aus."
           },
           {
             "q": "Das Spiel läuft langsam — was sollte ich anpassen?",

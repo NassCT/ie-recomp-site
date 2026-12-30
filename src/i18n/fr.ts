@@ -423,7 +423,7 @@ const fr: Dict = {
     "needP": "Ta propre cartouche et un ordinateur sous Windows 10/11, Linux (Steam Deck compris) ou macOS. Le launcher construit le jeu à partir d'une copie de ta cartouche ; IE Recomp ne contient jamais de données du jeu. Pour Inazuma Eleven 3, il faudra une copie déchiffrée de ta propre cartouche européenne.",
     "needGuide": "Lire le guide",
     "reportH": "Quelque chose ne marche pas ?",
-    "reportP": "Signale-le dans le salon #bugs du Discord avec le code de jeu du tableau. La fenêtre de rapport de bug du launcher masque ton nom d'utilisateur dans les journaux envoyés."
+    "reportP": "Utilise « Signaler un bug » dans le launcher avec le code de jeu du tableau. Ton nom d’utilisateur système est masqué dans les journaux envoyés. Ne joins jamais de fichier de cartouche ni de capture contenant des informations personnelles."
   },
   "news": {
     "h1": "Nouveautés",
@@ -659,6 +659,9 @@ const fr: Dict = {
     "searchPlaceholder": "Filtrer les questions (ex. : iOS, Linux, émulateur, sauvegardes, cartouche…)",
     "searchAria": "Filtrer les questions de la FAQ",
     "noResults": "Aucune question ne correspond à ta recherche.",
+    "resultCount": "{count} questions sur {total} affichées",
+    "clearSearch": "Effacer la recherche",
+    "topicNav": "Parcourir les sujets de la FAQ",
     "groups": [
       {
         "title": "Général et légalité",
@@ -677,7 +680,7 @@ const fr: Dict = {
           },
           {
             "q": "Est-ce gratuit ? Faut-il un compte ?",
-            "a": "Oui : 100 % gratuit et open source sous licence MIT, sans publicité, sans boutique et sans compte pour jouer en solo. Les sauvegardes cloud chiffrées et le multijoueur en ligne viendront plus tard en services facultatifs séparés."
+            "a": "Oui. IE Recomp est gratuit et open source sous licence MIT, sans publicité, sans boutique et sans compte obligatoire pour jouer en solo."
           },
           {
             "q": "Est-ce Inazuma Eleven Re ou Victory Road ?",
@@ -728,7 +731,7 @@ const fr: Dict = {
         "items": [
           {
             "q": "Windows SmartScreen ou macOS Gatekeeper m'avertit : est-ce sûr ?",
-            "a": "Oui. Chaque version est compilée de façon transparente depuis le code public MIT sur GitHub Actions et analysée sur VirusTotal. Les fichiers ne sont pas signés : clique sur « Informations complémentaires » › « Exécuter quand même » sous Windows, ou « Ouvrir quand même » dans Confidentialité et sécurité sur macOS."
+            "a": "Un avertissement ne garantit ni la sécurité ni le danger du fichier. Installe IE Recomp uniquement depuis la page officielle des versions ou les catalogues compatibles. Vérifie d’abord les sommes SHA-256 et les rapports VirusTotal publiés. Les fichiers actuels ne sont pas signés. Si tu ne peux pas vérifier le fichier ou son origine, ne le lance pas."
           },
           {
             "q": "Le jeu est lent sur mon PC : que faut-il changer ?",

@@ -3,25 +3,42 @@ import { Icon } from '../components/Icon.tsx';
 import { PageHero } from '../components/ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { FAQ_GROUPS } from '../data/site.ts';
+import { fill } from '../i18n/index.ts';
+import { containsTerms, decodeAnchor, searchTerms } from '../lib/search.ts';
 
-const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const questionIds = new Set(FAQ_GROUPS.flatMap((group) => group.ids));
 
 export function Faq() {
-  const { t } = useSite();
+  const { lang, t } = useSite();
   const f = t.faq;
   const [query, setQuery] = useState('');
-  const q = norm(query.trim());
-  const match = (x: { q: string; a: string }) => !q || norm(`${x.q} ${x.a}`).includes(q);
-  // Opens the question named in the address (#ios, #saves…).
+  const terms = searchTerms(query);
+  const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
+  // A deep link from the guide or browser history opens the right question, even when a
+  // previous search hid it. An unrelated or malformed fragment stays a normal page visit.
   useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const el = id ? document.getElementById(id) : null;
-    if (el instanceof HTMLDetailsElement) {
-      el.open = true;
-      el.scrollIntoView();
-    }
+    const request = () => {
+      const id = decodeAnchor(location.hash);
+      if (id && questionIds.has(id)) { setQuery(''); setPendingAnchor(id); }
+    };
+    request();
+    window.addEventListener('hashchange', request);
+    return () => window.removeEventListener('hashchange', request);
   }, []);
-  const total = f.groups.reduce((n, g) => n + g.items.filter(match).length, 0);
+  useEffect(() => {
+    if (!pendingAnchor) return;
+    const el = document.getElementById(pendingAnchor);
+    if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); }
+    setPendingAnchor(null);
+  }, [pendingAnchor]);
+  const groups = f.groups.flatMap((group, gi) => {
+    const items = group.items.map((x, i) => ({ ...x, id: FAQ_GROUPS[gi].ids[i] }))
+      .filter((x) => containsTerms(`${x.q} ${x.a}`, terms));
+    return items.length ? [{ group, gi, items }] : [];
+  });
+  const total = groups.reduce((n, group) => n + group.items.length, 0);
+  const allQuestions = f.groups.reduce((n, group) => n + group.items.length, 0);
+  const number = new Intl.NumberFormat(lang);
 
   return (
     <>
@@ -34,24 +51,27 @@ export function Faq() {
       </PageHero>
       <section className="sec sec-tight">
         <div className="wrap narrow">
-          {total === 0 && <p className="empty" role="status">{f.noResults}</p>}
-          {f.groups.map((group, gi) => {
-            const items = group.items.map((x, i) => ({ ...x, id: FAQ_GROUPS[gi].ids[i] })).filter(match);
-            if (!items.length) return null;
-            return (
+          <div className="faq-summary js-only">
+            <p role="status" aria-live="polite" aria-atomic="true">{fill(f.resultCount, { count: number.format(total), total: number.format(allQuestions) })}</p>
+            {query && <button className="btn btn-glass btn-sm compat-reset" onClick={() => setQuery('')} type="button"><span className="btn-tx">{f.clearSearch}</span></button>}
+          </div>
+          {total === 0 && <p className="empty">{f.noResults}</p>}
+          {groups.length > 1 && <nav className="faq-topics" aria-label={f.topicNav}>
+            {groups.map(({ group, gi }) => <a href={`#faq-g${gi}`} key={gi}>{group.title}</a>)}
+          </nav>}
+          {groups.map(({ group, gi, items }) => (
               <section key={group.title} className="faq-group" aria-labelledby={`faq-g${gi}`}>
                 <h2 id={`faq-g${gi}`}><span className="tile tile-cyan"><Icon name={FAQ_GROUPS[gi].icon} /></span>{group.title}</h2>
                 <div className="qa">
                   {items.map((x) => (
-                    <details key={x.id} id={x.id} open={q ? true : undefined}>
+                    <details key={x.id} id={x.id} open={terms.length ? true : undefined}>
                       <summary><span>{x.q}</span><Icon name="chevron" className="ic chev" /></summary>
                       <p>{x.a}</p>
                     </details>
                   ))}
                 </div>
               </section>
-            );
-          })}
+          ))}
         </div>
       </section>
     </>

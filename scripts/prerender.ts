@@ -84,7 +84,8 @@ const PAGE_DATA: Partial<Record<Page, string[]>> = {
   ie1: ['src/data/site.ts'],
   ie2: ['src/data/site.ts'],
   ie3: ['src/data/site.ts'],
-  compat: ['src/data/site.ts', 'src/data/releases.ts', 'src/lib/compatibility.ts'],
+  compat: ['src/data/site.ts', 'src/data/releases.ts', 'src/lib/compatibility.ts', 'src/lib/search.ts'],
+  faq: ['src/data/site.ts', 'src/lib/search.ts'],
   news: ['src/data/releases.ts'],
   download: ['src/data/site.ts'],
 };

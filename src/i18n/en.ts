@@ -422,7 +422,7 @@ const en = {
     "needP": "Your own cartridge and a computer running Windows 10/11, Linux (Steam Deck included) or macOS. The launcher builds the game from a dump of your cartridge; IE Recomp never includes game data. Inazuma Eleven 3 will need a decrypted dump of your own European cartridge.",
     "needGuide": "Read the guide",
     "reportH": "Something doesn't work?",
-    "reportP": "Report it in the #bugs channel on Discord with the game code from this table. The launcher's bug report window hides your user name in the logs it sends."
+    "reportP": "Use Report a bug in the launcher with the game code from this table. It masks your system user name in the logs it sends. Do not attach cartridge files or screenshots containing personal information."
   },
   "news": {
     "h1": "What's new",
@@ -658,6 +658,9 @@ const en = {
     "searchPlaceholder": "Filter questions (e.g. iOS, Linux, emulator, saves, cartridge…)",
     "searchAria": "Filter FAQ questions",
     "noResults": "No question matches your search.",
+    "resultCount": "Showing {count} of {total} questions",
+    "clearSearch": "Clear search",
+    "topicNav": "Browse FAQ topics",
     "groups": [
       {
         "title": "General & Legality",
@@ -676,7 +679,7 @@ const en = {
           },
           {
             "q": "Is it free? Do I need an account?",
-            "a": "Yes — 100% free and open source under the MIT License, with no ads, no store, and no account required to play solo. Optional encrypted cloud saves and online multiplayer are planned later as separate opt-in services."
+            "a": "Yes. IE Recomp is free and open source under the MIT License, with no ads, no shop and no account required to play solo."
           },
           {
             "q": "Is this Inazuma Eleven Re or Victory Road?",
@@ -727,7 +730,7 @@ const en = {
         "items": [
           {
             "q": "Windows SmartScreen or macOS Gatekeeper warns me — is it safe?",
-            "a": "Yes. All builds are compiled transparently from public MIT source code on GitHub-hosted runners and scanned with VirusTotal automatically. The files are not signed: click \"More info\" › \"Run anyway\" on Windows or \"Open Anyway\" in macOS Privacy & Security."
+            "a": "A warning does not prove that a file is safe or unsafe. Only install IE Recomp from the official release page or supported catalogues. Check the published SHA-256 checksums and VirusTotal reports first. The current files are unsigned. If the file or its origin cannot be verified, do not run it."
           },
           {
             "q": "The game runs slowly on my PC — what should I adjust?",
