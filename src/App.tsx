@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import { useEffect, type ComponentType } from 'react';
 import { Layout } from './components/Layout.tsx';
 import { SiteProvider } from './lib/context.tsx';
 import type { Dict } from './i18n/index.ts';
@@ -33,6 +33,12 @@ const VIEWS: Record<Page, ComponentType> = {
 };
 
 export function App({ lang, page, t, notes }: { lang: Lang; page: Page; t: Dict; notes: ReleaseNotes }) {
+  // The static document is useful on its own. Reveal JS-only controls only
+  // after React has mounted, not while its language chunk is still loading.
+  useEffect(() => {
+    document.documentElement.classList.add('js');
+    return () => document.documentElement.classList.remove('js');
+  }, []);
   const View = VIEWS[page];
   return (
     <SiteProvider value={{ lang, page, t, notes }}>

@@ -65,8 +65,7 @@ function fromAddress(): { lang: Lang; page: Page } {
 }
 
 async function start() {
-  // Controls that only work with JavaScript (filters, search, copy, scene tabs) are hidden until now.
-  document.documentElement.classList.add('js');
+  // App reveals JS-only controls after mounting; a slow or failed dictionary fetch keeps the static page usable.
   // Printed pages show every answer, not only the ones left open; they close again afterwards.
   // (browsers may fire beforeprint more than once for one print: only the first call finds closed ones)
   let opened: HTMLDetailsElement[] = [];

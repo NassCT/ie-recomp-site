@@ -50,3 +50,13 @@ test('comparison slider and handle are hidden before hydration, and keyboard nav
   assert.match(compare, /tabIndexForKey\(e.key, i, scenes.length\);[\s\S]*?if \(next === null\) return;\s*e.preventDefault\(\);/);
   assert.match(css, /html:not\(\.js\) \.js-only\s*\{\s*display:\s*none\s*!important/);
 });
+
+
+test('JS-only controls wait for the App mount rather than the async dictionary fetch', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const entry = readFileSync(new URL('../src/entry-client.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(entry, /classList\.add\('js'\)/);
+  assert.match(app, /useEffect\(\(\) => \{\s*document\.documentElement\.classList\.add\('js'\);\s*return \(\) => document\.documentElement\.classList\.remove\('js'\);\s*\}, \[\]\);/);
+  assert.match(entry, /const \[dict, notes\] = await Promise\.all/);
+  assert.match(entry, /hydrateRoot\(root, app\)/);
+});
