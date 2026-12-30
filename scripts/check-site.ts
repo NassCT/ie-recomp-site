@@ -128,6 +128,11 @@ for (const lang of LANGS) {
       const codes = [...body.matchAll(/<tr\b[^>]*id="cart-([^"]+)"/g)].map((m) => m[1]);
       if (codes.join(',') !== CART_CODES.join(',')) err(`${where}: missing, duplicate or reordered compatibility entries before hydration`);
       if (!body.includes('role="status"') || !body.includes('class="compat-filter js-only"')) err(`${where}: missing accessible compatibility filters`);
+      if (!body.includes('class="table compat" role="table"') || !body.includes('class="compat-label" aria-hidden="true"')) err(`${where}: mobile compatibility table loses its accessible structure`);
+      for (let column = 0; column < 5; column++) if (!body.includes(`id="compat-col-${column}" role="columnheader"`)) err(`${where}: missing compatibility column ${column}`);
+      for (const code of CART_CODES) {
+        if (!body.includes(`id="cart-title-${code}"`) || !body.includes(`headers="compat-col-2 cart-title-${code}"`) || !body.includes(`href="#cart-${code}"`)) err(`${where}: missing accessible cartridge code link ${code}`);
+      }
       const features = body.match(/<table class="table feature-table">([\s\S]*?)<\/table>/)?.[1];
       if (features && (features.match(/<tr\b/g) ?? []).length !== DRAFT_FEATURE_SUPPORT.length + 1) err(`${where}: published feature table row count is inconsistent`);
     }

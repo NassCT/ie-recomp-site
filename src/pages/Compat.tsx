@@ -20,16 +20,21 @@ function Row({ cart }: { cart: Cartridge }) {
   const c = t.compat;
   const edition = t.names.editions[cart.edition];
   const sub = normalizeSearch(edition) === normalizeSearch(cart.title) ? null : edition;
+  const rowHeader = `cart-title-${cart.code}`;
+  const headers = (column: number) => `compat-col-${column} ${rowHeader}`;
+  // The card layout keeps real table headers for assistive technology; the
+  // visible mobile labels repeat them only visually, not in the spoken value.
+  const label = (column: number) => <span className="compat-label" aria-hidden="true">{c.cols[column]}</span>;
   return (
-    <tr id={`cart-${cart.code}`} className="compat-row">
-      <th scope="row" data-label={c.cols[0]}>
+    <tr id={`cart-${cart.code}`} className="compat-row" role="row">
+      <th id={rowHeader} scope="row" role="rowheader" headers="compat-col-0">
         <span lang={cart.langs.length === 1 ? cart.langs[0] : 'en'} className="compat-title">{cart.title}</span>
         {sub && <small className="compat-sub">{sub}</small>}
       </th>
-      <td data-label={c.cols[1]}>{regionLabel(t, cart)}</td>
-      <td data-label={c.cols[2]}><a className="cart-code" href={`#cart-${cart.code}`} aria-label={`${t.ui.gameCode}: ${cart.code}`}><code>{cart.code}</code></a></td>
-      <td data-label={c.cols[3]}><Pill kind={stateKind(cart.state)}>{t.games.states[cart.state]}</Pill></td>
-      <td data-label={c.cols[4]} className="compat-note">{c.notes[cart.note]}</td>
+      <td role="cell" headers={headers(1)}>{label(1)}<span>{regionLabel(t, cart)}</span></td>
+      <td role="cell" headers={headers(2)}>{label(2)}<a className="cart-code" href={`#cart-${cart.code}`} aria-label={`${t.ui.gameCode}: ${cart.code}`}><code>{cart.code}</code></a></td>
+      <td role="cell" headers={headers(3)}>{label(3)}<Pill kind={stateKind(cart.state)}>{t.games.states[cart.state]}</Pill></td>
+      <td role="cell" headers={headers(4)} className="compat-note">{label(4)}<span>{c.notes[cart.note]}</span></td>
     </tr>
   );
 }
@@ -106,15 +111,15 @@ export function Compat() {
             ))}
           </ul>
           {matches.length ? <div className="table-wrap compat-wrap" role="region" aria-labelledby="compat-caption" tabIndex={0}>
-            <table className="table compat">
+            <table className="table compat" role="table" aria-labelledby="compat-caption">
               <caption id="compat-caption" className="sr-only">{c.h1}</caption>
-              <thead>
-                <tr>{c.cols.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+              <thead role="rowgroup">
+                <tr role="row">{c.cols.map((col, i) => <th key={col} id={`compat-col-${i}`} role="columnheader" scope="col">{col}</th>)}</tr>
               </thead>
               {visible.map(({ game, cartridges }) => (
-                <tbody key={game.id} id={`compat-${game.id}`}>
-                  <tr className="compat-game">
-                    <th scope="rowgroup" colSpan={5}>
+                <tbody key={game.id} id={`compat-${game.id}`} role="rowgroup" aria-labelledby={`compat-group-${game.id}`}>
+                  <tr className="compat-game" role="row">
+                    <th id={`compat-group-${game.id}`} role="rowheader" scope="rowgroup" colSpan={5}>
                       <span lang="en">{game.name}</span>
                       <PlatformBadge platform={game.platform} />
                     </th>

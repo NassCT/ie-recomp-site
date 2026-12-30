@@ -672,6 +672,7 @@ html:lang(ja) .ie3-teaser h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .compat-title { display: block; font-size: 1.05rem; color: #fff; }
 .compat-sub { display: block; font-size: 0.86rem; color: var(--dim); }
 .compat-note { color: #c0d0ef; font-size: 0.93rem; max-width: 46ch; }
+.compat-label { display: none; }
 .compat td:nth-child(2) { white-space: nowrap; }
 .compat .pill { white-space: nowrap; }
 
@@ -748,14 +749,15 @@ html:lang(ja) .ie3-teaser h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
   /* compatibility table: one card per cartridge */
   .compat-wrap { overflow: visible; border: 0; background: none; }
   .compat, .compat tbody, .compat tr, .compat th, .compat td { display: block; min-width: 0; }
-  .compat thead { display: none; }
+  /* Visually hide the column headings without removing their accessible names. */
+  .compat thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .compat tbody { margin-bottom: 14px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: rgba(6, 15, 42, 0.7); }
   .compat tbody tr { padding: 12px 14px; border-bottom: 1px solid rgba(120, 190, 255, 0.12); background: none !important; }
   .compat tbody tr:last-child { border-bottom: 0; }
   .compat th, .compat td { padding: 2px 0; border: 0; }
   .compat tr:not(.compat-game) td { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 10px; align-items: baseline; }
-  .compat tr:not(.compat-game) td::before { content: attr(data-label); color: var(--dim); font-family: var(--f-ui); font-size: 0.85rem; }
-  .compat tr:not(.compat-game) td > * { justify-self: start; }
+  .compat-label { display: block; color: var(--dim); font-family: var(--f-ui); font-size: 0.85rem; overflow-wrap: anywhere; }
+  .compat tr:not(.compat-game) td > * { justify-self: start; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
   .compat tr:not(.compat-game) th { margin-bottom: 6px; }
   .compat .compat-game { background: rgba(16, 36, 88, 0.7) !important; }
   .compat .compat-game th { padding: 4px 0; background: none; border: 0 !important; }
