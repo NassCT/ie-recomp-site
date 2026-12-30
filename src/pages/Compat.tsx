@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from '../components/Icon.tsx';
-import { filterCompatibility, NO_FILTERS, normalizeSearch, type CompatibilityFilters } from '../lib/compatibility.ts';
+import { compatibilityAnchor, filterCompatibility, filtersForCompatibilityAnchor, NO_FILTERS, normalizeSearch, type CompatibilityFilters } from '../lib/compatibility.ts';
 import { Btn, PageHero, PlatformBadge, Pill, regionLabel, stateKind } from '../components/ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
@@ -27,7 +27,7 @@ function Row({ cart }: { cart: Cartridge }) {
         {sub && <small className="compat-sub">{sub}</small>}
       </th>
       <td data-label={c.cols[1]}>{regionLabel(t, cart)}</td>
-      <td data-label={c.cols[2]}><code className="cart-code">{cart.code}</code></td>
+      <td data-label={c.cols[2]}><a className="cart-code" href={`#cart-${cart.code}`} aria-label={`${t.ui.gameCode}: ${cart.code}`}><code>{cart.code}</code></a></td>
       <td data-label={c.cols[3]}><Pill kind={stateKind(cart.state)}>{t.games.states[cart.state]}</Pill></td>
       <td data-label={c.cols[4]} className="compat-note">{c.notes[cart.note]}</td>
     </tr>
@@ -38,6 +38,25 @@ export function Compat() {
   const { lang, t } = useSite();
   const c = t.compat;
   const [filters, setFilters] = useState<CompatibilityFilters>(NO_FILTERS);
+  const [pendingAnchor, setPendingAnchor] = useState<string | null>(null);
+  // The target may be hidden by filters when coming from browser history. Only
+  // a known published cartridge can reset them; a visible one keeps the filters.
+  useEffect(() => {
+    const request = () => {
+      const id = compatibilityAnchor(GAMES, window.location.hash);
+      if (!id) { setPendingAnchor(null); return; }
+      setFilters((current) => filtersForCompatibilityAnchor(GAMES, t, current, id));
+      setPendingAnchor(id);
+    };
+    request();
+    window.addEventListener('hashchange', request);
+    return () => window.removeEventListener('hashchange', request);
+  }, [t]);
+  useEffect(() => {
+    if (!pendingAnchor) return;
+    document.getElementById(pendingAnchor)?.scrollIntoView();
+    setPendingAnchor(null);
+  }, [pendingAnchor]);
   const visible = filterCompatibility(GAMES, t, filters);
   const matches = visible.flatMap((group) => group.cartridges);
   const active = Boolean(filters.query.trim() || filters.game || filters.state);

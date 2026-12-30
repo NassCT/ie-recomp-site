@@ -1,7 +1,7 @@
 // Search the published catalogue only. No guessed cartridge codes or compatibility claims.
 import type { Cartridge, Game, GameId, State } from '../data/site.ts';
 import type { Dict } from '../i18n/index.ts';
-import { containsTerms, searchTerms } from './search.ts';
+import { containsTerms, decodeAnchor, searchTerms } from './search.ts';
 export { normalizeSearch } from './search.ts';
 
 export interface CompatibilityFilters {
@@ -32,4 +32,17 @@ export function filterCompatibility(games: readonly Game[], t: Dict, filters: Co
     });
     return cartridges.length ? [{ game, cartridges }] : [];
   });
+}
+
+/** Known row anchors only: a malformed or unrelated hash must not change the filters. */
+export function compatibilityAnchor(games: readonly Game[], hash: string): string | null {
+  const id = decodeAnchor(hash);
+  return id && games.some((game) => game.cartridges.some((cart) => id === `cart-${cart.code}`)) ? id : null;
+}
+
+/** A valid direct link wins over a filter that hides its target; otherwise keep the user's filters. */
+export function filtersForCompatibilityAnchor(games: readonly Game[], t: Dict, filters: CompatibilityFilters, id: string): CompatibilityFilters {
+  if (!compatibilityAnchor(games, id)) return filters;
+  const present = filterCompatibility(games, t, filters).some(({ cartridges }) => cartridges.some((cart) => id === `cart-${cart.code}`));
+  return present ? filters : NO_FILTERS;
 }

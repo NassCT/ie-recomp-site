@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GAMES, LANGS } from '../src/data/site.ts';
 import { DICTS } from '../src/i18n/all.ts';
-import { filterCompatibility, NO_FILTERS, type CompatibilityFilters } from '../src/lib/compatibility.ts';
+import { compatibilityAnchor, filterCompatibility, filtersForCompatibilityAnchor, NO_FILTERS, type CompatibilityFilters } from '../src/lib/compatibility.ts';
 
 const codes = (filters: Partial<CompatibilityFilters>, lang: (typeof LANGS)[number] = 'fr') =>
   filterCompatibility(GAMES, DICTS[lang], { ...NO_FILTERS, ...filters }).flatMap((group) => group.cartridges.map((cart) => cart.code));
@@ -34,4 +34,21 @@ test('game and published state filters intersect; impossible combinations remain
   assert.deepEqual(codes({ query: 'BEEF', game: 'ie3' }), []);
   assert.deepEqual(codes({ query: 'NOT-A-CARTRIDGE' }), []);
   assert.deepEqual(codes({ game: 'ie3' }), GAMES[2].cartridges.map((cart) => cart.code));
+});
+
+
+test('deep links recover hidden cartridge rows without discarding working filters', () => {
+  for (const lang of LANGS) {
+    const filtered: CompatibilityFilters = { query: 'BEEF', game: 'ie2', state: 'playable' };
+    const id = compatibilityAnchor(GAMES, '#cart-BEBF');
+    assert.equal(id, 'cart-BEBF');
+    assert.deepEqual(filtersForCompatibilityAnchor(GAMES, DICTS[lang], filtered, id!), NO_FILTERS);
+    const visible: CompatibilityFilters = { query: 'BEBF', game: 'ie2', state: 'playable' };
+    assert.equal(filtersForCompatibilityAnchor(GAMES, DICTS[lang], visible, id!), visible);
+    assert.equal(compatibilityAnchor(GAMES, '#cart-%42%45%42%46'), id);
+    for (const bad of ['', '#faq', '#cart-NOTREAL', '#cart-%zz']) {
+      assert.equal(compatibilityAnchor(GAMES, bad), null);
+      assert.equal(filtersForCompatibilityAnchor(GAMES, DICTS[lang], visible, bad), visible);
+    }
+  }
 });
