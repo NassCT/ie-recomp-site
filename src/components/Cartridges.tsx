@@ -1,12 +1,13 @@
 // List of a game's cartridges: original title, edition in the page's language, region and state.
 import { Pill, regionLabel, stateKind } from './ui.tsx';
 import { useSite } from '../lib/context.tsx';
+import { href } from '../lib/site-url.ts';
 import type { Cartridge, Game } from '../data/site.ts';
 
 const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
 function CartridgeRow({ cart }: { cart: Cartridge }) {
-  const { t } = useSite();
+  const { lang, t } = useSite();
   const translated = t.names.editions[cart.edition];
   // The cartridge keeps its own title; the edition's name in the page's language goes underneath,
   // unless it is the same.
@@ -18,7 +19,7 @@ function CartridgeRow({ cart }: { cart: Cartridge }) {
         {sub && <small>{sub}</small>}
       </div>
       <span className="cart-region" title={t.ui.regionLanguage}>{regionLabel(t, cart)}</span>
-      <code className="cart-code" title={t.ui.gameCode}>{cart.code}</code>
+      <a className="cart-code" href={href(lang, 'compat', `cart-${cart.code}`)} title={t.ui.gameCode} aria-label={`${t.nav.compat}: ${cart.code}`}><code>{cart.code}</code></a>
       <Pill kind={stateKind(cart.state)}>{t.games.states[cart.state]}</Pill>
     </li>
   );

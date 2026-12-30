@@ -390,6 +390,17 @@ const es: Dict = {
       "Estado",
       "Notas"
     ],
+    "filter": {
+      "title": "Encuentra tu cartucho",
+      "search": "Buscar por título o código",
+      "placeholder": "Ej. NTR-YEEF, Tormenta de Fuego, español",
+      "game": "Juego",
+      "allGames": "Todos los juegos",
+      "allStates": "Todos los estados",
+      "reset": "Borrar filtros",
+      "count": "{count} de {total} cartuchos mostrados",
+      "noResults": "Ningún cartucho coincide. Comprueba el código del juego o borra los filtros."
+    },
     "legendH": "Qué significan los estados",
     "legend": {
       "playable": "Funciona en la versión actual, con sus partidas guardadas, ajustes y logros.",

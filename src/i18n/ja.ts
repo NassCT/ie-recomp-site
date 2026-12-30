@@ -390,6 +390,17 @@ const ja: Dict = {
       "状態",
       "メモ"
     ],
+    "filter": {
+      "title": "カートリッジを探す",
+      "search": "タイトルやコードで検索",
+      "placeholder": "例：NTR-YEEF、ファイア、日本語",
+      "game": "ゲーム",
+      "allGames": "すべてのゲーム",
+      "allStates": "すべての対応状況",
+      "reset": "絞り込みを解除",
+      "count": "全{total}件中{count}件を表示",
+      "noResults": "該当するカートリッジがありません。ゲームコードを確認するか、絞り込みを解除してください。"
+    },
     "legendH": "状態の意味",
     "legend": {
       "playable": "現在のリリースで動作します。セーブ、設定、実績も使えます。",

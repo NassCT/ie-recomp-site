@@ -24,12 +24,15 @@ npm run build:shared  # build, then export the look shared with the account serv
 ## How it works
 
 - `vite build` builds the browser bundle, `vite build --ssr` the renderer (`src/entry-server.tsx`).
-- `scripts/prerender.ts` renders the 10 pages × 6 languages with `react-dom/server` into
+- `scripts/prerender.ts` renders the 13 pages × 6 languages with `react-dom/server` into
   `dist/<lang>/<page>/index.html`, with their own title, description, canonical, hreflang,
   Open Graph and JSON-LD, then writes `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`.
 - In the browser, `src/entry-client.tsx` loads only the dictionary of the page's language and
   hydrates the page (language menu, mobile menu, before/after slider, filters, copy buttons).
-  Everything is readable without JavaScript.
+  Everything is readable without JavaScript. The compatibility page searches the real published
+  catalogue by code (including cartridge-label prefixes), original title, translated edition,
+  region and language, with game and status filters. Individual cartridge codes link to their rows.
+  `npm run test:compat` checks the catalogue filters in all six languages.
 
 ## Search engines and link previews
 

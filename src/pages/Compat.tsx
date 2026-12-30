@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { Icon } from '../components/Icon.tsx';
+import { filterCompatibility, NO_FILTERS, normalizeSearch, type CompatibilityFilters } from '../lib/compatibility.ts';
 import { Btn, PageHero, PlatformBadge, Pill, regionLabel, stateKind } from '../components/ui.tsx';
 import { useSite } from '../lib/context.tsx';
 import { href } from '../lib/site-url.ts';
@@ -8,7 +11,6 @@ import { FeatureTable } from '../components/NextRelease.tsx';
 import { DESKTOP_SHOWN } from '../data/next-release.ts';
 
 const STATES: State[] = ['playable', 'preview', 'soon'];
-const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 const ALL: Cartridge[] = GAMES.flatMap((g) => g.cartridges);
 // Only the statuses some cartridge has.
 const USED = STATES.filter((s) => ALL.some((x) => x.state === s));
@@ -17,9 +19,9 @@ function Row({ cart }: { cart: Cartridge }) {
   const { t } = useSite();
   const c = t.compat;
   const edition = t.names.editions[cart.edition];
-  const sub = norm(edition) === norm(cart.title) ? null : edition;
+  const sub = normalizeSearch(edition) === normalizeSearch(cart.title) ? null : edition;
   return (
-    <tr>
+    <tr id={`cart-${cart.code}`} className="compat-row">
       <th scope="row" data-label={c.cols[0]}>
         <span lang={cart.langs.length === 1 ? cart.langs[0] : 'en'} className="compat-title">{cart.title}</span>
         {sub && <small className="compat-sub">{sub}</small>}
@@ -35,6 +37,11 @@ function Row({ cart }: { cart: Cartridge }) {
 export function Compat() {
   const { lang, t } = useSite();
   const c = t.compat;
+  const [filters, setFilters] = useState<CompatibilityFilters>(NO_FILTERS);
+  const visible = filterCompatibility(GAMES, t, filters);
+  const matches = visible.flatMap((group) => group.cartridges);
+  const active = Boolean(filters.query.trim() || filters.game || filters.state);
+  const number = new Intl.NumberFormat(lang);
   const versions = { launcher: latestVersion('launcher') ?? '', kit: latestVersion('kitDs') ?? '', kit3ds: latestVersion('kit3ds') ?? '' };
   return (
     <>
@@ -43,21 +50,49 @@ export function Compat() {
       </PageHero>
       <section className="sec sec-tight">
         <div className="wrap">
+          <div className="compat-filter js-only" role="group" aria-label={c.filter.title}>
+            <label className="compat-field compat-query">
+              <span>{c.filter.search}</span>
+              <span className="search">
+                <Icon name="search" />
+                <input type="search" value={filters.query} placeholder={c.filter.placeholder}
+                  onChange={(e) => setFilters({ ...filters, query: e.target.value })} />
+              </span>
+            </label>
+            <label className="compat-field">
+              <span>{c.filter.game}</span>
+              <select value={filters.game} onChange={(e) => setFilters({ ...filters, game: e.target.value as CompatibilityFilters['game'] })}>
+                <option value="">{c.filter.allGames}</option>
+                {GAMES.map((game) => <option value={game.id} key={game.id}>{game.name}</option>)}
+              </select>
+            </label>
+            <label className="compat-field">
+              <span>{c.cols[3]}</span>
+              <select value={filters.state} onChange={(e) => setFilters({ ...filters, state: e.target.value as CompatibilityFilters['state'] })}>
+                <option value="">{c.filter.allStates}</option>
+                {USED.map((state) => <option key={state} value={state}>{t.games.states[state]}</option>)}
+              </select>
+            </label>
+            <button type="button" className="btn btn-glass btn-sm compat-reset" onClick={() => setFilters(NO_FILTERS)} disabled={!active}>
+              <span className="btn-tx">{c.filter.reset}</span>
+            </button>
+          </div>
+          <p className="compat-count js-only" role="status" aria-live="polite" aria-atomic="true">{fill(c.filter.count, { count: number.format(matches.length), total: number.format(ALL.length) })}</p>
           <ul className="compat-sum" aria-label={c.legendH}>
             {USED.map((s) => (
               <li key={s}>
                 <Pill kind={stateKind(s)}>{t.games.states[s]}</Pill>
-                <b>{ALL.filter((x) => x.state === s).length}</b>
+                <b>{matches.filter((x) => x.state === s).length}</b>
               </li>
             ))}
           </ul>
-          <div className="table-wrap compat-wrap" role="region" aria-labelledby="compat-caption" tabIndex={0}>
+          {matches.length ? <div className="table-wrap compat-wrap" role="region" aria-labelledby="compat-caption" tabIndex={0}>
             <table className="table compat">
               <caption id="compat-caption" className="sr-only">{c.h1}</caption>
               <thead>
                 <tr>{c.cols.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
               </thead>
-              {GAMES.map((game) => (
+              {visible.map(({ game, cartridges }) => (
                 <tbody key={game.id} id={`compat-${game.id}`}>
                   <tr className="compat-game">
                     <th scope="rowgroup" colSpan={5}>
@@ -65,11 +100,11 @@ export function Compat() {
                       <PlatformBadge platform={game.platform} />
                     </th>
                   </tr>
-                  {game.cartridges.map((cart) => <Row key={cart.code} cart={cart} />)}
+                  {cartridges.map((cart) => <Row key={cart.code} cart={cart} />)}
                 </tbody>
               ))}
             </table>
-          </div>
+          </div> : <p className="empty compat-empty">{c.filter.noResults}</p>}
           <p className="note">{c.codeHelp}</p>
         </div>
       </section>

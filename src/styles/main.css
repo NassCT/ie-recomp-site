@@ -458,6 +458,8 @@ html:lang(ja) h2 { overflow-wrap: anywhere; }
 .cart-title small { font-size: 0.88rem; color: var(--dim); line-height: 1.3; }
 .cart-region { color: #c8d7f3; font-size: 0.95rem; }
 .cart-code { color: var(--mute); font-size: 0.88rem; letter-spacing: 0.04em; }
+a.cart-code { color: var(--cyan); }
+a.cart-code code { font-size: inherit; }
 .cart .pill { justify-self: end; }
 .gallery figure { margin: 0; padding: 0; overflow: hidden; height: 100%; }
 .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
@@ -633,6 +635,18 @@ html:lang(ja) .ie3-teaser h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .ie3-shot .pill { background: rgba(5, 11, 30, 0.82); }
 
 /* ---------------------------------------------------------------- compatibility */
+.compat-filter { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; margin: 0 0 12px; }
+.compat-field { min-width: 0; display: grid; gap: 6px; color: var(--mute); font-size: 0.9rem; }
+.compat-field .search { margin: 0; max-width: none; width: 100%; height: 48px; }
+.compat-field select { min-width: 0; width: 100%; min-height: 48px; padding: 8px 10px; font: inherit; color: #fff; background: #0c1937; border: 1px solid var(--line2); border-radius: 6px; }
+.compat-reset { min-height: 48px; justify-content: center; border: 0; background: transparent; cursor: pointer; }
+.compat-reset:disabled { opacity: 0.55; cursor: default; }
+.compat-count { margin: 0 0 12px; color: var(--mute); font-size: 0.92rem; }
+.compat-row { scroll-margin-top: 85px; }
+.compat-row:target > :is(th, td) { background: rgba(58, 208, 255, 0.10); }
+.compat-empty { border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+@media (max-width: 960px) { .compat-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); } .compat-query { grid-column: 1 / -1; } .compat-reset { grid-column: 1 / -1; justify-self: start; } }
+@media (max-width: 400px) { .compat-filter { grid-template-columns: minmax(0, 1fr); } .compat-reset { width: 100%; } .compat-field .search input, .compat-field select { font-size: 1rem; } }
 .compat-sum { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .compat-sum li { display: inline-flex; align-items: center; gap: 10px; }
 .compat-sum b { font-family: var(--f-head); font-weight: 400; font-size: 1.45rem; color: #fff; }
@@ -690,7 +704,7 @@ html:lang(ja) .ie3-teaser h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
   .compat tbody tr { padding: 12px 14px; border-bottom: 1px solid rgba(120, 190, 255, 0.12); background: none !important; }
   .compat tbody tr:last-child { border-bottom: 0; }
   .compat th, .compat td { padding: 2px 0; border: 0; }
-  .compat tr:not(.compat-game) td { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; align-items: baseline; }
+  .compat tr:not(.compat-game) td { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 10px; align-items: baseline; }
   .compat tr:not(.compat-game) td::before { content: attr(data-label); color: var(--dim); font-family: var(--f-ui); font-size: 0.85rem; }
   .compat tr:not(.compat-game) td > * { justify-self: start; }
   .compat tr:not(.compat-game) th { margin-bottom: 6px; }

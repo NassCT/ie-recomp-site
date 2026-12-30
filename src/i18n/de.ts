@@ -390,6 +390,17 @@ const de: Dict = {
       "Stand",
       "Hinweise"
     ],
+    "filter": {
+      "title": "Finde dein Modul",
+      "search": "Nach Titel oder Code suchen",
+      "placeholder": "Z. B. NTR-YEEF, Firestorm, Deutsch",
+      "game": "Spiel",
+      "allGames": "Alle Spiele",
+      "allStates": "Alle Status",
+      "reset": "Filter zurücksetzen",
+      "count": "{count} von {total} Modulen angezeigt",
+      "noResults": "Kein Modul passt. Prüfe den Spielcode oder setze die Filter zurück."
+    },
     "legendH": "Was die Stände bedeuten",
     "legend": {
       "playable": "Läuft in der aktuellen Version, mit Spielständen, Einstellungen und Erfolgen.",

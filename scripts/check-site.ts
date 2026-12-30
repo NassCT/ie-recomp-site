@@ -4,9 +4,11 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GAMES } from '../src/data/site.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
+const CART_CODES = GAMES.flatMap((game) => game.cartridges.map((cart) => cart.code));
 const LANGS = ['en', 'fr', 'it', 'ja', 'es', 'de'];
 const SLUGS = ['', 'games/', 'games/inazuma-eleven/', 'games/inazuma-eleven-2/', 'games/inazuma-eleven-3/', 'compatibility/', 'news/', 'download/', 'guide/', 'mods/', 'faq/', 'discord/', 'legal/'];
 
@@ -100,6 +102,11 @@ for (const lang of LANGS) {
     if ((body.match(/<h1\b/g) ?? []).length !== 1) err(`${where}: should have exactly one <h1>`);
     if (!body.includes('id="main"')) err(`${where}: no <main id="main">`);
     if (!body.includes('class="skip"')) err(`${where}: no skip link`);
+    if (slug === 'compatibility/') {
+      const codes = [...body.matchAll(/<tr\b[^>]*id="cart-([^"]+)"/g)].map((m) => m[1]);
+      if (codes.join(',') !== CART_CODES.join(',')) err(`${where}: missing, duplicate or reordered compatibility entries before hydration`);
+      if (!body.includes('role="status"') || !body.includes('class="compat-filter js-only"')) err(`${where}: missing accessible compatibility filters`);
+    }
     if (FORBIDDEN_WORDS.test(doc)) err(`${where}: names an assistant or tool`);
     // Game files are never named as something to get.
     const word = doc.match(NEVER_SAID)?.[0];
@@ -136,6 +143,11 @@ for (const file of await htmlFiles(dist)) {
     const target = fileFor(new URL(href, SITE_URL).pathname);
     if (!checked.has(target)) checked.set(target, await exists(target));
     if (!checked.get(target)) err(`${where}: broken link ${href}`);
+    const url = new URL(href, SITE_URL);
+    if (url.hash.startsWith('#cart-') && checked.get(target)) {
+      const targetDoc = await readFile(target, 'utf8');
+      if (!targetDoc.includes(`id="${url.hash.slice(1)}"`)) err(`${where}: broken cartridge anchor ${href}`);
+    }
   }
   for (const img of doc.matchAll(/<img\b[^>]*>/g)) {
     const tag = img[0];

@@ -390,6 +390,17 @@ const fr: Dict = {
       "État",
       "Notes"
     ],
+    "filter": {
+      "title": "Trouve ta cartouche",
+      "search": "Chercher par titre ou code",
+      "placeholder": "Ex. NTR-YEEF, Tempête de Feu, français",
+      "game": "Jeu",
+      "allGames": "Tous les jeux",
+      "allStates": "Tous les états",
+      "reset": "Effacer les filtres",
+      "count": "{count} cartouches sur {total} affichées",
+      "noResults": "Aucune cartouche ne correspond. Vérifie le code du jeu ou efface les filtres."
+    },
     "legendH": "Ce que veulent dire les états",
     "legend": {
       "playable": "Tourne dans la version actuelle, avec ses sauvegardes, ses réglages et ses succès.",

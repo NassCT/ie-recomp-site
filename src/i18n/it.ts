@@ -390,6 +390,17 @@ const it: Dict = {
       "Stato",
       "Note"
     ],
+    "filter": {
+      "title": "Trova la tua cartuccia",
+      "search": "Cerca per titolo o codice",
+      "placeholder": "Es. NTR-YEEF, Tempesta di Fuoco, italiano",
+      "game": "Gioco",
+      "allGames": "Tutti i giochi",
+      "allStates": "Tutti gli stati",
+      "reset": "Cancella filtri",
+      "count": "{count} cartucce su {total} visualizzate",
+      "noResults": "Nessuna cartuccia corrisponde. Controlla il codice del gioco o cancella i filtri."
+    },
     "legendH": "Cosa significano gli stati",
     "legend": {
       "playable": "Funziona nella versione attuale, con salvataggi, impostazioni e obiettivi.",

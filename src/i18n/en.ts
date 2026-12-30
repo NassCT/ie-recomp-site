@@ -389,6 +389,17 @@ const en = {
       "Status",
       "Notes"
     ],
+    "filter": {
+      "title": "Find your cartridge",
+      "search": "Search by title or code",
+      "placeholder": "e.g. NTR-YEEF, Firestorm, French",
+      "game": "Game",
+      "allGames": "All games",
+      "allStates": "All statuses",
+      "reset": "Clear filters",
+      "count": "Showing {count} of {total} cartridges",
+      "noResults": "No cartridge matches. Check the game code or clear the filters."
+    },
     "legendH": "What the statuses mean",
     "legend": {
       "playable": "Runs in the current release, with its saves, settings and achievements.",
