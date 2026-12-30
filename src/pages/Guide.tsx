@@ -44,14 +44,14 @@ export function Guide() {
         <div className="wrap">
           <SectionHead id="h-controls" title={g.controlsH} sub={g.controlsSub} />
           <div className="table-wrap" role="region" aria-labelledby="h-controls" tabIndex={0}>
-            <table className="table">
+            <table className="table controls-table">
               <thead>
                 <tr>{g.controlsCols.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
               </thead>
               <tbody>
                 {g.controlsRows.map((row) => (
                   <tr key={row[0]}>
-                    {row.map((cell, j) => (j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>))}
+                    {row.map((cell, j) => (j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j} data-control={g.controlsCols[j]}>{cell}</td>))}
                   </tr>
                 ))}
               </tbody>

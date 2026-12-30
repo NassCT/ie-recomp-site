@@ -112,6 +112,7 @@ for (const lang of LANGS) {
       const labels = [...hidden.whatsNew.map((x) => x.title), ...hidden.features.map((x) => x.name)];
       for (const label of labels) if (visibleText.includes(normalizeSearch(label))) err(`${where}: advertises an unpublished feature (${label})`);
     }
+    if (slug === 'guide/' && (!body.includes('class="table controls-table"') || !body.includes('data-control="'))) err(`${where}: guide control comparison missing mobile labels`);
     if (slug === 'download/') {
       for (const platform of PLATFORMS) {
         const id = `platform-${platform.id}`;

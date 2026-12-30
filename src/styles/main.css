@@ -183,6 +183,7 @@ html:lang(ja) .btn-act { font-size: 1.05rem; }
   position: absolute; right: 0; top: calc(100% + 10px); min-width: 210px; list-style: none; margin: 0; padding: 8px;
   background: rgba(6, 15, 40, 0.97); border: 1px solid var(--line2); border-radius: 10px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8);
 }
+.lang-pop, .mnav-panel { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; }
 .lang-pop a, .mnav-langs a {
   display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 9px 12px; border-radius: 6px;
   color: #dbe8ff; text-decoration: none;
@@ -690,6 +691,22 @@ html:lang(ja) .ie3-teaser h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
   .feature-table tbody tr { grid-template-columns: minmax(0,1fr); }
   .feature-table tbody td { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .feature-table td::before { margin: 0; font-size: 0.85rem; }
+}
+
+@media (max-width: 760px) {
+  .controls-table { display: block; min-width: 0; }
+  .controls-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .controls-table tbody { display: block; }
+  .controls-table tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 14px; border-bottom: 1px solid var(--line); }
+  .controls-table tbody tr:last-child { border-bottom: 0; }
+  .controls-table tbody :is(th,td) { display: block; border: 0; padding: 0; min-width: 0; overflow-wrap: anywhere; }
+  .controls-table tbody th { grid-column: 1 / -1; }
+  .controls-table td::before { content: attr(data-control); color: var(--dim); font-size: 0.8rem; display: block; margin-bottom: 4px; }
+}
+@media (max-width: 400px) {
+  .controls-table tbody tr { grid-template-columns: minmax(0,1fr); }
+  .controls-table tbody td { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 8px; align-items: baseline; }
+  .controls-table td::before { margin: 0; }
 }
 
 /* ---------------------------------------------------------------- what's new */

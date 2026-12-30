@@ -6,6 +6,7 @@ const en = {
     "homeAria": "IE Recomp home",
     "copy": "Copy",
     "copied": "Copied",
+    "copyFailed": "Copy manually",
     "langLabel": "Language",
     "menuClose": "Close navigation menu",
     "regionLanguage": "Region · Language",
@@ -606,7 +607,7 @@ const en = {
         "Home / Guide button"
       ],
       [
-        "Fast-forward (×4)",
+        "Fast-forward",
         "Tab (hold) / F2 (toggle)",
         "Right trigger (R2, hold)"
       ],

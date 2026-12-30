@@ -7,6 +7,7 @@ const fr: Dict = {
     "homeAria": "Accueil IE Recomp",
     "copy": "Copier",
     "copied": "Copié",
+    "copyFailed": "Copier manuellement",
     "langLabel": "Langue",
     "menuClose": "Fermer le menu de navigation",
     "regionLanguage": "Région · Langue",
@@ -607,7 +608,7 @@ const fr: Dict = {
         "Bouton Home / Guide"
       ],
       [
-        "Accélération (×4)",
+        "Accélération",
         "Tab (maintenu) / F2 (bascule)",
         "Gâchette droite (R2, maintenue)"
       ],

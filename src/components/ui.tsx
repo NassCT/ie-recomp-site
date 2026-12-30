@@ -1,5 +1,6 @@
 // Small shared building blocks: buttons, section headings, badges, pictures, links.
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { copyText } from '../lib/clipboard.ts';
 import { Icon, type IconName } from './Icon.tsx';
 import { useSite } from '../lib/context.tsx';
 import { asset } from '../lib/site-url.ts';
@@ -98,17 +99,46 @@ export function Linkify({ text }: { text: string }) {
 /** Copy-to-clipboard button for shell commands. */
 export function CopyButton({ text }: { text: string }) {
   const { t } = useSite();
-  const [done, setDone] = useState(false);
-  const copy = () => {
-    void navigator.clipboard?.writeText(text).then(() => {
-      setDone(true);
-      setTimeout(() => setDone(false), 1600);
-    });
+  const [state, setState] = useState<'idle' | 'copying' | 'done' | 'failed'>('idle');
+  const button = useRef<HTMLButtonElement>(null);
+  const active = useRef(true);
+  const busy = useRef(false);
+  const reset = useRef<number | null>(null);
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; if (reset.current !== null) window.clearTimeout(reset.current); };
+  }, []);
+  const copy = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    if (reset.current !== null) window.clearTimeout(reset.current);
+    setState('copying');
+    let copied = false;
+    try { copied = await copyText(navigator.clipboard, text); } catch { /* clipboard getter may be unavailable */ }
+    busy.current = false;
+    if (!active.current) return;
+    setState(copied ? 'done' : 'failed');
+    if (copied) {
+      reset.current = window.setTimeout(() => setState('idle'), 1600);
+    } else {
+      // A refused clipboard permission must not leave the player guessing: select the command
+      // so they can use the keyboard or their device's usual text-copy action.
+      const code = button.current?.parentElement?.querySelector('code');
+      if (code) {
+        code.focus();
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = document.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
+    }
   };
+  const label = state === 'done' ? t.ui.copied : state === 'failed' ? t.ui.copyFailed : t.ui.copy;
   return (
-    <button type="button" className={`copy js-only${done ? ' done' : ''}`} onClick={copy} aria-label={`${t.ui.copy}: ${text}`}>
-      <Icon name={done ? 'check' : 'copy'} />
-      <span aria-live="polite">{done ? t.ui.copied : t.ui.copy}</span>
+    <button ref={button} type="button" className={`copy js-only${state === 'done' ? ' done' : ''}`} onClick={() => void copy()} disabled={state === 'copying'} aria-label={`${label}: ${text}`}>
+      <Icon name={state === 'done' ? 'check' : 'copy'} />
+      <span aria-live="polite">{label}</span>
     </button>
   );
 }

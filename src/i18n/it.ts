@@ -7,6 +7,7 @@ const it: Dict = {
     "homeAria": "Home di IE Recomp",
     "copy": "Copia",
     "copied": "Copiato",
+    "copyFailed": "Copia manualmente",
     "langLabel": "Lingua",
     "menuClose": "Chiudi il menu di navigazione",
     "regionLanguage": "Regione · Lingua",
@@ -607,7 +608,7 @@ const it: Dict = {
         "Pulsante Home / Guida"
       ],
       [
-        "Avanzamento rapido (×4)",
+        "Avanzamento rapido",
         "Tab (tieni premuto) / F2 (attiva)",
         "Grilletto destro (R2, tieni premuto)"
       ],

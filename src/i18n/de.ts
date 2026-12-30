@@ -7,6 +7,7 @@ const de: Dict = {
     "homeAria": "IE-Recomp-Startseite",
     "copy": "Kopieren",
     "copied": "Kopiert",
+    "copyFailed": "Manuell kopieren",
     "langLabel": "Sprache",
     "menuClose": "Navigationsmenü schließen",
     "regionLanguage": "Region · Sprache",
@@ -607,7 +608,7 @@ const de: Dict = {
         "Home- / Guide-Taste"
       ],
       [
-        "Vorspulen (×4)",
+        "Vorspulen",
         "Tab (halten) / F2 (umschalten)",
         "Rechter Trigger (R2, halten)"
       ],

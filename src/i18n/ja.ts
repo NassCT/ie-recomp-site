@@ -7,6 +7,7 @@ const ja: Dict = {
     "homeAria": "IE Recomp ホーム",
     "copy": "コピー",
     "copied": "コピー済み",
+    "copyFailed": "手動でコピー",
     "langLabel": "言語",
     "menuClose": "ナビゲーションメニューを閉じる",
     "regionLanguage": "地域・言語",
@@ -607,7 +608,7 @@ const ja: Dict = {
         "Home / Guide ボタン"
       ],
       [
-        "早送り（×4）",
+        "早送り",
         "Tab（長押し） / F2（切替）",
         "右トリガー（R2、長押し）"
       ],

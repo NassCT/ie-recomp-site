@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './Icon.tsx';
 import { Btn } from './ui.tsx';
 import { useSite } from '../lib/context.tsx';
@@ -19,9 +19,14 @@ function useDismiss(ref: React.RefObject<HTMLDetailsElement | null>) {
         el.querySelector('summary')?.focus();
       }
     };
+    const onFocusOut = (e: FocusEvent) => {
+      if (el.open && e.relatedTarget instanceof Node && !el.contains(e.relatedTarget)) el.open = false;
+    };
+    el.addEventListener('focusout', onFocusOut);
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => {
+      el.removeEventListener('focusout', onFocusOut);
       document.removeEventListener('pointerdown', onDown);
       document.removeEventListener('keydown', onKey);
     };
@@ -87,10 +92,11 @@ function MobileMenu() {
   const { lang, page, t } = useSite();
   const langHref = useLangHref();
   const ref = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
   useDismiss(ref);
   return (
-    <details className="mnav" ref={ref}>
-      <summary aria-label={t.ui.menuOpen}>
+    <details className="mnav" ref={ref} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary aria-label={open ? t.ui.menuClose : t.ui.menuOpen}>
         <Icon name="menu" className="ic ic-open" />
         <Icon name="close" className="ic ic-close" />
       </summary>
