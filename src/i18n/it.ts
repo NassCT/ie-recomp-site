@@ -635,7 +635,7 @@ const it: Dict = {
     "trouble": [
       {
         "q": "Windows mostra «PC protetto da Windows» o macOS blocca il primo avvio",
-        "a": "Le build sono open source e non ancora firmate commercialmente. Su Windows clicca «Ulteriori informazioni» › «Esegui comunque». Su macOS apri Impostazioni di Sistema › Privacy e sicurezza › «Apri comunque»."
+        "a": "Le build sono open source e non ancora firmate commercialmente. Verifica prima la somma SHA-256 e il rapporto VirusTotal pubblicati con la versione. Poi, su Windows, clicca «Ulteriori informazioni» › «Esegui comunque». Su macOS apri Impostazioni di Sistema › Privacy e sicurezza › «Apri comunque»."
       },
       {
         "q": "Il gioco rallenta o va a scatti",

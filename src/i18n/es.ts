@@ -635,7 +635,7 @@ const es: Dict = {
     "trouble": [
       {
         "q": "Windows muestra «Windows protegió su PC» o macOS bloquea la primera apertura",
-        "a": "Las compilaciones son de código abierto y todavía no tienen firma comercial. En Windows pulsa «Más información» › «Ejecutar de todas formas». En macOS abre Ajustes del Sistema › Privacidad y seguridad › «Abrir igualmente»."
+        "a": "Las compilaciones son de código abierto y todavía no tienen firma comercial. Comprueba primero la suma SHA-256 y el informe de VirusTotal publicados con la versión. Después, en Windows, pulsa «Más información» › «Ejecutar de todas formas». En macOS abre Ajustes del Sistema › Privacidad y seguridad › «Abrir igualmente»."
       },
       {
         "q": "El juego va lento o a tirones",

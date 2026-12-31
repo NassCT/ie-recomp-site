@@ -635,7 +635,7 @@ const de: Dict = {
     "trouble": [
       {
         "q": "Windows zeigt „Der Computer wurde geschützt“ oder macOS blockiert den ersten Start",
-        "a": "Die Builds sind Open Source und noch nicht kommerziell signiert. Klicke unter Windows auf „Weitere Informationen“ › „Trotzdem ausführen“, bzw. unter macOS auf Systemeinstellungen › Datenschutz & Sicherheit › „Dennoch öffnen“."
+        "a": "Die Builds sind Open Source und noch nicht kommerziell signiert. Prüfe zuerst die SHA-256-Prüfsumme und den VirusTotal-Bericht der Version. Klicke danach unter Windows auf „Weitere Informationen“ › „Trotzdem ausführen“, bzw. unter macOS auf Systemeinstellungen › Datenschutz & Sicherheit › „Dennoch öffnen“."
       },
       {
         "q": "Das Spiel läuft langsam oder ruckelt",

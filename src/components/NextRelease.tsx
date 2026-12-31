@@ -33,23 +33,23 @@ export function FeatureTable() {
         <DraftMark />
         <SectionHead id="h-features" title={typo(f.h)} sub={typo(f.lead)} />
         <div className="table-wrap" role="region" aria-labelledby="h-features" tabIndex={0}>
-          <table className="table feature-table">
-            <thead>
-              <tr>
-                <th scope="col">{typo(f.col)}</th>
-                {GAMES.map((g) => <th key={g.id} scope="col" lang="en">{g.name}</th>)}
+          <table className="table feature-table" role="table" aria-labelledby="h-features">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{typo(f.col)}</th>
+                {GAMES.map((g) => <th key={g.id} scope="col" role="columnheader" lang="en">{g.name}</th>)}
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {f.rows.map((row, i) => (
-                <tr key={row.name}>
-                  <th scope="row">
+                <tr key={row.name} role="row">
+                  <th scope="row" role="rowheader">
                     {typo(row.name)}
                     {row.note && <small className="compat-sub">{typo(row.note)}</small>}
                   </th>
                   {DRAFT_FEATURE_SUPPORT[i].map((s, j) => (
                     // Inazuma Eleven 3 has nothing to offer before it is out itself.
-                    <td key={GAMES[j].id} data-game={GAMES[j].name}>
+                    <td role="cell" key={GAMES[j].id} data-game={GAMES[j].name}>
                       {GAMES[j].id === 'ie3' && !IE3_SHOWN
                         ? <Pill kind="muted">{f.unreleased}</Pill>
                         : <Pill kind={KIND[s]}>{f.support[s]}</Pill>}

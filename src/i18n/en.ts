@@ -634,7 +634,7 @@ const en = {
     "trouble": [
       {
         "q": "Windows says \"Windows protected your PC\" or macOS blocks the first launch",
-        "a": "The builds are open source and not yet commercially signed. On Windows click \"More info\" › \"Run anyway\". On macOS open System Settings › Privacy & Security › \"Open Anyway\"."
+        "a": "The builds are open source and not yet commercially signed. First check the SHA-256 checksum and the VirusTotal report published with the version. Then, on Windows, click \"More info\" › \"Run anyway\". On macOS open System Settings › Privacy & Security › \"Open Anyway\"."
       },
       {
         "q": "The game feels slow or stutters",

@@ -97,7 +97,7 @@ export function Compat() {
                 {USED.map((state) => <option key={state} value={state}>{t.games.states[state]}</option>)}
               </select>
             </label>
-            <button type="button" className="btn btn-glass btn-sm compat-reset" onClick={() => setFilters(NO_FILTERS)} disabled={!active}>
+            <button type="button" className="btn btn-glass btn-sm compat-reset" aria-disabled={!active} onClick={() => { if (active) setFilters(NO_FILTERS); }}>
               <span className="btn-tx">{c.filter.reset}</span>
             </button>
           </div>

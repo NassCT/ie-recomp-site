@@ -53,7 +53,7 @@ export function Faq() {
         <div className="wrap narrow">
           <div className="faq-summary js-only">
             <p role="status" aria-live="polite" aria-atomic="true">{fill(f.resultCount, { count: number.format(total), total: number.format(allQuestions) })}</p>
-            {query && <button className="btn btn-glass btn-sm compat-reset" onClick={() => setQuery('')} type="button"><span className="btn-tx">{f.clearSearch}</span></button>}
+            {query && <button className="btn btn-glass btn-sm compat-reset" onClick={() => { setQuery(''); document.querySelector<HTMLInputElement>('.search input')?.focus(); }} type="button"><span className="btn-tx">{f.clearSearch}</span></button>}
           </div>
           {total === 0 && <p className="empty">{f.noResults}</p>}
           {groups.length > 1 && <nav className="faq-topics" aria-label={f.topicNav}>

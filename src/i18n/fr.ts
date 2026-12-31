@@ -635,7 +635,7 @@ const fr: Dict = {
     "trouble": [
       {
         "q": "Windows affiche « Windows a protégé votre ordinateur » ou macOS bloque l'ouverture",
-        "a": "Les versions sont open source et pas encore signées commercialement. Sur Windows clique sur « Informations complémentaires » › « Exécuter quand même ». Sur macOS ouvre Réglages Système › Confidentialité et sécurité › « Ouvrir quand même »."
+        "a": "Les versions sont open source et pas encore signées commercialement. Vérifie d'abord la somme SHA-256 et le rapport VirusTotal publiés avec la version. Ensuite, sur Windows, clique sur « Informations complémentaires » › « Exécuter quand même ». Sur macOS ouvre Réglages Système › Confidentialité et sécurité › « Ouvrir quand même »."
       },
       {
         "q": "Le jeu ralentit ou saccade",
